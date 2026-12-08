@@ -1,0 +1,17 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'TRGlobal.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TRGlobal.all_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TRGlobal.winner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TRGlobal.sum_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TRGlobal.winners_card' depends on axioms: [propext]
+'TRGlobal.winners_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TRGlobal.listed_winners' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cold source rebuild passed for all 47 modules.
+N=0: 1 words, max 0, ties 1
+N=1: 7 words, max 0, ties 7
+N=2: 49 words, max 1, ties 10
+N=3: 343 words, max 4, ties 6
+N=4: 2401 words, max 9, ties 6
+N=5: 16807 words, max 15, ties 18
+N=6: 117649 words, max 23, ties 54
+228499 reachable words inspected.

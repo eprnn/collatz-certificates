@@ -1,5 +1,11 @@
 # Lean certificates for Collatz rewriting and wave primes
 
+## Exact rewrite height and every maximizing word after deleting the odd right-boundary rule
+
+Delete the single rule `tR → 2R` from the original eleven-rule mixed-base Collatz system of Yolcu, Aaronson and Heule. For every integer N ≥ 0, the maximum D(N) counts individual literal rewrites from any word of **at most N symbols**, over every finite schedule and endpoint. Put m = max(N−1, 0). Then D(N) is the sum of the binary lengths of 2·3ʲ−1 for 0 ≤ j < m. For N ≥ 3 every maximizing starting word has exactly N symbols, begins with L, and has only ternary digits after L. In particular every winner has no right marker R. [Source and proof scope](tr-exact-global/README.md)
+
+From the repository root, run `bash tr-exact-global/verify.sh lean`. [Expected replay](tr-exact-global/REPLAY.txt)
+
 ## The unique longest derivation start after deleting the even right-boundary rule
 
 Lean Assurance Lab’s 26 November 2026 paper already gives the same ternary Mersenne word at every positive payload length and follows the same all-odd trajectory. Its marked left-boundary count and digit-sweep widths yield the asymptotic lower bound when all literal crossings are counted. The result here proves that this word for every N ≥ 3 uniquely maximizes the literal rewrite count over **all** starting words of at most N symbols, and gives its exact finite-length value. [Lean Assurance Lab, “The boundary trace of mixed-base Collatz conversion”, section “The cost of an all-odd rise”](https://rstation.ai/problems/collatz/papers/234) [Source and proof scope](fr-exact-global/README.md)
