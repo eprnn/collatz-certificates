@@ -40,8 +40,9 @@ PREAMBLE = r"""
 \renewcommand{\textquotesingle}{\char39\relax}
 \usepackage{research-paper}
 \usepackage{array,booktabs,etoolbox,graphics}
-% The frozen disclosure is printed in full in its original location.
-\RemoveFromHook{env/abstract/end}[research-paper]
+% The abstract points to the native section destination at the full, late statement.
+\renewcommand{\ResearchAbstractDisclosure}{AI systems contributed. See the%
+  \space\hyperref[authorship-ai-contributions-and-verification-statement]{Authorship, AI Contributions, and Verification Statement}.}
 \setcounter{secnumdepth}{0}
 \hypersetup{breaklinks=true}
 \providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
@@ -202,7 +203,8 @@ def assemble(document):
                 in_abstract = False
             block["c"][0] = max(1, block["c"][0] - 1)
             if strings(block["c"][2]) == "References":
-                output.append(raw("RawBlock", r"\clearpage"))
+                # Keep the final reference list together at the normal body size.
+                output.append(raw("RawBlock", r"\renewcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}"))
         if block["t"] == "Table":
             # Keep the manuscript's adjacent caption and table in the same page block.
             prior = output[-1]

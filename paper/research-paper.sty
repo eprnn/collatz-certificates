@@ -27,12 +27,13 @@
     \vspace{13pt}{\large \href{https://ernopirinen.com/contact/}{#3}\par}
     \vspace{3pt}{\small #4\par}
   \end{center}}
+\newcommand{\ResearchAbstractDisclosure}{AI systems contributed to the analysis and writing. See the \hyperlink{research-ai-use}{AI Use Disclosure} for their roles.}
 % The end hook runs inside the abstract, before the class closes its quotation.
 % Inherit that paragraph's measure, while suppressing the first-line indent.
 \AddToHook{env/abstract/end}{%
   \par\smallskip\vspace{6pt}
   \begingroup\small
-  \noindent AI systems contributed to the analysis and writing. See the \hyperlink{research-ai-use}{AI Use Disclosure} for their roles.\par
+  \noindent \ResearchAbstractDisclosure\par
   \endgroup\vspace{6pt}
 }
 \newcommand{\ResearchDisclosure}{\hypertarget{research-ai-use}{}\section*{AI Use Disclosure}}

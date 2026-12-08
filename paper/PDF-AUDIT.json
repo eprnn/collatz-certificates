@@ -1,6 +1,13 @@
 {
-  "source_sha256": "b3f849d9e72e6debb11823db1621d6444902891af6e1295d71cc7aaf6d5fe01b",
-  "pdf_sha256": "82a381de324e597ae942142f0f8911c99b116cf9670ec47f2a4118951b87d610",
+  "disclosure_placement": {
+    "abstract_note_lines": 1,
+    "introduction_page": 1,
+    "statement_page": 26,
+    "references_page": 27
+  },
+  "disclosure_placement_errors": [],
+  "source_sha256": "a47693703be8a8d3664c438e93b02f75afbcb894da9ea894e1029dc35d54be62",
+  "pdf_sha256": "0032a6c517a628629cd873067e17617cc2837b4b38b6a0c7f7aa1b3953ed0bb0",
   "pages": 27,
   "math_nodes_in_source": 1537,
   "math_missing_in_tex_order": [],

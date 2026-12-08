@@ -34,6 +34,37 @@ def command(*args):
     return subprocess.check_output(args)
 
 
+def disclosure_placement(pdf):
+    """Match the entire single-line note and its internal link against the outline."""
+    title = "Authorship, AI Contributions, and Verification Statement"
+    note = "AI systems contributed. See the " + title + "."
+    outline_xml = command(os.environ.get("PDFTOHTML", "pdftohtml"), "-xml", "-i", "-stdout", str(pdf))
+    root = ET.fromstring(outline_xml)
+    outline = [(item.text.strip(), int(item.attrib["page"])) for item in root.findall("./outline/item")
+               if item.text and "page" in item.attrib]
+    pages = root.findall("page")
+    lines = pages[0].findall("text")
+    notes = [line for line in lines if "".join(line.itertext()).strip() == note]
+    intro = [line for line in lines if "".join(line.itertext()).strip() == "1. Introduction"]
+    problems = []
+    if not outline or outline[0] != ("1. Introduction", 1) or [row[0] for row in outline[-2:]] != [title, "References"]:
+        problems.append("The first or final section in the PDF outline differs from the manuscript.")
+        return {}, problems
+    target_page = outline[-2][1]
+    if len(notes) != 1 or len(intro) != 1 or float(notes[0].get("top")) >= float(intro[0].get("top")):
+        problems.append("The complete abstract disclosure must occupy one line before the Introduction.")
+    else:
+        links = notes[0].findall("a")
+        if (len(links) != 1 or "".join(links[0].itertext()).strip().rstrip(".") != title
+                or links[0].get("href", "").rsplit("#", 1)[-1] != str(target_page)):
+            problems.append("The linked full section title does not resolve to the statement page.")
+    heading_lines = ["".join(line.itertext()).strip() for line in pages[target_page-1].findall("text")]
+    if title not in heading_lines:
+        problems.append("The linked page does not contain the full statement heading.")
+    return {"abstract_note_lines":len(notes), "introduction_page":1,
+            "statement_page":target_page,"references_page":outline[-1][1]}, problems
+
+
 def audit(markdown, pdf, pandoc):
     source = markdown.read_text()
     ast = json.loads(command(pandoc, "--from=markdown", "--to=json", str(markdown)))
@@ -85,7 +116,9 @@ def audit(markdown, pdf, pandoc):
     affil = ["Erno Pirinen", "8 December 2026", "Preprint, not peer reviewed",
              "OpenAI GPT-6.2 Astra", "OpenAI GPT-6.2 Sol", "Anthropic Claude Fable",
              "Anthropic Claude Opus", "Google Gemini Neon"]
-    result = {"source_sha256":hashlib.sha256(markdown.read_bytes()).hexdigest(),
+    placement, placement_errors = disclosure_placement(pdf)
+    result = {"disclosure_placement":placement,"disclosure_placement_errors":placement_errors,
+              "source_sha256":hashlib.sha256(markdown.read_bytes()).hexdigest(),
               "pdf_sha256":hashlib.sha256(pdf.read_bytes()).hexdigest(),"pages":len(pages),
               "math_nodes_in_source":len(source_math),"math_missing_in_tex_order":missing_math,
               "illegal_text_extraction_controls":dict(collections.Counter(
@@ -99,7 +132,7 @@ def audit(markdown, pdf, pandoc):
               "reference_keys":len(refs),"reference_keys_missing":missing(refs),
               "front_matter_missing":missing(affil),"out_of_measure":bounds}
     print(json.dumps(result,ensure_ascii=False,indent=2))
-    return any(result[k] for k in ("code_missing","digests_missing","commands_missing","trace_words_missing","math_missing_in_tex_order",
+    return any(result[k] for k in ("disclosure_placement_errors","code_missing","digests_missing","commands_missing","trace_words_missing","math_missing_in_tex_order",
                                   "out_of_measure","illegal_text_extraction_controls","link_destinations_missing",
                                   "reference_keys_missing","front_matter_missing"))
 
