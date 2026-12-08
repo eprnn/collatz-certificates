@@ -1,0 +1,69 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+checked LabelledDiamond
+checked PowerCliqueWQO
+checked PowerCliqueCoverage
+checked DeletedDiamond
+checked OneSidedCost
+checked Chambers
+checked ChamberPrep
+checked GapCore
+checked GapArithmetic
+checked GapCert
+checked GapRule0
+checked GapRule1
+checked GapRule2
+checked GapRule3
+checked GapRule4
+checked GapRule5
+checked GapRule6
+checked GapRule7
+checked GapRule8
+checked GapExact
+checked PowerCliqueAmplify
+checked PowerCliqueHigh
+checked PowerCliqueLift
+checked PowerCliquePeriod
+checked PowerCliqueBarrier
+checked PowerCliqueInfinite
+checked PowerCliqueWindow
+checked PowerCliqueSlopes
+checked PowerCliqueTrace
+checked GapCanonical
+checked GapComplexity
+checked GapLowerLiteral
+checked GapAllTen
+checked ClockedYAH
+checked ClockedTags
+checked CanonicalHorizon
+checked BoundaryLinear
+checked BinaryDeletion
+checked DeletionBound
+checked BoundaryChambers
+checked LinearMiddle
+'MiddleRectangle.shortest_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MiddleRectangle.balanced_lower' depends on axioms: [propext, Quot.sound]
+'MiddleRectangle.arbitrary_rectangle' depends on axioms: [propext, Quot.sound]
+'MiddleRectangle.periodic_rectangle' depends on axioms: [propext, Quot.sound]
+'MiddleRectangle.literal_return' depends on axioms: [propext]
+checked MiddleRectangle
+'SwapLower.quadratic_lower' depends on axioms: [propext]
+'SwapLower.balanced_lower' depends on axioms: [propext, Quot.sound]
+checked SwapLower
+checked DegreeClassification
+'DegreeClassification.upper_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeClassification.upper_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeClassification.lower_quadratic' depends on axioms: [propext, Quot.sound]
+'DegreeClassification.lower_linear' depends on axioms: [propext, Quot.sound]
+'DegreeClassification.empty_trace' depends on axioms: [propext]
+'DegreeClassification.filter_is_enumerated' depends on axioms: [propext, Quot.sound]
+'ClassificationAudit.official_subsystems_nodup' depends on axioms: [propext, Quot.sound]
+'ClassificationAudit.official_count' does not depend on any axioms
+'DegreeClassification.degree_counts' depends on axioms: [propext]
+'BoundaryLinear.global_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearMiddle.length_bound' depends on axioms: [propext, Quot.sound]
+'MiddleRectangle.balanced_lower' depends on axioms: [propext, Quot.sound]
+'MiddleRectangle.literal_return' depends on axioms: [propext]
+checked ClassificationAudit
+All 2048 literal subsets classified independently: 1 empty, 479 linear, 1567 quadratic, 1 full.
+Four phases, every rectangle up to 12 by 12, and explicit sixteen-step periodic return checked.
+All literal schedules from every word of length at most four checked for 11 single deletions and the 4 maximal linear subsystems.

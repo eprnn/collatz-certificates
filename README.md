@@ -1,5 +1,11 @@
 # Lean certificates for Collatz rewriting and wave primes
 
+## Exact derivation-length degrees for all 2,047 proper Collatz rewrite subsystems
+
+For every proper subset S of the eleven mixed-base Collatz rules in their original direction, let Dₛ(N) be the largest number of individual rewrites from any word of at most N symbols, allowing every schedule, endpoint and arrangement of markers. Exactly **1,567** proper subsets have quadratic growth, **479** have linear growth, and the empty subset has height zero. [Source and proof scope](subsystem-complexity/README.md)
+
+From the repository root, run `bash subsystem-complexity/verify.sh lean`. [Expected replay](subsystem-complexity/REPLAY.txt)
+
 Sol’s written proof separately uses Matveev’s linear-forms theorem to lower-bound the number of runs in a growing fixed-tail link from a fixed finite catalogue of shortcut blocks. Four bounded computations report observed links and their search ranges. [Written proof, programs and outputs](arithmetic-links/README.md)
 
 ## Rule removal on total preorders and words
