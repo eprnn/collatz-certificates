@@ -6,7 +6,7 @@
 
 ## A Complexity Dichotomy for Collatz Left-Boundary Mark Languages
 
-[Paper PDF](mark-language/paper.pdf) · [LaTeX source and build instructions](mark-language/README.md) · [Manuscript text](mark-language/manuscript.md) · [Reproduction archive](https://github.com/eprnn/collatz-certificates/releases/download/v1.14.0/reproduction.zip)
+[Paper PDF](mark-language/paper.pdf) · [LaTeX source and build instructions](mark-language/README.md) · [Manuscript text](mark-language/manuscript.md) · [Current edition v1.14.1](https://github.com/eprnn/collatz-certificates/releases/tag/v1.14.1) · [Reproduction archive](https://github.com/eprnn/collatz-certificates/releases/download/v1.14.1/reproduction.zip)
 
 ## Manuscript
 
@@ -17,6 +17,7 @@
 Each release describes its proof and scope. The sections below retain their original release context.
 
 - [v1.15.0](https://github.com/eprnn/collatz-certificates/releases/tag/v1.15.0) Power-Saving Sparsity, Cofinite Components, and Finite-Window Limits in the Collatz Size-Gap Graph · Preprint
+- [v1.14.1](https://github.com/eprnn/collatz-certificates/releases/tag/v1.14.1) A Complexity Dichotomy for Collatz Left-Boundary Mark Languages · Verification and citation correction · Preprint
 - [v1.14.0](https://github.com/eprnn/collatz-certificates/releases/tag/v1.14.0) A Complexity Dichotomy for Collatz Left-Boundary Mark Languages · Preprint
 - [v1.13.2](https://github.com/eprnn/collatz-certificates/releases/tag/v1.13.2) Interpretation Barriers for Unary and Mixed-Base Collatz String Rewriting Systems · Replay instructions, exposition, and citation correction · Preprint
 - [v1.13.1](https://github.com/eprnn/collatz-certificates/releases/tag/v1.13.1) Interpretation Barriers for Unary and Mixed-Base Collatz String Rewriting Systems · Layout correction · Preprint, not peer reviewed · [Finding 000081](https://github.com/eprnn/research-provenance/blob/main/records/openings/000081/manifest.md)
