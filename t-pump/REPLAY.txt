@@ -1,0 +1,8 @@
+Lean 4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9)
+'SolTPumpSlopes.slopeGapsAbove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SolTPumpLift.tOrbitFromGaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SolTPumpCoverage.marked_ones_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SolTPumpBridge.encode_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SolTPumpBridge.close_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SolTPumpBridge.no_uniform_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cold source rebuild passed for 14 modules and 6 axiom reports.
