@@ -1,4 +1,4 @@
-f3d20ec6c1bed5a92dae0f219903245a3e052d26ba576c1112bee083462a47e0  ./README.md
+0820e3d9dfa7b9ebcddd054c98501d17d5dd09bada3cc8b7ed95386de029c453  ./README.md
 39c055971cad55d50dcfab7621dc03231c5e3b8d52da13038a46c5733eb3524f  ./alternating-pumps/LEAN-SHA256SUMS
 060e93030fbff9d56449e0a336b0dbda0cedc0f90bf7c3315875aa6ead775926  ./alternating-pumps/MODULES
 36addecd685653aa0f8e19d848bb1f8b318633771fd54e83e3f68488002c852e  ./alternating-pumps/README.md
@@ -204,6 +204,11 @@ b674aa6ce13c089298220d726574a93ceb7028bb22fabd8b20a5d712b2d60c40  ./lean/Resonan
 ae27c90d666cbed69f8b71d8e99237a6ebd343a0b5a9f10833d49b0751566376  ./lean/chatgpt/CollatzHWExtensions.lean
 1174f96de22d5a276f70666a18ca2458a75478a8225d4950e34cadc7e668f3d1  ./lean/chatgpt/CollatzResonanceCore.lean
 382892fea475b89468675c93872728474a07d60aec04e4e32412de262abdb230  ./lean/chatgpt/HybridWeakTopCounterexample.lean
+b69f0161360287dd199f9a66ef5255b74ef0c98641c107b07b18ecbad144bcb7  ./mark-language/README.md
+ae2a188024602660a4b6479c37ba21828c615c9216b7aab1075803bdaf4a5ebd  ./mark-language/main.tex
+cf92ca576fd70343d6a3f9bff604a1943fab0155492b608d6e27d45df7f74bcc  ./mark-language/manuscript.md
+6ea470de7ebb9b55c0db50121c2ede8464c48c51e0dcfca3700bc3275345f69b  ./mark-language/paper.pdf
+16af8ef59592b12aede4ead40265bcb45e32ed4ddbfa460a4ae6c4f1473e5795  ./mark-language/research-paper.sty
 d7965161c9ed067c475089c3c904ea626720fec26418c1fed58f28e301619137  ./orbits.md
 b70435a51ef024cafeb66f806def9a04aeb571cee8249eb2b54974349f111213  ./paper/PDF-AUDIT.json
 930c0e485a4bef82878caf512c0029be67043cd4818720598f6f7b84333c9419  ./paper/README.md

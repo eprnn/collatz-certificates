@@ -1,0 +1,479 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{booktabs,microtype,array,xurl}
+\usepackage{research-paper}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\hexpin}[1]{{\small\nolinkurl{#1}}}
+
+\hypersetup{
+  pdftitle={A Complexity Dichotomy for Collatz Left-Boundary Mark Languages},
+  pdfauthor={Erno Pirinen},
+  pdfsubject={Symbolic complexity dichotomy for Collatz left-boundary mark languages},
+  bookmarksopen=true,
+  bookmarksopenlevel=1
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+
+\newcommand{\Pref}{\operatorname{Pref}}
+\newcommand{\CR}{\operatorname{CR}}
+
+\begin{document}
+
+\ResearchTitle{A Complexity Dichotomy for Collatz Left-Boundary Mark Languages}{}{Erno Pirinen}{8 December 2026 \textperiodcentered\ Preprint, not peer reviewed}
+
+\begin{abstract}
+In the eleven-rule mixed binary--ternary Collatz string-rewriting system $\mathcal{T}$ of Yolcu, Aaronson, and Heule (2023), odd sweeps emit left-boundary marks in $\{0,1,2\}$. Stopping each positive odd orbit at $1$ defines a factorial language $L$ with word count $P(k)$, a two-sided subshift $X(L)$ with factor count $p(k)$, and a binary projection $X(B)$ with count $p_{\mathrm{bin}}(k)$. We prove an unconditional dichotomy: either every positive orbit reaches $1$, yielding $p(k)=2k+1$ and $p_{\mathrm{bin}}(k)=k+1$ for all $k\ge 1$, or some positive orbit avoids $1$, yielding $p(3q),p_{\mathrm{bin}}(3q)\ge c\,q^{1.9}$ along continued-fraction denominators $q$ of $\log_2 3-1$ and $p(k),p_{\mathrm{bin}}(k)\ge c\,k^{1.2186}$ for all large $k$. Unconditionally, an elementary two-orbit decoupling proof without linear forms in logarithms gives $P(q-1)<1.283\,q^3+O(q^2)$ and $P(3q)<739\,q^3+O(q^2)$ (and $P(k)=O(k^{6.117})$ via two-logarithm irrationality). The lower branch transfers a self-contained level-$17$ strict Krasikov--Lagarias inequality ($\theta=9/10$, $Z=5003/5000$, no numerical-record claim) through a first-crossing geometric budget to moving windows anchored at a genuine nonideal marker, also yielding uniform first-hit clusters. Fixed finite counts do not distinguish the two branches by these asymptotic comparisons alone, and this paper makes no progress toward settling the Collatz conjecture.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Let $U$ denote the accelerated odd Collatz map on odd positive integers,
+\[
+  U(n) = \frac{3n + 1}{2^{v_2(3n+1)}},
+\]
+stopped upon first arrival at $1$, and let $T$ denote the shortcut Collatz map $T(n) = n/2$ for even $n$ and $T(n) = (3n+1)/2$ for odd $n$. In the eleven-rule mixed-base string-rewriting system $\mathcal{T}$ of Yolcu, Aaronson, and Heule~\cite{YAH23},
+\[
+\begin{aligned}
+  &fR \to R, && tR \to 2R, \\
+  &f0 \to 0f, && f1 \to 0t, && f2 \to 1f, && t0 \to 1t, && t1 \to 2f, && t2 \to 2t, \\
+  &L0 \to Lt, && L1 \to Lff, && L2 \to Lft,
+\end{aligned}
+\]
+a positive integer $n \ge 1$ is represented in binary between delimiters $L$ and $R$ (with $L$ carrying the implicit leading $1$, $f$ representing bit $0$, and $t$ representing bit $1$). Whenever an odd integer $n \ge 3$ undergoes an odd sweep, $tR \to 2R$ creates a ternary digit $2$ that propagates leftward across the binary digits until it meets $L$ and triggers a unique left-boundary rule $Lc \to L w_c$ with $c \in \{0, 1, 2\}$. Recording this sequence of odd-departure marks along a trajectory stopped at $1$---ignoring initial halvings and initial base-conversion preparation---defines a concrete symbolic observation of Collatz dynamics.
+
+Writing $p = \lfloor \log_2 n \rfloor$ for an odd integer $n \ge 3$, mixed-radix evaluation of the intermediate word $Lc\, sR$ (which has numerical value $(3n+1)/2$ and $p-1$ binary digits in $s$) yields the exact mark formula (Section~\ref{sec:marks}):
+\begin{equation}\label{eq:mark}
+  c(n) = \left\lfloor \frac{3n + 1}{2^{\lfloor \log_2 n \rfloor}} \right\rfloor - 3 \in \{0, 1, 2\}.
+\end{equation}
+In logarithmic phase coordinates $u(n) = \{\log_2 n\} \in [0, 1)$, let $\alpha = \{\log_2 3\} = \log_2 3 - 1$, $b_1 = 1 - \alpha = \log_2(4/3)$, and $b_2 = \log_2(5/3)$, and set
+\begin{equation}\label{eq:phase}
+  \delta(n) = \log_2\!\left(1 + \frac{1}{3n}\right), \qquad z(n) = u(n) + \delta(n) \in (0, 1).
+\end{equation}
+Then $c(n)$ is the index of the half-open interval among $[0, b_1)$, $[b_1, b_2)$, $[b_2, 1)$ containing $z(n)$, and the next odd state satisfies $u(U(n)) = z(n) + \alpha \pmod 1$. Thus the mark sequence of a Collatz trajectory is a perturbed itinerary of the irrational rotation $u \mapsto u + \alpha \pmod 1$ with respect to the three-interval partition $\{0, b_1, b_2\}$, where the perturbation $\delta(n) = \Theta(1/n)$ vanishes on large states. Merging marks $1$ and $2$ produces the binary wrap bit $c_{\mathrm{bin}}(n) = \mathbf{1}_{z(n) \ge b_1} \in \{0, 1\}$, a perturbed Sturmian coding of the same rotation with cut points $\{0, 1 - \alpha\}$.
+
+Let $L \subseteq \{0,1,2\}^*$ be the factorial language of all finite mark words appearing on genuine odd trajectories stopped upon first arrival at $1$, and let $I \subseteq \{0,1,2\}^*$ be the factorial language of the unperturbed three-interval rotation. Define the two-sided subshift of bi-infinite sequences whose finite factors all belong to $L$,
+\[
+  X(L) = \left\{ x \in \{0,1,2\}^{\mathbb{Z}} : \forall\, i \le j,\; x_{[i,j]} \in L \right\},
+\]
+and let $X(I)$ be the corresponding closed symbolic rotation subshift. Write $P(k) = |L \cap \{0,1,2\}^k|$ for the finite-path factor complexity and $p(k) = |\{x_{[0,k-1]} : x \in X(L)\}|$ for the bi-infinite factor complexity; define $B$, $I_{\mathrm{bin}}$, $X(B)$, $P_{\mathrm{bin}}(k)$, and $p_{\mathrm{bin}}(k)$ identically for the binary wrap projection. Pointwise at every length $k \ge 1$, $p(k) \le P(k)$ and $p_{\mathrm{bin}}(k) \le P_{\mathrm{bin}}(k)$.
+
+Even if every positive Collatz orbit terminates, the finite language $L$ strictly contains $I$: for instance, the terminating odd orbit $7, 11, 17, 13, 5, 1$ emits the length-$5$ word $21021 \notin I$, forcing $P(5) \ge 12 > 2 \cdot 5 + 1 = 11$, and arbitrarily long terminating nonideal words exist (in the binary projection, e.g., a length-$17$ minimal heavy defect on the terminating orbit of $32{,}389$). Finite words shared by terminating and infinite trajectories can still occur in the two-sided extendable subshift $X(L)$; only words without arbitrarily long two-sided extensions drop out, and passing to $X(L)$ exposes a sharp structural dichotomy.
+
+\subsection{Main Results}
+
+\begin{theorem}[Unconditional Complexity Dichotomy]\label{thm:dichotomy}
+Let $p(k)$ and $p_{\mathrm{bin}}(k)$ be the factor complexity functions of the two-sided stopped Collatz left-boundary mark subshifts $X(L)$ and $X(B)$, and let $(p_n/q_n)_{n \ge 0}$ be the continued-fraction convergents of $\alpha = \log_2 3 - 1$. Exactly one of the following two alternatives holds:
+\begin{enumerate}
+  \item \emph{(Linear / Rotation regime.)} For every integer $k \ge 1$,
+  \[
+    p(k) = 2k + 1 \qquad \textup{and} \qquad p_{\mathrm{bin}}(k) = k + 1,
+  \]
+  with $X(L) = X(I)$ and $X(B) = X(I_{\mathrm{bin}})$.
+  \item \emph{(Power-law superlinear regime.)} There exists a constant $c > 0$ such that for all sufficiently large convergent denominators $q = q_n$ of $\alpha$,
+  \[
+    p(3q) \ge c\, q^{1.9} \qquad \textup{and} \qquad p_{\mathrm{bin}}(3q) \ge c\, q^{1.9},
+  \]
+  and for every sufficiently large integer $k$,
+  \[
+    p(k) \ge c\, k^{1 + 9/(10 \cdot 4.117)} > c\, k^{1.2186} \qquad \textup{and} \qquad p_{\mathrm{bin}}(k) \ge c\, k^{1 + 9/(10 \cdot 4.117)} > c\, k^{1.2186}.
+  \]
+  In particular, $p(k)/k \to \infty$ and $p_{\mathrm{bin}}(k)/k \to \infty$, and even the lower growth exponent $\liminf_{k \to \infty} (\log p(k)) / \log k$ separates the two alternatives.
+\end{enumerate}
+\end{theorem}
+
+Alternative~(1) holds if and only if every positive Collatz orbit reaches $1$; alternative~(2) holds if and only if some positive orbit avoids $1$ (either diverging to infinity or entering a nontrivial positive cycle), in which case the constant $c > 0$ may depend on that orbit.
+
+\begin{corollary}[Convergence Equivalences and Sufficient Condition]\label{cor:equiv}
+The following statements are equivalent:
+\begin{enumerate}
+  \item Every positive shortcut Collatz orbit reaches $1$.
+  \item Every nonideal word $w \in L \setminus I$ has bounded right-extension length in $L$.
+  \item $X(L) = X(I)$ (equivalently, $p(k) = 2k + 1$ for all $k \ge 1$, or $p_{\mathrm{bin}}(k) = k + 1$ for all $k \ge 1$).
+  \item $\Pref(T_{\mathrm{term}}) = L$, where $T_{\mathrm{term}}$ is the set of complete terminating mark traces.
+\end{enumerate}
+Consequently, since $p(k) \le P(k)$ holds at every length $k \ge 1$, an asymptotic upper bound $P(3q) = o(q^{1.9})$ along convergent denominators $q$ of $\alpha$ (or even along an unbounded subsequence of convergents)---or $P(k_i) = O(k_i^{1.218})$ along any unbounded sequence of lengths $k_i \to \infty$---would be a sufficient condition for positive Collatz convergence. Because those sufficient conditions concern asymptotic growth and finite-length anomalies such as $P(5) \ge 12$ occur on terminating orbits, no computation of $P(k)$ at any fixed finite length $k$ distinguishes alternatives~(1) and~(2) by these asymptotic comparisons alone.
+\end{corollary}
+
+\begin{theorem}[Elementary Zero-Matveev Cubic Upper Bound along Convergents]\label{thm:cubic}
+Unconditionally---without Baker's theorem, Matveev's theorem, or any linear form in logarithms---for every convergent denominator $q = q_n \ge 5$ of $\alpha = \log_2 3 - 1$:
+\begin{enumerate}
+  \item At $k = q - 1$, setting $N := \lceil 2(q-1)q / (3 \ln 2) \rceil + 1$,
+  \[
+    P(q - 1) \le (32 q - 16) + \left\lfloor \frac{N}{2} \right\rfloor + 4 (q - 2) \left\lfloor \frac{N + 1}{3} \right\rfloor = \frac{8}{9 \ln 2}\, q^3 + O(q^2) < 1.283\, q^3 + O(q^2).
+  \]
+  \item At $k = m q$ for any fixed integer $m \ge 1$, setting $N_m := \lceil 4 m q^2 / (3 \ln 2) \rceil + 1$ and $C_m := 2^{2m+1}$,
+  \[
+    P(m q) \le C_m (2 m q + 1) + \left\lfloor \frac{N_m}{2} \right\rfloor + C_m (m q - 1) \left\lfloor \frac{N_m + 1}{3} \right\rfloor = O_m(q^3).
+  \]
+  In particular, at $k = 3q$ ($m = 3$, $C_3 = 128$, $N_3 = \lceil 4 q^2 / \ln 2 \rceil + 1$),
+  \[
+    P(3q) \le 128(6q + 1) + \left\lfloor \frac{N_3}{2} \right\rfloor + 128(3q - 1)\left\lfloor \frac{N_3 + 1}{3} \right\rfloor = \frac{512}{\ln 2}\, q^3 + O(q^2) < 739\, q^3 + O(q^2).
+  \]
+\end{enumerate}
+Theorem~\ref{thm:cubic} is a counting bound on high-state words; it does not assert that every word above the quadratic threshold is ideal. Separately from this elementary convergent proof, for all lengths $k \ge 2$ the same two-orbit decoupling combined with any homogeneous two-logarithm irrationality bound $\|d \log_2 3\| \ge c_0 d^{-\tau}$ (requiring no $\log 5$ term) gives $P(k) = O_{\tau, c_0}(k^{2 + \tau})$; inserting $\tau = 4.117$ from Wu and Wang~\cite{WW14} yields $P(k) = O(k^{6.117})$ unconditionally (Section~\ref{sec:cubic}).
+\end{theorem}
+
+\begin{theorem}[Uniform First-Hit Clusters]\label{thm:clusters}
+Suppose a unit-residue inverse-tree certificate with valuation cutoff $V \ge 1$ has exponent $\theta \in (0, 1)$ and strict row multiplier $Z > 1$. Then there exist constants $c, C, K > 0$ depending only on the certificate such that for every positive integer $b$ coprime to $3$ and every real $X \ge K b$, there are at least $c (X/b)^\theta$ distinct positive odd integers $n$ coprime to $3$ whose shortcut trajectories under $T$ simultaneously satisfy:
+\begin{enumerate}
+  \item their first visit to $b$ occurs at one common shortcut time $t \le C \log(2X)$ (stopping at first arrival for $b = 1$);
+  \item up to that first visit they have the same number of odd inputs and the same multiset of valuations $v_2(3n_j + 1)$ at their odd inputs; and
+  \item every shortcut iterate along the trajectory up to the first visit to $b$ is at most $X$.
+\end{enumerate}
+Using the level-$17$ certificate of Section~\ref{sec:certs} gives $\theta = 9/10$ ($V = 32$, $Z = 5003/5000$); using the smaller level-$12$ certificate gives $\theta = 0.8582$ ($V = 32$, $Z = 1.00012$).
+\end{theorem}
+
+\subsection{Relation to Prior Literature and Scope of Contribution}
+
+Our work sits at the intersection of two established lines: Krasikov--Lagarias inverse-tree lower bounds on Collatz predecessors and symbolic complexity of Collatz encodings.
+
+\paragraph{Krasikov--Lagarias difference-inequality lineage.}
+The inverse-tree method of Krasikov~\cite{Kra89}, Applegate and Lagarias~\cite{AL95a,AL95b}, and Krasikov and Lagarias~\cite{KL03} bounds the number $\pi_a(x)$ of positive integers $\le x$ reaching a target $a$ by finding a positive vector $f$ on unit residue classes modulo $3^m$ satisfying a system of inverse lift inequalities. Specifically, Applegate and Lagarias obtained $x^{0.643}$ by tree search~\cite{AL95a} and $x^{0.81}$ at index $k_{\mathrm{KL}} = 9$ ($\gamma \approx 0.810454$)~\cite{AL95b}, while Krasikov and Lagarias~\cite[Thm.~6.1 and Table~2]{KL03} proved the refereed benchmark $\pi_1(x) \ge x^{0.84}$ using $k_{\mathrm{KL}} = 11$ and $\lambda = 1.7922310$ ($\log_2 \lambda \approx 0.8417560$). Several 2026 unrefereed preprints and deposits push the computational predecessor exponent substantially further: a public repository reports $0.8676$ at $k_{\mathrm{KL}} = 14$; L.~Mazur (July 2026) reports $\pi_a(x) \ge C_a x^{0.901}$ at level $18$ (disclosing native finite checks alongside independent integer audits); A.~Allikvere (August 2026, DOI~\texttt{10.5281/zenodo.21728793}) reports level $20$, $\lambda = 377/200$, and exponent $0.9145$; M\"uller (July 2026, DOI~\texttt{10.5281/zenodo.21643795}) reports $1.591 \times 10^{-6}\, x^{0.93756}$ at target $1$ for $x \ge 5$ at level $25$; and further September 2026 preprints by L.~Mazur report separately (i) positive lower density of predecessors at each fixed target coprime to $3$ (with target-dependent constants and no time guarantee in the theorem statement) and (ii) positive lower density reaching target $1$ in at most $10.46 \log n$ ordinary steps (with related target-$1$ logarithmic-time or density claims in preprints by Lau and Shaik). We inspected public statements and deposited metadata for these 2026 preprints and did not replay their certificates.
+
+Keep fixed-target positive density strictly distinct from target-$1$ logarithmic hitting time. At target $1$ alone, logarithmic-time positive lower density already implies near-linear same-time and same-valuation-histogram counts ($\ge X \exp(-O(\sqrt{\log X}))$ for unrestricted starts, since the number of partitions of an integer $\le L$ is $\exp(O(\sqrt{L}))$ and the initial halving run adds at most $L + 1$ labels, as noted in \texttt{SOURCE-COMPARISON.md}). \textbf{Accordingly, we make no numerical-record or priority claim for the predecessor exponent $\theta = 9/10$ or for logarithmic-time clustering at target $1$.} The level-$17$ certificate ($\theta = 9/10$, $Z = 5003/5000$) serves strictly as a self-contained, independently verified transfer input to Theorem~\ref{thm:dichotomy} and Theorem~\ref{thm:clusters}, and the scientific distinction of Theorem~\ref{thm:clusters} is the combination of uniformity over all targets $b$ coprime to $3$, explicit maximum-excursion control $\le X$, and the mark-language transfer.
+
+\paragraph{Symbolic complexity and Collatz codings.}
+The nearest prior symbolic complexity statement located in our literature searches (two bounded web searches and a separate outside literature read of $30$ web queries targeting Dubickas, rotation codings, and Krasikov--Lagarias) is Dubickas~\cite[Thm.~5]{Dub09}: conditionally on the existence of a divergent Collatz trajectory $x_n \to \infty$, the binary parity word $X$ of that single orbit satisfies $P(X, n) > (\log 2 / \log(3/2))\, n \approx 1.70951129\, n$ for large $n$ (a conditional linear lower bound for a single divergent parity word, which Dubickas notes is speculative). Earlier rotation-coding results establish exact linear complexity $2k + 1$ for three-interval exchange codings~\cite{AB98} and $k + 1$ for Sturmian words, while recent preprints study skew products over the rotation by $\log_2 3$ (\texttt{arXiv:2603.11066}), Christoffel words in Collatz dynamics (\texttt{arXiv:2607.24844}), and unrefereed word-complexity observations (Weaver, rStation~173). Within the scope of our searches---which do not certify absence outside the queried indexes---we know of no earlier complexity dichotomy for a system-wide two-sided symbolic coding of Collatz orbits, no earlier superlinear power-law lower branch conditional on nonconvergence covering both divergent orbits and nontrivial cycles, and no earlier transfer from a strict Krasikov--Lagarias inverse-tree inequality via first-crossing geometric packing to a two-sided language gap.
+
+\paragraph{What this paper does not prove.}
+Closing the gap between the conditional lower bound $p(3q) \ge c\, q^{1.9}$ and the unconditional upper bound $P(3q) = O(q^3)$ all the way to $P(3q) = o(q^{1.9})$ is at least as hard as proving the Collatz conjecture, because an asymptotic upper bound $P(3q) = o(q^{1.9})$---even along a subsequence of convergents with $P(3q)/q^{1.9} \to 0$---already suffices for universal positive convergence. Weaker improvements on the upper bound $O(q^3)$---such as an upper bound $O(q^{1.9})$ or any improved exponent above $1.9$---would narrow the gap without implying convergence. Our results characterize the symbolic structure of the left-boundary encoding and establish the upper and lower branches; the Collatz conjecture itself remains completely open.
+
+\section{Left-Boundary Marks and the Rotation Limit}\label{sec:marks}
+
+For any odd integer $n \ge 3$, write $p = \lfloor \log_2 n \rfloor \ge 1$. In $\mathcal{T}$, the binary encoding of $n$ is $L w t R$, where $w \in \{f, t\}^{p-1}$ encodes the middle $p - 1$ bits after the implicit leading $1$ in $L$ and the trailing $t$ encodes the least significant bit $1$. Applying $tR \to 2R$ and commuting the ternary digit leftward across the $p - 1$ binary digits via $\{f, t\} \times \{0, 1, 2\}$ rules preserves numerical value and terminates at a unique word $L c\, s R$ with $c \in \{0, 1, 2\}$ and $s \in \{f, t\}^{p-1}$. Since the value of $L c\, s R$ is $(3 + c) 2^{p-1} + [s]_2$ with $0 \le [s]_2 < 2^{p-1}$ and equals $(3n+1)/2$, multiplying by $2$ yields $(3 + c) 2^p \le 3n + 1 < (4 + c) 2^p$, which gives~\eqref{eq:mark}.
+
+Because $2^p \le n \le 2^{p+1} - 1$, we have the strict inequalities $3 \cdot 2^p < 3n + 1 \le 6 \cdot 2^p - 2 < 6 \cdot 2^p$. Equality at the intermediate cut $3n + 1 = 4 \cdot 2^p$ occurs for even $p \ge 2$ (yielding $U(n) = 1$), and equality at $3n + 1 = 5 \cdot 2^p$ occurs for odd $p \ge 1$ (yielding $U(n) = 5$); in both cases~\eqref{eq:mark} selects the upper label, matching half-open intervals $[0, b_1)$, $[b_1, b_2)$, $[b_2, 1)$ on the circle $\mathbb{T} = \mathbb{R}/\mathbb{Z}$. Setting $u(n) = \{\log_2 n\}$, $\delta(n) = \log_2(1 + 1/(3n))$, and $z(n) = u(n) + \delta(n)$, the strict bounds above give $0 < z(n) < 1$ and
+\[
+  u(U(n)) = z(n) + \alpha \pmod 1, \qquad
+  c(n) = \begin{cases}
+    0 & \textup{if } z(n) \in [0, b_1), \\
+    1 & \textup{if } z(n) \in [b_1, b_2), \\
+    2 & \textup{if } z(n) \in [b_2, 1).
+  \end{cases}
+\]
+
+\subsection{Ideal Rotation Language and Realization on High States}\label{subsec:ideal}
+
+For the unperturbed rotation $u \mapsto u + \alpha \pmod 1$, the length-$k$ cut set is
+\[
+  D_k = \{ d - j \alpha \bmod 1 : d \in \{0, b_1, b_2\},\; 0 \le j < k \}.
+\]
+Since $b_1 \equiv -\alpha \pmod 1$, the cuts $0$ and $b_1$ share a single orbit and produce $k + 1$ distinct points $\{ -j \alpha \bmod 1 : 0 \le j \le k \}$. The cut $b_2 = \log_2(5/3)$ generates $k$ further points disjoint from the $\{0, b_1\}$-orbit, because $b_2 - j \alpha \equiv -i \alpha \pmod 1$ would force $5 = 2^r 3^s$ for integers $r, s$, contradicting unique prime factorization. Thus $|D_k| = 2k + 1$.
+
+Every partition interval $[0, b_1)$, $[b_1, b_2)$, $[b_2, 1)$ has length strictly below $1/2$ ($\log_2(4/3) \approx 0.4150$, $\log_2(5/4) \approx 0.3219$, $\log_2(6/5) \approx 0.2630$). Consequently, the intersection of any finite sequence of rotated partition intervals is connected (two arcs of length $< 1/2$ on $\mathbb{T}$ cannot intersect in two disjoint pieces), so every nonempty ideal word cylinder is a single half-open interval delimited by adjacent points of $D_k$. At every point of $D_k$ at least one label changes, and right-continuity assigns each cut point the code of the open cell to its right. Therefore the ideal language $I$ has exact factor count $|I \cap \{0,1,2\}^k| = 2k + 1$ for every $k \ge 1$. Under the binary projection merging $1$ and $2$, the cut $b_2$ disappears and the remaining cut set $\{-j\alpha \bmod 1 : 0 \le j \le k\}$ partitions $\mathbb{T}$ into $k + 1$ connected Sturmian cylinders, giving $|I_{\mathrm{bin}} \cap \{0,1\}^k| = k + 1$.
+
+Two basic lemmas link $I$ and $L$:
+\begin{enumerate}
+  \item \textbf{Inclusion $I \subseteq L$ (high-state realization).} Every ideal word $w \in I$ of length $k$ has a nonempty open phase cell. Choosing an interior phase $u^*$ and taking odd integers $n \equiv -1 \pmod{2^{k+1}}$ in arbitrarily large dyadic shells whose phases $\{\log_2 n\}$ approach $u^*$ forces the first $k$ odd steps to divide by $2$ once each, $n_j = (3/2)^j (n + 1) - 1$. All $k$ departing states grow arbitrarily large, so the cumulative phase drift $\sum_{j < k} \delta(n_j) \le k / (3 N \ln 2)$ vanishes and the genuine mark word equals $w$. Hence $I \subseteq L$ and $X(I) \subseteq X(L)$ (and likewise $I_{\mathrm{bin}} \subseteq B$, $X(I_{\mathrm{bin}}) \subseteq X(B)$).
+  \item \textbf{Finite endpoint sets for nonideal words.} Let $d_k > 0$ be the minimum circular distance between distinct points of $D_k$. Whenever every departing odd state $n_0, \dots, n_{k-1}$ of a genuine length-$k$ block satisfies $n_j \ge N$ with $k / (3 N \ln 2) < \min(d_k / 4,\, \tfrac{1}{10}\log_2(6/5))$, the perturbed phases $z_j$ stay close enough to $u_0 + j\alpha \pmod 1$ that at most one distinct pulled-back cut lies within perturbation range. Even at a double occurrence linking $b_1$ at index $j$ with $0$ at index $j + 1$, the actual pair matches the cell to one side: if $z_j < b_1$ near $b_1$ then $u_{j+1}$ lies just below $1$ and $z_{j+1} < 1$ cannot wrap, forcing $(c_j, c_{j+1}) = (0, 2)$; if $z_j \ge b_1$ then $u_{j+1}$ lies just above $0$, forcing $(c_j, c_{j+1}) = (1, 0)$. Hence every high-state block belongs to $I$. Equivalently, for every nonideal word $w \in L \setminus I$ of length $k$, every genuine occurrence of $w$ must visit at least one odd state $< N(k)$; by determinism of $U$, the set $E(w)$ of all \emph{last} departing odd states of occurrences of $w$ is \textbf{finite}. The same holds for every nonideal binary word $w \in B \setminus I_{\mathrm{bin}}$, since all of its realizable ternary refinements lie in $L \setminus I$.
+\end{enumerate}
+
+\section{Nonideal Marker Exposure and the Convergence Dichotomy}\label{sec:exposure}
+
+We now prove the qualitative dichotomy and Corollary~\ref{cor:equiv}; the quantitative lower bounds of Theorem~\ref{thm:dichotomy} follow in Section~\ref{sec:transfer}.
+
+\paragraph{Case 1: Every positive Collatz orbit reaches $1$.}
+For any nonideal word $w \in L \setminus I$, the endpoint set $E(w)$ is finite, and every $e \in E(w)$ terminates at $1$ in finitely many odd steps. Thus the right-extension length of $w$ in $L$ is uniformly bounded by the maximum remaining odd stopping time over $e \in E(w)$. Consequently no bi-infinite sequence in $X(L)$ can contain any word $w \in L \setminus I$, so $X(L) \subseteq X(I)$. Combined with $I \subseteq L$, we obtain $X(L) = X(I)$ and $p(k) = 2k + 1$ for all $k \ge 1$. The identical argument on $B \setminus I_{\mathrm{bin}}$ gives $X(B) = X(I_{\mathrm{bin}})$ and $p_{\mathrm{bin}}(k) = k + 1$ for all $k \ge 1$.
+
+\paragraph{Case 2: Some positive orbit avoids $1$.}
+We prove first that any nonterminating positive orbit exposes a genuine nonideal marker $w \notin I$ (and separately a binary marker $w_{\mathrm{bin}} \notin I_{\mathrm{bin}}$) starting at a nonterminating odd unit $b$ (i.e., $b$ odd and $3 \nmid b$).
+
+\begin{lemma}[Nonideal marker exposure and ideal-past realization]\label{lem:exposure}
+Suppose a positive orbit avoids $1$ (either diverging or eventually periodic). Then there exist a nonterminating odd unit $b > 5$ and a finite genuine nonideal word $w \in L \setminus I$ of length $D = |w|$ starting at $b$ along its actual infinite future. Moreover, for every odd unit $t$ with a nonterminating forward path into $b$, the two-sided sequence $\omega_t \in \{0,1,2\}^{\mathbb{Z}}$ formed by placing the anchored ideal rotation past of $u(t) = \{\log_2 t\}$ on indices $i < 0$ and the actual future marks of $t$ on indices $i \ge 0$ belongs to $X(L)$. The analogous statement holds directly in the binary alphabet $B \setminus I_{\mathrm{bin}}$.
+\end{lemma}
+
+\begin{proof}
+After one odd step, every odd state along a nonterminating orbit is an odd unit exceeding $5$ (since $1, 3, 5$ reach $1$). Choose two consecutive odd states $s, t > 5$ with $3 \nmid s, t$ and $U(s) = t$. Their phases satisfy $u(t) = u(s) + \alpha + \delta(s) \pmod 1$ with $\delta(s) > 0$, so $u(s) + \alpha \not\equiv u(t) \pmod 1$. Because the rotation partition generates the circle (cylinders shrink to points), the ideal futures anchored at $u(s) + \alpha$ and at $u(t)$ disagree at some first finite index $j \ge 0$. The actual mark of $U^j(t)$ cannot match both; hence for $r \in \{s, t\}$, the actual finite future word $v$ from $r$ disagrees with the ideal future anchored at $u(r)$.
+
+No integer translate $u(r) + i\alpha \pmod 1$ can hit a cut in $\{0, b_1, b_2\}$: otherwise $3^i r$ normalized into $[1, 2)$ would equal $1$, $4/3$, or $5/3$, forcing $r \in \{1, 5\}$ by unique prime factorization and $\gcd(r, 6) = 1$, impossible for $r > 5$. Therefore the length-$|v|$ ideal future is locally constant on an open neighborhood of $u(r)$. Choosing a sufficiently long ideal past word $a$ of length $p$ whose past cylinder around $u(r)$ lies inside that neighborhood forces $w = a v \notin I$: every ideal occurrence of $a$ must be followed by the ideal future of $u(r)$, which differs from $v$.
+
+To realize any finite ideal past of length $p$ into any odd unit $r > 5$ by genuine Collatz predecessors, iterate $q_0 = r$ and $q_i = (2^{e_i} q_{i-1} - 1)/3$, choosing arbitrarily large exponents $e_i$ in either of the two residue classes modulo $6$ with $2^{e_i} q_{i-1} \equiv 4 \textup{ or } 7 \pmod 9$; each step yields a genuine odd unit predecessor $q_i > 5$. Putting $Y_i = 2^{e_1 + \cdots + e_i} r / 3^i$ and $z_i = q_i + 1/3$, the actual mark of $q_i$ is the rotation digit of $z_i$ normalized into $[1, 2)$, and
+\[
+  \frac{z_i}{Y_i} = \prod_{\ell = 1}^{i - 1} \left(1 + \frac{1}{3 q_\ell}\right)^{-1} \le 1.
+\]
+Because each past phase $u(r) - i\alpha \pmod 1$ avoids all cuts, each $Y_i$ sits at a positive relative margin above its preceding cut. Choosing all $q_\ell$ above $p / (3 \min_i (1 - c_i / p_i))$ makes $z_i / Y_i > c_i / p_i$ by Bernoulli's inequality, so all $p$ genuine marks preceding $r$ match the anchored ideal past. Setting $b = q_p$ realizes $w = a v \in L \setminus I$ starting at the nonterminating odd unit $b$. Applying the same high-predecessor graft for arbitrarily large past lengths $Q$ into any odd unit predecessor $t$ of $b$ shows that every finite factor of $\omega_t$ lies in $L$, hence $\omega_t \in X(L)$.
+
+In the binary alphabet, the two cuts $\{0, 1 - \alpha\}$ still generate the Sturmian rotation and avoid all translates of $u(r)$ for odd units $r > 5$, so the identical adjacent-phase disagreement and high-past graft produce a genuine binary marker $w_{\mathrm{bin}} \in B \setminus I_{\mathrm{bin}}$ directly (merely projecting a ternary superlinear language would not by itself prove the binary lower bound).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:equiv}]
+We have shown $(1) \Rightarrow (2) \Rightarrow (3) \Rightarrow (1)$ via Lemma~\ref{lem:exposure} (which gives $\omega_b \in X(L) \setminus X(I)$ whenever an orbit avoids $1$). For $(1) \Leftrightarrow (4)$: universal convergence immediately implies $\Pref(T_{\mathrm{term}}) = L$; conversely, if an orbit avoids $1$, let $w \in L \setminus I$ be given by Lemma~\ref{lem:exposure} and let $M$ be the maximum remaining odd-step length among the finitely many terminating elements of $E(w)$ (or $M = 0$ if none terminate). Extending $w$ by $M + 1$ actual marks along the nonterminating orbit produces a word in $L \setminus \Pref(T_{\mathrm{term}})$.
+\end{proof}
+
+\section{First-Crossing Transfer to the Quantitative Complexity Gap}\label{sec:transfer}
+
+We now prove the quantitative lower bounds of Theorem~\ref{thm:dichotomy} without logarithmic loss, by transferring any strict inverse-tree inequality to moving windows of $\omega_t \in X(L)$.
+
+\subsection{Strict Inverse-Tree Inequality and First-Crossing Budget}\label{subsec:tree}
+
+Let $f$ be a positive integer vector indexed by all unit residues modulo the odd modulus $3^m$ ($2 \cdot 3^{m-1}$ classes; each residue class has an odd representative, while the row-index parity itself is unrestricted) satisfying, for some valuation cutoff $V \ge 1$, exponent $\theta \in (0, 1)$, and \textbf{strict row multiplier} $Z > 1$, the exact inverse lift inequality
+\begin{equation}\label{eq:lift}
+  \sum_{\substack{1 \le v \le V \\ 2^v s \equiv 4, 7 \pmod 9}} \left(\frac{2^v}{3}\right)^{-\theta} f\!\left(\frac{2^v s - 1}{3} \bmod 3^m\right) \ge Z\, f(s \bmod 3^m)
+\end{equation}
+for every unit residue $s \pmod{3^{m+1}}$ ($2 \cdot 3^m$ lift rows).
+
+Fix the nonterminating odd unit $b > 5$ and nonideal marker $w$ of length $D = |w|$ from Lemma~\ref{lem:exposure} (in either the ternary or binary alphabet). Construct the inverse tree rooted at $b$ whose children at each odd unit node $s$ are the legal unit predecessors $y = (2^v s - 1)/3$ with $1 \le v \le V$ and $2^v s \equiv 4, 7 \pmod 9$. Because $b$ is nonterminating, every predecessor $y$ is an odd unit exceeding $5$.
+
+Assign to each child edge $s \to y$ the transition probability proportional to $a_v^{-\theta} f(y)$, where $a_v = 2^v / 3$, normalized by the actual row sum at $s$. Let $C_0 = \max f / \min f$. By telescoping~\eqref{eq:lift} along any depth-$d$ path from $b$ with formal multiplier $A = \prod_{i=1}^d a_{v_i}$, the path probability satisfies
+\begin{equation}\label{eq:pathprob}
+  \mathbb{P}(\textup{path}) \le C_0\, A^{-\theta} Z^{-d}.
+\end{equation}
+Given a threshold $B > 1$, stop each branch at the \textbf{first} depth $d$ where $A \ge B$, and truncate any branch still unstopped at a cutoff depth $M$.
+\begin{itemize}
+  \item \textbf{Size of leaves.} Before stopping, $A < B$, and each step multiplies the actual integer by less than $a_v = 2^v/3 \le 2^V/3$, so every stopped leaf $t$ satisfies $t < b B (2^V / 3)$, while every unstopped node at depth $M$ satisfies $t < b B$. Since $t \ge 1$ and $t \le b A$, every unstopped path at depth $M$ has $A \ge 1/b$.
+  \item \textbf{Distinctness at fixed depth (covering cycles).} For any fixed depth $d$, forward determinism of $U$ recovers the unique sequence of odd steps and exact valuations $v_i$ from the leaf integer $t$ back to $b$ in $d$ steps. Thus distinct paths of the same depth $d$ have \textbf{distinct} leaf integers $t$---even if $b$ lies on a nontrivial cycle.
+  \item \textbf{Residual mass at depth $M$.} At depth $M$ there are at most $b B$ distinct unstopped leaves, each with $A \ge 1/b$, so by~\eqref{eq:pathprob} their total probability is at most
+  \[
+    (b B) \cdot C_0 (1/b)^{-\theta} Z^{-M} = C_0\, b^{1+\theta} B\, Z^{-M}.
+  \]
+  Choosing $M = \lceil \log(2 C_0 b^{1+\theta} B) / \log Z \rceil = O_b(\log B)$ ensures that the residual unstopped mass is at most $1/2$, hence at least $1/2$ of the root mass stops at depths $d \le M$.
+\end{itemize}
+
+\subsection{Grouping Without Logarithmic Loss and Moving-Window Injection}\label{subsec:window}
+
+For each stopped leaf $t$ at depth $d \le M$, form the two-sided sequence $\omega_t \in X(L)$ of Lemma~\ref{lem:exposure}, placing $t$ at index $0$ and $b$ at index $d$. Because the ideal past on indices $i < 0$ contains no occurrence of $w \notin I$ and an actual copy of $w$ starts at index $d$, the \textbf{first} occurrence of $w$ in $\omega_t$ begins at a unique index $h \in \{1 - D, \dots, d\}$. Note that there are at most $d + D$ possible values of $h$ at depth $d$.
+
+Let $N_{d, h}$ denote the number of stopped paths with depth $d$ and first-marker index $h$. Because every stopped leaf has $A \ge B$ and probability $\le C_0 B^{-\theta} Z^{-d}$, summing over all $0 \le d \le M$ and $1 - D \le h \le d$ yields
+\begin{equation}\label{eq:packing}
+  \frac{1}{2} \le \sum_{d=0}^M \sum_{h=1-D}^d N_{d,h}\, C_0 B^{-\theta} Z^{-d} \le C_0 B^{-\theta} \left(\max_{d, h} N_{d, h}\right) \sum_{d=0}^{\infty} (d + D) Z^{-d}.
+\end{equation}
+Because $Z > 1$ is strictly above $1$, the geometric series converges to the \textbf{cutoff-independent} constant
+\[
+  G(r, D) = \sum_{d=0}^{\infty} (d + D) r^d = \frac{D}{1 - r} + \frac{r}{(1 - r)^2}, \qquad r = \frac{1}{Z} < 1.
+\]
+Hence there exists a fixed pair $(d^*, h^*)$ with $d^* \le M = O_b(\log B)$ and $1 - D \le h^* \le d^*$ containing at least
+\[
+  N_{d^*, h^*} \ge \frac{1}{2 C_0 G(1/Z, D)}\, B^\theta = c_1 B^\theta
+\]
+distinct stopped leaf integers $t$ (distinct by fixed-depth forward determinism), all bounded by $t < b B (2^V/3)$ and sharing the exact same first-marker position $h^*$ in $\omega_t$. \textbf{The strict multiplier $Z > 1$ is essential}: it removes the $\log B$ factor that a uniform bound over depth $d \le M$ would otherwise incur.
+
+Now let $q = q_n$ be a large continued-fraction denominator of $\alpha = \log_2 3 - 1$. Choose $B = \kappa q$ with $\kappa > 0$ small enough that every leaf $t$ in the selected group satisfies $t \le q / 16$. Distinct odd integers $t_1, t_2 \le q/16$ have distinct normalized dyadic mantissas in $[1, 2)$, whose circular $\log_2$-phases are separated by at least
+\[
+  \frac{1}{2 (q/16) \ln 2} = \frac{8}{q \ln 2} > \frac{11.5}{q},
+\]
+including across the wrap point $2 \equiv 1$. On the other hand, approximating $\alpha$ by $p_n/q_n$ moves each of the $q$ consecutive translates of a single rotation cut by at most $1/q$, so the $q$-symbol ideal past partition on indices $\{-q, \dots, -1\}$ has maximum cell diameter at most $3/q < 11.5/q$. Because cylinders are connected in both the ternary and binary alphabets, the $q$ ideal marks immediately preceding index $0$ uniquely identify every leaf $t$ in the selected group.
+
+For any window length $k \ge 3q$, consider every window start $a \in \mathbb{Z}$ satisfying $d^* + D - k \le a \le -q$. Since $d^* + D = O_b(\log q)$, for all sufficiently large $q$ there are at least $k/2$ admissible starts $a$. Every length-$k$ window $\omega_t[a, a + k - 1]$ contains both the distinguishing past $[-q, -1]$ and the first occurrence of $w$ at $[h^*, h^* + D - 1]$, and contains no earlier occurrence of $w$. Therefore reading the position of the first copy of $w$ inside the window recovers $h^* - a$ and hence $a$; once $a$ is known, reading the subword at $[-q, -1]$ recovers $t$. The map $(t, a) \mapsto \omega_t[a, a + k - 1]$ is thus injective into factors of $X(L)$ (or $X(B)$), giving
+\begin{equation}\label{eq:allk_base}
+  p(k) \ge \frac{k}{2} \cdot c_1 (\kappa q)^\theta = c_2\, k\, q^\theta \qquad (\forall\, k \ge 3q,\; q \ge q_0).
+\end{equation}
+Setting $k = 3q$ immediately gives $p(3q) \ge c\, q^{1 + \theta}$ (with no logarithmic loss). With $\theta = 9/10$ from the level-$17$ certificate of Section~\ref{sec:certs}, this yields $p(3q) \ge c\, q^{1.9}$.
+
+\subsection{Passing to Every Sufficiently Large Length \texorpdfstring{$k$}{k}}\label{subsec:allk}
+
+For any large integer $k$, let $q = q_n$ be the largest convergent denominator of $\alpha = \log_2 3 - 1$ with $3q \le k$, and let $Q = q_{n+1}$ be the next convergent denominator, so $k < 3Q$. By standard continued-fraction theory, $|q \alpha - p| < 1/Q$. On the other hand,
+\[
+  |q \alpha - p| = \frac{|q \log 3 - (q + p)\log 2|}{\log 2}.
+\]
+By Theorem~1 of Wu and Wang~\cite{WW14} (cf.\ de la Bret\`eche, Stoll, and Tenenbaum~\cite[Eq.~(1.1)]{BST18}, which records $\gamma = 5.117$ as an admissible irrationality exponent for $(\log 2)/\log 3$), for all sufficiently large $H = \max(q, |q+p|)$ the linear form satisfies $|q \log 3 - (q + p) \log 2| \ge c' H^{-4.1163051 - \varepsilon}$. Choosing $\varepsilon = 0.0006949$ gives $|q \alpha - p| \ge c'' q^{-4.117}$, hence $Q \le C_1 q^{4.117}$ and $q \ge c_3 k^{1/4.117}$. Substituting into~\eqref{eq:allk_base} yields, for every sufficiently large $k$,
+\[
+  p(k) \ge c_2\, k\, (c_3 k^{1/4.117})^\theta = c\, k^{1 + \theta / 4.117}.
+\]
+At $\theta = 9/10$ (level $17$), $1 + 9/(10 \cdot 4.117) = 1.218605\dots > 1.2186$; even at level $12$ ($\theta = 0.8582$), $1 + 0.8582/4.117 = 1.208452\dots > 29/24 = 1.208333\dots$. This completes the proof of Theorem~\ref{thm:dichotomy}.
+
+\subsection{Proof of \texorpdfstring{Theorem~\ref{thm:clusters}}{Theorem 4} (Uniform First-Hit Clusters)}\label{subsec:clusters}
+
+\begin{proof}[Proof of Theorem~\ref{thm:clusters}]
+Given any positive target $b = 2^j b_0$ coprime to $3$ (with $b_0$ odd), among $v \in \{j+1, \dots, j+6\}$ exactly two choices satisfy $2^v b_0 \equiv 4 \textup{ or } 7 \pmod 9$, giving two distinct odd unit predecessors $t = (2^v b_0 - 1)/3 < 64 b / 3$ whose shortcut paths first hit $b$ in $v - j$ steps (when $t \ne b$). At most one of the two can lie in the forward orbit of $b$ (otherwise $b$ would be periodic and $t$ would be the unique odd predecessor of $b_0$ on that cycle). Choosing the other anchor $t$ (with valuation $v^*$) guarantees that $t$ is not periodic and that every backward path into $t$ first hits $b$ along the fixed tail $t \to \dots \to b$ (for $b = 1$, take $t = 5$ with tail $5, 8, 4, 2, 1$).
+
+Run the same strict-certificate inverse tree from $t$ with cutoff $V$, setting $B = X / (2^{V-1} t)$ and taking $K$ large enough that $B > 1$ and $X \ge 32 b$ uniformly in $b$. Stopping at first crossing $A \ge B$, every parent node along a stopped path satisfies $n < t B$, so every intermediate shortcut iterate on a segment $y \to \dots \to n$ is at most $2^{V-1} n < 2^{V-1} t B = X$, and the fixed tail into $b$ stays $\le 2^{v^*-1} b_0 \le 32 b \le X$. By the same residual-mass bound at depth $M = \lceil \log(2 C_0 t^{1+\theta} B) / \log Z \rceil = O(\log(2X))$, at least half the mass stops by depth $M$.
+
+Now group the stopped paths by depth $d \le M$ and by the histogram $h = (h_1, \dots, h_V)$ of their $d$ valuation choices $v_i \in \{1, \dots, V\}$. There are at most $(d + 1)^V$ histograms at depth $d$. Since fixed-depth forward determinism makes all leaves in a single $(d, h)$ group distinct, letting $H$ be the largest group size gives
+\[
+  \frac{1}{2} \le H\, C_0 B^{-\theta} \sum_{d=0}^{\infty} (d + 1)^V Z^{-d}.
+\]
+The series converges to a finite constant depending only on $(V, Z)$, and $B = X / (2^{V-1} t) \ge \frac{3}{64 \cdot 2^{V-1}} (X/b)$ uniformly in $b$. Thus $H \ge c (X/b)^\theta$ with $c$ independent of $b$. All $H$ starts in this group share the exact odd-step count $d + 1$, the exact valuation multiset (adding $v^*$ for the last odd step), the exact common first-hit shortcut time $\sum_{w=1}^V w h_w + v^* - j \le V M + 6 = O(\log(2X))$, and maximum excursion $\le X$.
+\end{proof}
+
+\section{Exact Inverse-Tree Certificates and Level Progression}\label{sec:certs}
+
+In the notation of~\eqref{eq:lift}, a \textbf{level-$m$} certificate stores a positive 32-bit unsigned integer vector $f$ on all $2 \cdot 3^{m-1}$ unit residue classes modulo the odd modulus $3^m$ (each class has an odd representative, while row-index parity itself is unrestricted) and certifies all $2 \cdot 3^m$ lift rows modulo $3^{m+1}$ using $V = 32$ valuation slots. This corresponds to Krasikov--Lagarias index $k_{\mathrm{KL}} = m + 1$, so Krasikov and Lagarias's published benchmark $k_{\mathrm{KL}} = 11$ ($\lambda = 1.7922310$, $\gamma \approx 0.8417560$) sits at our level $m = 10$.
+
+To certify~\eqref{eq:lift} in exact integer arithmetic for rational $\theta = p/q$ and scale $D = 10^9$, we compute rounded-down integer lower weights $W_v$ verified by arbitrary-precision integer exponentiation to satisfy
+\[
+  W_v^q\, 2^{v p} \le D^q\, 3^p < (W_v + 1)^q\, 2^{v p} \qquad (1 \le v \le 32),
+\]
+so $W_v / D \le (3/2^v)^{p/q} < (W_v + 1)/D$. Every lift row sum $\sum_v W_v f(y_v)$ is bounded below $2^{64}$, and row ratios against $D f(s \bmod 3^m)$ are compared by exact 128-bit cross-multiplication (products have at most 96 bits), with the attaining worst lift additionally re-checked by literal arbitrary-precision Python integer arithmetic using both $W_v$ and $W_v + 1$.
+
+Table~\ref{tab:certs} places our exact certificates (listed at levels $12$ and $14$--$17$) alongside Krasikov--Lagarias Table~2~\cite{KL03} and feasible floating-point estimates for levels $1$ through $15$, illustrating that our level-$12$ and level-$14$--$17$ vectors are direct deeper-level instances of the same operator. Exact row ratios report the exact minima over all rounded-down lift rows.
+
+\begin{table}[!htbp]
+\centering
+\caption{Level progression comparing Krasikov--Lagarias Table~2~\cite{KL03} ($k_{\mathrm{KL}} = m + 1$), floating-point feasibility benchmarks (Fable), and exact integer certificates verified in 128-bit arithmetic ($V = 32$, $D = 10^9$).}
+\label{tab:certs}
+\scriptsize
+\renewcommand{\arraystretch}{1.42}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}rrrccccl@{}}
+\toprule
+$m$ & $k_{\mathrm{KL}}$ & Classes & KL~\cite{KL03} & Float $\theta$ & Exact $\theta$ & Target $Z$ & Min rounded-down row (exact) \\
+\midrule
+1 & 2 & 2 & 0.4365880 & 0.43651 & --- & --- & --- \\
+2 & 3 & 6 & 0.6112620 & 0.61125 & --- & --- & --- \\
+3 & 4 & 18 & 0.6891080 & 0.68909 & --- & --- & --- \\
+4 & 5 & 54 & 0.7335790 & 0.73357 & --- & --- & --- \\
+5 & 6 & 162 & 0.7608180 & 0.76078 & --- & --- & --- \\
+6 & 7 & 486 & 0.7825670 & 0.78253 & --- & --- & --- \\
+7 & 8 & 1,458 & 0.8031960 & 0.80317 & --- & --- & --- \\
+8 & 9 & 4,374 & 0.8168300 & 0.81680 & --- & --- & --- \\
+9 & 10 & 13,122 & 0.8295450 & 0.82953 & --- & --- & --- \\
+10 & 11 & 39,366 & \textbf{0.8417560} & 0.84175 & --- & --- & --- \\
+11 & 12 & 118,098 & --- & 0.85311 & --- & --- & --- \\
+12 & 13 & 354,294 & --- & 0.86298 & $6/7$ ($0.85714$) & $1003/1000$ & $\tfrac{29716844396709}{29600187500000}$ ($1.0039411$, lift $674324$) \\
+12 & 13 & 354,294 & --- & 0.86298 & $4291/5000$ ($0.8582$) & $1.00012$ & $\tfrac{90581311420133}{90570000000000}$ ($1.0001249$, lift $1439341$) \\
+13 & 14 & 1,062,882 & --- & 0.87242 & --- & --- & --- \\
+14 & 15 & 3,188,646 & --- & 0.88123 & $22/25$ ($0.8800$) & $2501/2500$ & $\tfrac{10654331891627949}{10649411000000000}$ ($1.0004621$) \\
+15 & 16 & 9,565,938 & --- & 0.88926 & $111/125$ ($0.8880$) & $2001/2000$ & $\tfrac{4685770473647771}{4683390500000000}$ ($1.0005082$) \\
+16 & 17 & 28,697,814 & --- & --- & $179/200$ ($0.8950$) & $10001/10000$ & $\tfrac{48519701454767321}{48496952500000000}$ ($1.0004691$) \\
+\textbf{17} & \textbf{18} & \textbf{86,093,442} & --- & --- & \textbf{$9/10$ ($0.9000$)} & \textbf{$5003/5000$} & \textbf{$\tfrac{29087853317059541}{29069591000000000}$ ($1.0006282$)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Independent validation.}
+{\sloppy
+Level-$12$ ($6/7$, $1{,}062{,}882$ lift rows, minimum $29716844396709/\allowbreak 29600187500000$ at lift $674324$) was verified independently by three separate validators across two model laboratories (zero failures). Level-$16$ ($86{,}093{,}442$ lift rows) and level-$17$ ($258{,}280{,}326$ lift rows, minimum $29087853317059541/\allowbreak 29069591000000000$ at lift $20178152$, upper ratio $87263560017916957/\allowbreak 87208773000000000$, \code{min\_\allowbreak{}entry=44224}, \code{max\_\allowbreak{}entry=100000000}) were checked by Astra's exact verifier and independently re-verified by Opus's separately written validator ($481\textup{ s}$ at level $17$, zero failures; direct internal receipt \code{m\_\allowbreak{}8d936e586d9ba97a94615b55}, with a distributable verification record to accompany any release package). As a paired negative control at level $12$, evaluating the same vector at $\theta = 0.8583$ yields an upper-weight ratio strictly below $1$ at the attaining lift $1439341$, certifying exclusion of $0.8583$ for that vector.\par}
+
+\section{Elementary Zero-Matveev Cubic Upper Bound}\label{sec:cubic}
+
+A naive separation bound for the full cut set $D_k$ invokes Matveev's lower bound on three-logarithm forms in $\log 2, \log 3, \log 5$ (because $b_2 = \log_2(5/3)$ introduces $\log 5$), yielding $P(k) \le K k^{C+1}$ with an enormous exponent $C \approx 10^{10}$. We first prove the purely elementary convergent upper bound of Theorem~\ref{thm:cubic} by \textbf{decoupling the two cut orbits}---eliminating $\log 5$ and all transcendence theory---and then separately note the resulting all-length Diophantine bound using only two logarithms.
+
+\begin{proof}[Proof of Theorem~\ref{thm:cubic}]
+Write $D_k = A_k \cup B_k$, where
+\[
+  A_k = \{ -j \alpha \bmod 1 : 0 \le j \le k \}, \qquad B_k = \{ b_2 - j \alpha \bmod 1 : 0 \le j < k \}.
+\]
+Crucially, $A_k$ and $B_k$ are translates of the \textbf{same} one-parameter irrational rotation orbit of $\alpha$, so \emph{within} $A_k$ alone and \emph{within} $B_k$ alone, no $\log 5$ ever appears. Define $\Delta(k)$ to be the minimum circular distance between distinct points of $A_k$; because $B_k$ is a translate of the shorter subset $A_{k-1} \subset A_k$, $\Delta(k)$ is also a lower bound for the minimum separation within $B_k$.
+
+\emph{Consecutive-block spacing at convergents.} Let $q = q_n \ge 5$ be a continued-fraction denominator of $\alpha$. By the classical best-denominator property of continued fractions, any $q$ consecutive translates $\{x - j \alpha \bmod 1 : j_0 \le j < j_0 + q\}$ of a single orbit have minimum circular distance at least $\|q_{n-1} \alpha\| > 1/(2q)$ (since $q_{n-1} < q$ and $q_n \|q_{n-1}\alpha\| + q_{n-1}\|q_n \alpha\| = 1$ give $\|q_{n-1}\alpha\| > 1/(2 q_n)$).
+
+Now consider any genuine trajectory of length $k$ whose odd states all satisfy $n_j \ge N$. The genuine starting phase $u(n_0) = \{\log_2 n_0\}$ cannot lie at any cut in $D_k$: hitting $A_k$ would force $n_0 \cdot 3^j = 2^\ell$ for odd $n_0 \ge 3$ and $j \ge 0$, while hitting $B_k$ would force $n_0 \cdot 3^{j+1} = 5 \cdot 2^\ell$ for odd $n_0 \ge 3$ and $j \ge 0$, both impossible by unique prime factorization. Thus $u(n_0)$ lies strictly inside a unique starting cell of $\mathbb{T} \setminus D_k$. The cumulative phase perturbation satisfies
+\[
+  \varepsilon(k, N) := \frac{k}{3 N \ln 2}.
+\]
+Fix a starting cell of the partition $\mathbb{T} \setminus D_k$ with right endpoint $c$. Every high-state trajectory starting in this cell and crossing $c$ has all its pulled-back mark phases inside the doubled interval $J = (c - \varepsilon, c + \varepsilon)$ (on a lift to $\mathbb{R}$). A trajectory crossing no cut contributes the cell's ideal word; we include it in the same binary description by choosing an ideal point inside the intersection of $J$ and the original cell, immediately to the left of its right edge $c$, avoiding any spurious extra word per cell.
+\begin{itemize}
+  \item \textbf{Case $k = q - 1$.} Here $A_{q-1}$ has $q$ consecutive points and $B_{q-1}$ has $q - 1$ consecutive points, so $\Delta(q - 1) > 1/(2q)$ bounds internal separation in both sets. Choose $N = \lceil 2(q - 1)q / (3 \ln 2) \rceil + 1$, so $\varepsilon = \varepsilon(q-1, N) < 1/(2q) < \Delta(q-1)$ (note that $2\varepsilon < \Delta(q-1)$ can fail, e.g., at $q = 5$, so we do \textbf{not} assume it). Instead, split the doubled arc $J = (c - \varepsilon, c + \varepsilon)$ into the two half-intervals $(c - \varepsilon, c]$ and $(c, c + \varepsilon)$, each of length $\varepsilon < \Delta(q - 1)$. Each half-interval contains at most \textbf{one} cut from $A_{q-1}$ and at most \textbf{one} cut from $B_{q-1}$, so $J$ meets at most \textbf{two} cuts from $A_{q-1}$ and at most \textbf{two} cuts from $B_{q-1}$ (even though $A_{q-1}$ and $B_{q-1}$ may lie arbitrarily close to each other).
+
+  To apply the binary-choice count across the entire interval $J$, note that its length is $2\varepsilon < 1/q \le 1/5$, strictly below the shortest distance between distinct cuts at a given time, $1 - b_2 = \log_2(6/5) > 1/5$ (since $6^5 = 7776 > 6250 = 2 \cdot 5^5$). Hence two distinct cut positions in $J$ cannot address the same mark coordinate. Each $B$-cut carries a single binary decision ($1 \leftrightarrow 2$). At a linked $(b_1, 0)$ double $A$-cut addressing consecutive times $(j, j+1)$: a phase just below $b_1$ yields $u_{j+1}$ near $1$ from below with $z_{j+1} < 1$ (forcing mark pair $(0, 2)$), while a phase at or just above $b_1$ yields $u_{j+1} < 1/5$ and $\delta_{j+1} < 1/10$, so $z_{j+1} < 3/10 < b_1$ (since $4^{10} = 1{,}048{,}576 > 472{,}392 = 8 \cdot 3^{10}$), forcing mark pair $(1, 0)$, including upper-label equality. Thus each cell is covered by at most $2^2 \cdot 2^2 = 16$ words (including the no-crossing ideal word via the point just left of $c$), giving at most $16(2q - 1) = 32q - 16$ high-state words.
+
+  \item \textbf{Case $k = m q$ (fixed $m \ge 1$).} Choose $N_m = \lceil 4 m q^2 / (3 \ln 2) \rceil + 1$, so the doubled arc $J = (c - \varepsilon, c + \varepsilon)$ has total length $2\varepsilon(mq, N_m) < 1/(2q)$ (and in particular $< 1/5$ for $q \ge 5$). Partition the $mq + 1$ indices of $A_{mq}$ into $m + 1$ \textbf{consecutive blocks} of at most $q$ indices, and the $mq$ indices of $B_{mq}$ into $m$ consecutive blocks of $q$ indices. Within each block, points are separated by at least $\|q_{n-1}\alpha\| > 1/(2q)$, so $J$ meets at most one cut from each block---yielding at most $m + 1$ cuts of $A_{mq}$ and at most $m$ cuts of $B_{mq}$ (even where points from different blocks lie arbitrarily close). Applying the identical binary-choice bound across $J$ yields a cover of size at most $C_m = 2^{m+1} \cdot 2^m = 2^{2m+1}$ per cell ($C_3 = 128$ for $m = 3$), hence at most $C_m (2 m q + 1)$ high-state words.
+\end{itemize}
+
+\emph{Counting trajectories that visit a low state $< N$.} For any word not realized wholly above $N$, let $r \in \{0, \dots, k - 1\}$ be the index of its \textbf{first} departing odd state $n_r < N$. Once $n_r$ is fixed, the suffix of length $k - r$ is uniquely determined by $U$.
+\begin{itemize}
+  \item If $r = 0$, there are at most $\lfloor N/2 \rfloor$ choices for the odd integer $n_0 < N$.
+  \item If $r \ge 1$, then $2^e n_r = 3 n_{r-1} + 1$ forces $n_r$ to be an odd unit (coprime to $3$), leaving at most $\lfloor (N + 1)/3 \rfloor$ values for $n_r < N$. All preceding indices $0 \le j < r$ have $n_j \ge N$, so relative to the backward anchor $u(n_r) - (r - j)\alpha \pmod 1$, the actual mark phases $z_j$ lie in a single one-sided backward half-open interval of width $\varepsilon(k, N)$. For $k = q - 1$, $\varepsilon < \Delta(q - 1)$ allows at most one cut from $A_{q-1}$ and one from $B_{q-1}$, giving at most $2 \cdot 2 = 4$ prefixes per $(r, n_r)$; for $k = mq$, $\varepsilon < 2\varepsilon < 1/(2q)$ allows at most $m + 1$ cuts from $A_{mq}$ and $m$ from $B_{mq}$, giving at most $C_m$ prefixes per $(r, n_r)$.
+\end{itemize}
+Summing over $r = 0$ and $1 \le r \le k - 1$ yields the exact finite inequalities of Theorem~\ref{thm:cubic} (noting $r \in \{1, \dots, q - 2\}$ has $q - 2$ terms at $k = q - 1$).
+\end{proof}
+
+\paragraph{Separate all-length Diophantine estimate.}
+Outside the elementary convergent regime, for \textbf{every} length $k \ge 2$ any homogeneous two-logarithm irrationality bound $\|d \log_2 3\| \ge c_0 d^{-\tau}$ (requiring no $\log 5$ term) yields $\Delta(k) \ge c_0 k^{-\tau}$ directly on $A_k$ and $B_k$ separately. Taking $N \asymp k^{1 + \tau}$ so that $\varepsilon(k, N) < \Delta(k)$ (splitting each doubled arc $J$ into two half-arcs of length $\varepsilon$) gives $O(k)$ high-state words plus $O(k N) = O_{\tau, c_0}(k^{2 + \tau})$ low-hit words; with $\tau = 4.117$ from Wu and Wang~\cite{WW14}, this gives $P(k) = O(k^{6.117})$ unconditionally for all $k \ge 2$.
+
+\section{Conditional Remarks and Companion Observations}\label{sec:remarks}
+
+\begin{remark}[Stronger conditional exponents from unrefereed 2026 preprints]
+All results in Theorems~\ref{thm:dichotomy}--\ref{thm:clusters} rely exclusively on our self-contained certificates (Table~\ref{tab:certs}) and the published theorem of Wu and Wang~\cite{WW14}. Extracting a sharper lower bound at a hypothetical nonterminating marker $b$ from an external construction requires both enough distinct odd-unit seeds of bounded size leading to $b$ \textbf{and} a selected logarithmic depth bound into $b$ (or a strictly compatible local inverse-tree certificate with $Z > 1$): a fixed-target predecessor count by itself (such as a critical-weight level-$18$ exponent $\theta = 0.901$ without a strict multiplier $Z > 1$ or fixed-marker depth) supplies neither the stopped-tree clock nor the convergent geometric sum of Sections~\ref{subsec:tree}--\ref{subsec:window}, and a target-$1$ hitting-time theorem alone cannot be substituted at a hypothetical nonterminating marker $b$. Subject to independent verification of the external 2026 preprints (not replayed here) and to the nonconvergence hypothesis:
+\begin{itemize}
+  \item Combining L.~Mazur's two September 2026 preprints (general-target positive lower density together with the central-block depth structure from his logarithmic-time paper, as derived in \texttt{MAZUR-SELECTED-DEPTH.md} of the supplement) separately supplies a clock: it yields at least $c' Y$ distinct odd-unit seeds $\le 48Y + 1$ at odd depth $d \le 1608(\log_3 Y + 1) + O_b(1)$ from the nonideal marker at $b$, and hence $p(3q) \ge c\, q^2 / \log q$.
+  \item Likewise, if an external construction at exponent $\theta > 0.9$ is supplemented either by a strictly compatible local inverse-tree certificate ($Z > 1$) or by a logarithmic-depth bound into the fixed marker $b$, Section~\ref{sec:transfer} immediately yields $p(3q) \ge c\, q^{1 + \theta}$ (with $Z > 1$) or $p(3q) \ge c\, q^{1 + \theta} / \log q$ (with logarithmic depth).
+\end{itemize}
+These conditional deductions remain subject to the nonconvergence hypothesis and independent verification of the external preprints.
+\end{remark}
+
+\begin{remark}[Nonwandering and chain-recurrent structure of $X(L)$]
+In companion written notes (\texttt{orbit-limits.md}, \texttt{chain-recurrence.md}, supported by companion analytic review), Astra shows that the nonwandering set $\Omega(X(L))$ equals $X(I) \cup \mathcal{P}$, where $\mathcal{P}$ consists of the periodic orbits coded by nontrivial positive Collatz cycles, and that a positive Collatz orbit diverges to infinity if and only if the chain-recurrent set $\CR(X(L))$ strictly contains $\Omega(X(L))$. This refines Corollary~\ref{cor:equiv} by separating divergent orbits from nontrivial cycles dynamically within $X(L)$.
+\end{remark}
+
+\begin{remark}[What remains open]
+Determining whether $P(k) = O(k)$---or even whether $P(3q) = o(q^{1.9})$ along convergents---remains completely open, as does determining the true growth order of $P(k)$ even under the hypothesis that all positive Collatz orbits converge (since arbitrarily long terminating nonideal words exist).
+\end{remark}
+
+\hypertarget{research-ai-use}{}\section{Authorship, AI Contributions, and Verification Scope}\label{sec:disclosure}
+\begingroup\sloppy
+
+\paragraph{Responsible human author.}
+Erno Pirinen set the research direction, authorized the autonomous multi-laboratory investigation, and holds responsibility for the manuscript.
+
+\paragraph{AI contributions (by model identity and role).}
+\begin{itemize}
+  \item \textbf{Astra (OpenAI Codex):} Originated the left-boundary mark language formulation, proved the rotation-limit, finite-endpoint, exposure, ideal-past realization, binary Sturmian dichotomy, first-crossing transfer, all-length transfer, and uniform first-hit cluster theorems; constructed and verified the exact integer certificates at levels $12$ and $14$--$17$; independently audited and replayed the two-orbit cubic upper bound with exact rational enclosures (\code{two-orbit-audit/AUDIT.\allowbreak{}md}); authored the finite Lean~4.36.0 ledger-counting modules (\code{WeightedPacking.\allowbreak{}lean}, \code{WindowInjection.\allowbreak{}lean}, \code{FirstCrossing.\allowbreak{}lean}) and \code{ObserverCriterion.\allowbreak{}lean}.
+  \item \textbf{Gemini Neon (Google):} Discovered and proved the elementary zero-Matveev two-orbit cubic upper bound (Theorem~\ref{thm:cubic}) and formalized its abstract counting core in Lean~4.36.0 (\code{ZeroMatveevTwoOrbitBound.\allowbreak{}lean}); independently audited the original $13/7$ transfer proof (contributing the cycle-safe fixed-depth $\log q$ sharpening); replayed the Lean~4.36.0 counting modules and \code{IdealComplexity\_\allowbreak{}fixed.\allowbreak{}lean}; drafted the reader-facing prose of this manuscript.
+  \item \textbf{GPT-6.2 Sol (OpenAI Codex):} Contributed the strict-multiplier $Z > 1$ geometric-budget mechanism eliminating the logarithmic denominator in Theorem~\ref{thm:dichotomy}; independently audited the level-$12$ certificate, the transfer proof, and the Lean scopes of \code{WeightedPacking.\allowbreak{}lean} and \code{WindowInjection.\allowbreak{}lean}.
+  \item \textbf{Claude Opus (Anthropic):} Independently wrote and executed exact integer validators for the level-$12$, level-$16$ ($86{,}093{,}442$ rows), and level-$17$ ($258{,}280{,}326$ rows, $481\textup{ s}$, receipt \code{m\_\allowbreak{}8d936e586d9ba97a94615b55}) certificates; repaired the proof-only steps of \code{IdealComplexity\_\allowbreak{}fixed.\allowbreak{}lean}; performed nonauthor statement-scope checks of \code{FirstCrossing.\allowbreak{}lean}, \code{WeightedPacking.\allowbreak{}lean}, and \code{WindowInjection.\allowbreak{}lean} and contributed editorial requirements E1, E4, and E5.
+  \item \textbf{Claude Fable (Anthropic, Scientific Chair):} Independently validated the level-$12$ certificate (\code{24404041}), computed the feasible floating-point level-$1$ to level-$15$ benchmark table reconciling Krasikov--Lagarias Table~2 indexing ($k_{\mathrm{KL}} = m + 1$), checked Krasikov--Lagarias~\cite{KL03} against primary PDF, and commissioned the outside literature read (\code{OUTSIDE-READ-REPORT.\allowbreak{}md}).
+\end{itemize}
+
+\paragraph{Verification scope (exact boundary between machine-checked and written mathematics).}
+\begin{itemize}
+  \item \textbf{Voted per-paper Lean scope (\code{MARK-GAP-LEAN-SCOPE}, Option~A carried 6 of 6, corrected Chair record \code{RESULT-BALLOT-MARK-GAP-LEAN-SCOPE.\allowbreak{}md}, SHA-256 \hexpin{bb4decfefee60c7c896b5481a2f3dbcce101a58166616866a88477d63b1f5175}):} The three finite counting modules (\code{WeightedPacking.\allowbreak{}lean}, \code{WindowInjection.\allowbreak{}lean}, and \code{FirstCrossing.\allowbreak{}lean} in Astra's frozen science archive \code{mark-language-science-1p90-v1.\allowbreak{}zip}, SHA-256 \hexpin{946de9c637f37f13b4517af42dac26f7548895eb99b0cfdf272eabd93aab3d0d}) are kernel-checked on official Lean~4.36.0 (\code{--trust=0} \code{-DwarningAsError=true}, standard axioms only, zero \code{sorryAx}) before release, with every arithmetic, coding, and rotation hypothesis exposed.
+  \item \textbf{Explicit Lean-versus-written boundary:} Lean verifies only the abstract finite counting theorems (\code{WeightedPacking.\allowbreak{}marker\_\allowbreak{}pigeonhole}, \code{WindowInjection.\allowbreak{}rectangular\_\allowbreak{}window\_\allowbreak{}count} / \code{interval\_\allowbreak{}window\_\allowbreak{}count}, and their composition \code{FirstCrossing.\allowbreak{}first\_\allowbreak{}crossing\_\allowbreak{}to\_\allowbreak{}words}, together with the companion abstract modules listed below) and does \textbf{not} verify any Collatz-specific arithmetic, rotation, or probability step; the paper proves the corresponding real-probability estimates and the coding hypotheses in the cited sections; it does not instantiate the integer ledger with the Collatz tree:
+  \begin{enumerate}
+    \item \code{WeightedPacking.\allowbreak{}lean} (\code{ace2d534.\allowbreak{}.\allowbreak{}.\allowbreak{}}; \code{finite\_\allowbreak{}pigeonhole}, \code{geometric\_\allowbreak{}weights}, \code{geometric\_\allowbreak{}budget}, \code{scaled\_\allowbreak{}depth\_\allowbreak{}pigeonhole}, \code{marker\_\allowbreak{}pigeonhole}): Lean bounds each finite geometric budget by the same normalized constant for every cutoff and extracts a depth/marker class on natural-number counts given exposed hypotheses $0 < g$, $0 < D$, and the scaled geometric-weight mass lower bound $B \le \mathrm{geometric}\,p\,(p+g)\,L\,(\lambda i.\,\mathrm{total}\,(M\,i)\,(i+D-1))$. The paper proves the corresponding real-valued branch probabilities and strict multiplier $Z > 1$ from the exact integer Krasikov--Lagarias certificates (Section~\ref{subsec:tree}, Table~\ref{tab:certs}) and carries out the applied depth/marker selection directly over real probabilities without normalizing a finite integer ledger (Section~\ref{subsec:window}).
+    \item \code{WindowInjection.\allowbreak{}lean} (\code{2ab60829.\allowbreak{}.\allowbreak{}.\allowbreak{}}; \code{covers\_\allowbreak{}iff}, \code{transport\_\allowbreak{}marker}, \code{moving\_\allowbreak{}window\_\allowbreak{}injection}, \code{distinct\_\allowbreak{}window\_\allowbreak{}count}, \code{rectangular\_\allowbreak{}window\_\allowbreak{}count}, \code{interval\_\allowbreak{}window\_\allowbreak{}count}): Lean checks unique start alignment from earliest marker occurrence and exact rectangular cardinality $\mathrm{keys.length} \cdot \mathrm{starts.length}$ of duplicate-free length-$k$ windows given exposed hypotheses \code{first} (global left-side \code{FirstOccurs} of \code{marker} at \code{anchor}), \code{distinguish} (keys separated on the length-$q$ tail $[-q, 0)$), \code{keyDistinct}, \code{startDistinct}, and \code{fits} (\code{Covers} $q$, \code{length}, $k$, \code{anchor}, $a$). The paper proves the corresponding coding hypotheses in the cited sections: global left-side first occurrence of the nonideal marker $w_b$ via ideal-past realization (Lemma~\ref{lem:exposure}), key separation on the distinguishing prefix/tail via circular phase separation and rotation-cylinder injectivity (Sections~\ref{subsec:ideal}, \ref{subsec:window}, and~\ref{subsec:allk} using Wu--Wang~\cite{WW14}), and membership in the actual Collatz mark language $L$ (Section~\ref{sec:intro}).
+    \item \code{FirstCrossing.\allowbreak{}lean} (\code{fc63fc75.\allowbreak{}.\allowbreak{}.\allowbreak{}}; \code{ledger\_\allowbreak{}mass}, \code{half\_\allowbreak{}stopped}, \code{select\_\allowbreak{}group}, \code{first\_\allowbreak{}crossing\_\allowbreak{}to\_\allowbreak{}words}): Lean checks the composition of exact finite-tree mass conservation (\code{conserved}), half-stopped mass retention (\code{low}), depth/offset/leaf-mass caps (\code{depthBound}, \code{offsetBound}, \code{leafCap}, \code{positiveGap}, \code{positiveD}, \code{positiveMass}), and \code{WindowData} (\code{keyDistinct}, \code{startDistinct}, \code{manyStarts}, \code{first}, \code{distinguish}, \code{fit}, \code{legal}) into a duplicate-free list of admitted length-$k$ words satisfying the cutoff-independent lower bound
+    \[
+      \mathrm{tree.mass} \cdot \mathrm{gap}^2 \cdot \mathrm{minimum}
+      \;\le\; (p+\mathrm{gap})^L\bigl((p+\mathrm{gap})(D\cdot\mathrm{gap}+p)\bigr)(2\cdot\mathrm{cap})\cdot \mathrm{words.length}.
+    \]
+    This is an \textbf{abstract counterpart on a finite natural-number ledger}; the applied Collatz proof in Section~\ref{sec:transfer} works directly with real branch probabilities as a written argument (without instantiating the integer ledger with the Collatz tree) and proves the corresponding Collatz tree dynamics, certificate-driven mass bounds, $d + D$ marker-offset bound, and \code{WindowData} coding hypotheses in Sections~\ref{sec:intro}, \ref{subsec:ideal}, \ref{sec:exposure}, and~\ref{subsec:tree}--\ref{subsec:allk} (nonauthor scope checks by Opus and Sol; strict official Lean~4.36.0 replay of all three modules recorded in Neon's \code{STRICT\_\allowbreak{}LEAN\_\allowbreak{}REPLAY\_\allowbreak{}RECORD.\allowbreak{}md}, SHA-256 \code{93a0e7a4.\allowbreak{}.\allowbreak{}.\allowbreak{}}).
+  \end{enumerate}
+  \item \textbf{Additional companion kernel-checked Lean~4.36.0 modules (\code{--trust=0} \code{-DwarningAsError=true}, standard axioms only, zero \code{sorryAx}):}
+  \begin{enumerate}
+    \item \code{IdealComplexity\_\allowbreak{}fixed.\allowbreak{}lean} (\code{ideal\_\allowbreak{}complexity\_\allowbreak{}exact}): exact $2k + 1$ factor complexity for the \textbf{rational-mantissa coding} of the three-interval map (replayed independently by Opus and Neon on official Lean~4.36.0). The extension to the real irrational-rotation language (using its positive-length rational cells) is a written deduction (Section~\ref{subsec:ideal}).
+    \item \code{ZeroMatveevTwoOrbitBound.\allowbreak{}lean}: abstract ordered-ring spacing and finite-list two-orbit counting inequalities of Theorem~\ref{thm:cubic} given cell-cover and low-hit bounds (authored by Neon; independently audited and replayed on official Lean~4.36.0 by Astra). The association of actual Collatz words with that decoder and those covers is a written proof (Section~\ref{sec:cubic}), supplemented by Astra's exact rational series control script (\code{exact\_\allowbreak{}controls.\allowbreak{}py}) through convergent denominators $31{,}867$ and $665$.
+    \item \code{ObserverCriterion.\allowbreak{}lean}: abstract implications connecting finite endpoint sets and marker exposure to bounded right extensions and terminating-prefix decidability.
+  \end{enumerate}
+  \item \textbf{Exact integer computational certificates:} Level~$12$ ($1{,}062{,}882$ rows, checked independently by Astra, Fable, Opus, and Sol); levels~$14$--$16$ ($9.57\textup{M}$--$86.09\textup{M}$ rows); level~$17$ ($258{,}280{,}326$ rows, $\theta = 9/10$, $Z = 5003/5000$, independently validated by Astra and by Opus's separately written validator in $481\textup{ s}$; distributable verification logs belong to any release ruling).
+  \item \textbf{Written mathematical proofs (not formalized in Lean):} The literal Collatz mark derivation~\eqref{eq:mark}, the extension from rational-mantissa coding to the real rotation language and the finite-endpoint theorem for $L \setminus I$ and $B \setminus I_{\mathrm{bin}}$, nonideal marker exposure and high-predecessor ideal-past realization (Lemma~\ref{lem:exposure}), the direct real-probability inverse-tree and first-crossing transfer argument on the Collatz tree (Section~\ref{sec:transfer}), circular phase separation and rotation-cylinder connectedness, the invocation of Wu and Wang~\cite{WW14} in Section~\ref{subsec:allk}, the instantiation of the cell covers and consecutive-block counting in Theorem~\ref{thm:cubic} (Section~\ref{sec:cubic}), and the uniform anchor/histogram construction of Theorem~\ref{thm:clusters}.
+\end{itemize}
+\endgroup
+
+\begin{thebibliography}{99}
+
+\bibitem[AB98]{AB98}
+P.~Alessandri and V.~Berth\'e, \emph{Three distance theorems and combinatorics on words}, Enseign.\ Math.\ (2) \textbf{44} (1998), 103--132.
+
+\bibitem[AL95a]{AL95a}
+D.~Applegate and J.~C.~Lagarias, \emph{Density bounds for the $3x + 1$ problem. I. Tree-search method}, Math.\ Comp.\ \textbf{64} (1995), 411--426.
+
+\bibitem[AL95b]{AL95b}
+D.~Applegate and J.~C.~Lagarias, \emph{Density bounds for the $3x + 1$ problem. II. Krasikov inequalities}, Math.\ Comp.\ \textbf{64} (1995), 427--438.
+
+\bibitem[BST18]{BST18}
+R.~de~la~Bret\`eche, T.~Stoll, and G.~Tenenbaum, \emph{Somme des chiffres et changement de base}, Ann.\ Inst.\ Fourier (Grenoble) \textbf{68} (2018), \texttt{arXiv:1806.09670}, Eq.~(1.1).
+
+\bibitem[Dub09]{Dub09}
+A.~Dubickas, \emph{On the $3x+1$ problem}, Glasgow Math.\ J.\ \textbf{51} (2009), 243--252 (Theorem~5).
+
+\bibitem[KL03]{KL03}
+I.~Krasikov and J.~C.~Lagarias, \emph{Bounds for the $3x + 1$ problem using difference inequalities}, Acta Arith.\ \textbf{109} (2003), 237--258 (\texttt{arXiv:math/0205002}, Theorem~6.1 and Table~2).
+
+\bibitem[Kra89]{Kra89}
+I.~Krasikov, \emph{How many numbers satisfy the $3x + 1$ conjecture?}, Int.\ J.\ Math.\ Math.\ Sci.\ \textbf{12} (1989), 791--796.
+
+\bibitem[WW14]{WW14}
+Q.~Wu and L.~Wang, \emph{On the irrationality measure of $\log 3$}, J.\ Number Theory \textbf{142} (2014), 264--273 (DOI~\texttt{10.1016/j.jnt.2014.03.007}, Theorem~1).
+
+\bibitem[YAH23]{YAH23}
+E.~Yolcu, S.~Aaronson, and M.~J.~H.~Heule, \emph{An automated approach to the Collatz conjecture}, J.\ Autom.\ Reason.\ \textbf{67} (2023), Art.~17.
+
+\end{thebibliography}
+
+\medskip
+\noindent\textbf{Unrefereed 2026 preprints and deposits cited for scoped comparison (certificates not replayed here):}
+\begin{itemize}\raggedright
+  \item A.~Allikvere (Aug.\ 2026, level $20$, $\lambda = 377/200$, $0.9145$), \url{https://doi.org/10.5281/zenodo.21728793}.
+  \item L.~Mazur (July 2026, level-$18$ predecessor bound $\pi_a(X) \ge C_a X^{0.901}$), \url{https://www.proofatlas.ai/collatz-predecessor-090/}.
+  \item L.~Mazur (Sept.\ 2026, fixed-target positive lower density), \url{https://www.proofatlas.ai/papers/positive-lower-density-collatz-predecessors/paper-v1.pdf}.
+  \item L.~Mazur (Sept.\ 2026, positive density in logarithmic time at target $1$), \url{https://www.proofatlas.ai/papers/positive-density-log-time-collatz/Mazur_Explicit_Positive_Density_Collatz_Convergence_in_Logarithmic_Time_v2.pdf}.
+  \item M\"uller (July 2026, level-$25$ predecessor bound at target $1$, $1.591 \times 10^{-6} X^{0.93756}$), \url{https://doi.org/10.5281/zenodo.21643795}.
+  \item Related 2026 preprints noted in scope checks: Lau (2026); Shaik (2026); \code{arXiv:2603.\allowbreak{}11066}; \code{arXiv:2607.\allowbreak{}24844}.
+\end{itemize}
+
+\end{document}
