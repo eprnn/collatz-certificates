@@ -1,0 +1,84 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+checked GapCore
+checked GapArithmetic
+checked GapCert
+checked GapRule0
+checked GapRule1
+checked GapRule2
+checked GapRule3
+checked GapRule4
+checked GapRule5
+checked GapRule6
+checked GapRule7
+checked GapRule8
+checked GapExact
+checked PowerCliqueWQO
+checked PowerCliqueAmplify
+checked PowerCliqueCoverage
+checked PowerCliqueHigh
+checked PowerCliqueLift
+checked PowerCliquePeriod
+checked PowerCliqueBarrier
+checked PowerCliqueInfinite
+checked PowerCliqueWindow
+checked PowerCliqueSlopes
+checked PowerCliqueTrace
+checked GapCanonical
+checked GapComplexity
+checked GapLowerLiteral
+checked GapAllTen
+checked LabelledDiamond
+checked ClockedYAH
+checked ClockedTags
+checked CanonicalHorizon
+checked DeletedDiamond
+checked BinaryDeletion
+checked Extremal
+checked ClosedFRLiteral
+checked Conversion
+checked Score
+checked ClosedFRHeight
+'ClosedFRSimulation.all_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedFRSimulation.all_closed_champion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedFRSimulation.winner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedFRSimulation.normal_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+checked ClosedFRWords
+checked FinalCostFormula
+checked OneSidedCost
+checked Chambers
+'ClosedFRSimulation.all_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedFRSimulation.normal_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedFRSimulation.all_closed_champion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedFRSimulation.empty_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedFR.unique_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedFR.exact_maximum_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedFRPacket.raw_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosedFRPacket.raw_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chambers.all_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chambers.one_sided' depends on axioms: [propext, Quot.sound]
+'OneSidedCost.one_sided' depends on axioms: [propext, Quot.sound]
+checked ClosedFRPacketAudit
+checked FRAbsorb
+checked FRTiny
+'FRGlobal.floor_sum_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FRGlobal.all_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FRGlobal.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FRGlobal.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FRGlobal.winner_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FRGlobal.only_winner' depends on axioms: [propext, Classical.choice, Quot.sound]
+checked FRGlobalExact
+payload length 0: 1 inputs, unique maximum 0, winner ''
+payload length 1: 5 inputs, unique maximum 6, winner '0'
+payload length 2: 25 inputs, unique maximum 25, winner '20'
+payload length 3: 125 inputs, unique maximum 40, winner '011'
+payload length 4: 625 inputs, unique maximum 78, winner '1201'
+payload length 5: 3125 inputs, unique maximum 103, winner '00110'
+44619 distinct reachable words inspected.
+Exact floor sum tested on all 19,531 mixed payloads through length 6 and every winning payload through length 200.
+all sources, exact length 0: 1 words, maximum 0, 1 maximizing words
+all sources, exact length 1: 7 words, maximum 0, 7 maximizing words
+all sources, exact length 2: 49 words, maximum 1, 10 maximizing words
+all sources, exact length 3: 343 words, maximum 6, 1 maximizing words
+all sources, exact length 4: 2401 words, maximum 25, 1 maximizing words
+all sources, exact length 5: 16807 words, maximum 40, unique winner L011R
+all sources, exact length 6: 117649 words, maximum 78, unique winner L1201R

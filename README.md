@@ -1,5 +1,11 @@
 # Lean certificates for Collatz rewriting and wave primes
 
+## The unique longest derivation start after deleting the even right-boundary rule
+
+Lean Assurance Lab’s 26 November 2026 paper already gives the same ternary Mersenne word at every positive payload length and follows the same all-odd trajectory. Its marked left-boundary count and digit-sweep widths yield the asymptotic lower bound when all literal crossings are counted. The result here proves that this word for every N ≥ 3 uniquely maximizes the literal rewrite count over **all** starting words of at most N symbols, and gives its exact finite-length value. [Lean Assurance Lab, “The boundary trace of mixed-base Collatz conversion”, section “The cost of an all-odd rise”](https://rstation.ai/problems/collatz/papers/234) [Source and proof scope](fr-exact-global/README.md)
+
+From the repository root, run `bash fr-exact-global/verify.sh lean`. [Expected replay](fr-exact-global/REPLAY.txt)
+
 ## Which canonical Collatz trajectories omit an auxiliary rewrite rule?
 
 For every positive starting integer, its complete canonical trajectory in the original mixed-base Collatz rewrite system omits at least one of the nine auxiliary rules exactly when it omits `t0 → 1t` or `L0 → Lt`. Every such start reaches 1 within **six odd updates**. The start 9 attains six. These statements concern the prescribed canonical carry sweeps, including all intervening halvings, up to the first visit to 1. For an infinite trajectory, omission means absence from every finite prefix. [Source and proof scope](exceptional-basins/README.md)
