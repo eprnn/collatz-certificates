@@ -1,9 +1,14 @@
 # Lean certificates for Collatz rewriting and wave primes
 
+## Manuscript
+
+[Interpretation Barriers for Unary and Mixed-Base Collatz String Rewriting Systems](paper/paper.pdf) · [Editable LaTeX](paper/paper.tex) · [Manuscript text and contributions](paper/manuscript.md)
+
 ## Releases
 
 Each release describes its proof and scope. The sections below retain their original release context.
 
+- [v1.13.0](https://github.com/eprnn/collatz-certificates/releases/tag/v1.13.0) Interpretation Barriers for Unary and Mixed-Base Collatz String Rewriting Systems · Preprint, not peer reviewed · [Finding 000080](https://github.com/eprnn/research-provenance/blob/main/records/openings/000080/manifest.md)
 - [v1.12.0](https://github.com/eprnn/collatz-certificates/releases/tag/v1.12.0) Iterate comparisons for ft and tf preclude uniformly strict Collatz rules · [Source and proof scope](alternating-pumps/README.md) · [Expected replay](alternating-pumps/REPLAY.txt) · [Finding 000079](https://github.com/eprnn/research-provenance/blob/main/records/openings/000079/manifest.md)
 - [v1.11.0](https://github.com/eprnn/collatz-certificates/releases/tag/v1.11.0) An iterate comparison for binary one precludes uniformly strict Collatz rules · [Source and proof scope](t-pump/README.md) · [Expected replay](t-pump/REPLAY.txt) · [Finding 000078](https://github.com/eprnn/research-provenance/blob/main/records/openings/000078/manifest.md)
 - [v1.10.0](https://github.com/eprnn/collatz-certificates/releases/tag/v1.10.0) A common-context obstruction to strict rule removal on well-quasi-orders · [Source and proof scope](unary-wqo/README.md) · [Expected replay](unary-wqo/REPLAY.txt) · [Finding 000077](https://github.com/eprnn/research-provenance/blob/main/records/openings/000077/manifest.md)

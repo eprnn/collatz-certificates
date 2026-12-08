@@ -1,0 +1,22 @@
+{
+  "source_sha256": "b3f849d9e72e6debb11823db1621d6444902891af6e1295d71cc7aaf6d5fe01b",
+  "pdf_sha256": "82a381de324e597ae942142f0f8911c99b116cf9670ec47f2a4118951b87d610",
+  "pages": 27,
+  "math_nodes_in_source": 1537,
+  "math_missing_in_tex_order": [],
+  "illegal_text_extraction_controls": {},
+  "code_spans_distinct": 390,
+  "code_missing": [],
+  "digests_distinct": 50,
+  "digests_missing": [],
+  "printed_link_destinations": 22,
+  "link_destinations_missing": [],
+  "commands_distinct": 9,
+  "commands_missing": [],
+  "appendix_trace_distinct_words": 136,
+  "trace_words_missing": [],
+  "reference_keys": 15,
+  "reference_keys_missing": [],
+  "front_matter_missing": [],
+  "out_of_measure": []
+}
