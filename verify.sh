@@ -47,3 +47,6 @@ python3 -B ../wqo-lr/replay_all_eleven.py
 
 printf 'Checking the one-pair, slice and polynomial extensions.\n'
 LEAN="$lean" bash ../extensions/verify.sh "${extension_args[@]}"
+
+printf 'Checking the two-branch product-order theorem.\n'
+bash ../hw2/verify.sh "$lean"
