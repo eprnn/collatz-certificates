@@ -1,5 +1,11 @@
 # Lean certificates for Collatz rewriting and wave primes
 
+## Which canonical Collatz trajectories omit an auxiliary rewrite rule?
+
+For every positive starting integer, its complete canonical trajectory in the original mixed-base Collatz rewrite system omits at least one of the nine auxiliary rules exactly when it omits `t0 → 1t` or `L0 → Lt`. Every such start reaches 1 within **six odd updates**. The start 9 attains six. These statements concern the prescribed canonical carry sweeps, including all intervening halvings, up to the first visit to 1. For an infinite trajectory, omission means absence from every finite prefix. [Source and proof scope](exceptional-basins/README.md)
+
+From the repository root, run `bash exceptional-basins/verify.sh lean`. [Expected replay](exceptional-basins/REPLAY.txt)
+
 ## Exact derivation-length degrees for all 2,047 proper Collatz rewrite subsystems
 
 For every proper subset S of the eleven mixed-base Collatz rules in their original direction, let Dₛ(N) be the largest number of individual rewrites from any word of at most N symbols, allowing every schedule, endpoint and arrangement of markers. Exactly **1,567** proper subsets have quadratic growth, **479** have linear growth, and the empty subset has height zero. [Source and proof scope](subsystem-complexity/README.md)

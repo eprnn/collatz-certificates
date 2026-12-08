@@ -1,0 +1,68 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+checked GapCore
+checked GapArithmetic
+checked GapCert
+checked GapRule0
+checked GapRule1
+checked GapRule2
+checked GapRule3
+checked GapRule4
+checked GapRule5
+checked GapRule6
+checked GapRule7
+checked GapRule8
+checked GapExact
+checked PowerCliqueWQO
+checked PowerCliqueAmplify
+checked PowerCliqueCoverage
+checked PowerCliqueHigh
+checked PowerCliqueLift
+checked PowerCliquePeriod
+checked PowerCliqueBarrier
+checked PowerCliqueInfinite
+checked PowerCliqueWindow
+checked PowerCliqueSlopes
+checked PowerCliqueTrace
+checked GapCanonical
+checked GapComplexity
+checked GapLowerLiteral
+checked GapAllTen
+checked BasinCore
+checked BasinMachines
+checked BasinCanonical
+checked BasinSeed
+checked BasinCount
+'GapBasin.whole_trajectory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GapBasin.odd_reduction' depends on axioms: [propext, Quot.sound]
+'GapBasin.exceptional_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GapBasin.six_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GapBasin.tally_stride' depends on axioms: [propext, Quot.sound]
+'GapBasin.oddsAtLength_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GapBasin.oddsAtLength_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GapBasin.whole_count_by_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+checked BasinAudit
+Joint product 21 reachable states
+f0 states 3 num [(1, 1)] denPhi {1: 1} counts [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+f1 states 3 num [(1, 1)] denPhi {1: 1} counts [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+f2 states 1 num [(1, 1)] denPhi {} counts [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+t0 states 7 num [(1, 1), (3, 1), (4, 2), (5, 1)] denPhi {1: 1} counts [0, 1, 1, 2, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]
+t1 states 3 num [(1, 1), (2, 1), (3, 1)] denPhi {} counts [0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+t2 states 7 num [(1, 1), (2, 1), (5, 1), (7, 1)] denPhi {1: 1, 2: 1} counts [0, 1, 1, 1, 1, 2, 1, 3, 1, 3, 1, 3, 1, 3, 1, 3, 1, 3, 1, 3, 1]
+L0 states 9 num [(1, 1)] denPhi {1: 2, 2: 1, 3: 1, 6: 1} counts [0, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4]
+L1 states 1 num [(1, 1)] denPhi {} counts [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+L2 states 3 num [(1, 1)] denPhi {1: 1, 2: 1} counts [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0]
+any states 15 num [(1, 1), (3, 1), (4, 2), (5, 1), (9, -1), (10, -2), (11, -1)] denPhi {1: 2, 2: 1, 3: 1, 6: 1} counts [0, 1, 1, 2, 4, 5, 5, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 8, 8]
+f0 4 25 [25, 19, 29, 11] 17 BFS witness 25 reachable rejecting states 81 live digit edges 108
+f1 2 3 [3, 5] 1 BFS witness 3 reachable rejecting states 6 live digit edges 7
+f2 1 3 [3] 5 BFS witness 3 reachable rejecting states 2 live digit edges 2
+t0 6 9 [9, 7, 11, 17, 13, 5] 1 BFS witness 9 reachable rejecting states 49 live digit edges 58
+t1 4 9 [9, 7, 11, 17] 13 BFS witness 9 reachable rejecting states 28 live digit edges 31
+t2 7 4865 [4865, 3649, 2737, 2053, 385, 289, 217] 163 BFS witness 4865 reachable rejecting states 79 live digit edges 82
+L0 2 3 [3, 5] 1 BFS witness 3 reachable rejecting states 35 live digit edges 70
+L1 4 73 [73, 55, 83, 125] 47 BFS witness 73 reachable rejecting states 323 live digit edges 646
+L2 4 43 [43, 65, 49, 37] 7 BFS witness 43 reachable rejecting states 323 live digit edges 646
+All nine DFAs and their union matched literal rewrites on 16,384 odd starts below 32768.
+Exceptional counts by bit length 1 through 15: [1, 1, 2, 4, 5, 5, 6, 6, 6, 6, 6, 6, 7, 7, 7]
+All eleven omissions matched on complete literal paths for positive starts 1 through 8192.
+Sharp controls: 9 reaches 1 in six odd updates without t0; 4865 misses t2 for seven then uses it at 163.
+Verified the recorded hashes, all 34 Lean modules and both regenerated basin tables.
