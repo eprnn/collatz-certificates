@@ -1,0 +1,15 @@
+Lean 4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9)
+'SolTPumpSlopes.slopeGapsAbove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SolTPumpLift.tOrbitFromGaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SolTPumpCoverage.marked_ones_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SolTPumpBridge.encode_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SolTPumpBridge.close_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SolTPumpBridge.no_uniform_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SolTFiniteContraction.first_inflation' does not depend on any axioms
+'SolTFiniteContraction.no_uniform_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SolMixedSourceSweep.sourceSweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SolMixedSourceSweep.deleteZeros_marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SolMixedFinalSweep.odd_partial_sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SolMixedMarked.allrules' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SolMixedComparison.no_uniform_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cold source rebuild passed for 20 modules and 13 axiom reports.
