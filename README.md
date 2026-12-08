@@ -1,5 +1,23 @@
 # Lean certificates for Collatz rewriting and wave primes
 
+## Releases
+
+Each release describes its proof and scope. The sections below retain their original release context.
+
+- [v1.10.0](https://github.com/eprnn/collatz-certificates/releases/tag/v1.10.0) A common-context obstruction to strict rule removal on well-quasi-orders · [Source and proof scope](unary-wqo/README.md) · [Expected replay](unary-wqo/REPLAY.txt) · [Finding 000077](https://github.com/eprnn/research-provenance/blob/main/records/openings/000077/manifest.md)
+- [v1.9.0](https://github.com/eprnn/collatz-certificates/releases/tag/v1.9.0) Exact rewrite height and every maximizing word after deleting the odd right-boundary rule
+- [v1.8.0](https://github.com/eprnn/collatz-certificates/releases/tag/v1.8.0) The unique longest derivation start after deleting the even right-boundary rule
+- [v1.7.0](https://github.com/eprnn/collatz-certificates/releases/tag/v1.7.0) Which canonical Collatz trajectories omit an auxiliary rewrite rule?
+- [v1.6.0](https://github.com/eprnn/collatz-certificates/releases/tag/v1.6.0) Exact derivation-length degrees for all 2,047 proper Collatz rewrite subsystems
+- [v1.5.0](https://github.com/eprnn/collatz-certificates/releases/tag/v1.5.0) Rule removal on total preorders and a self-embedding Collatz derivation
+- [v1.4.0](https://github.com/eprnn/collatz-certificates/releases/tag/v1.4.0) No uniformly strict rule for rightmost-first T on ℕ × a total preorder
+- [v1.3.0](https://github.com/eprnn/collatz-certificates/releases/tag/v1.3.0) One comparable pair and polynomial interpretations on natural vectors
+- [v1.2.0](https://github.com/eprnn/collatz-certificates/releases/tag/v1.2.0) Polynomial iterate bounds for Collatz rewriting
+- [v1.1.0](https://github.com/eprnn/collatz-certificates/releases/tag/v1.1.0) Collatz rewriting on well-quasi-orders
+- [v1.0.0](https://github.com/eprnn/collatz-certificates/releases/tag/v1.0.0) Collatz certificates
+
+<!-- end release index -->
+
 ## Exact rewrite height and every maximizing word after deleting the odd right-boundary rule
 
 Delete the single rule `tR → 2R` from the original eleven-rule mixed-base Collatz system of Yolcu, Aaronson and Heule. For every integer N ≥ 0, the maximum D(N) counts individual literal rewrites from any word of **at most N symbols**, over every finite schedule and endpoint. Put m = max(N−1, 0). Then D(N) is the sum of the binary lengths of 2·3ʲ−1 for 0 ≤ j < m. For N ≥ 3 every maximizing starting word has exactly N symbols, begins with L, and has only ternary digits after L. In particular every winner has no right marker R. [Source and proof scope](tr-exact-global/README.md)

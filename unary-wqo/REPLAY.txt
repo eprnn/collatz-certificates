@@ -1,0 +1,20 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+checked CollatzLandZBarriers
+'UnarySubfamily.increasingSubsequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnarySubfamily.goodEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnarySubfamily.noReverseContext' depends on axioms: [propext, Classical.choice, Quot.sound]
+checked Subfamily
+'UnaryBarrier.no_unary' depends on axioms: [propext, Quot.sound]
+'UnaryBarrier.zantema_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+checked UnaryBarrier
+'UnaryBarrier.subfamily_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnaryBarrier.schaeffer_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnaryBarrier.hybrid_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+checked ContextCriterion
+'EasyUnary.literalPath' depends on axioms: [propext, Quot.sound]
+'EasyUnary.allMarked' depends on axioms: [propext, Quot.sound]
+'EasyUnary.noStrictRule' depends on axioms: [propext, Quot.sound]
+checked EasyUnary
+Z OOE: gaps 1..64, seven labels per path, 77888 individual rewrites
+Z OEO: gaps 2..64, seven labels per path, 52920 individual rewrites
+Z input 2: after h11 -> 1h the word #1h# is stuck
