@@ -50,3 +50,6 @@ LEAN="$lean" bash ../extensions/verify.sh "${extension_args[@]}"
 
 printf 'Checking the two-branch product-order theorem.\n'
 bash ../hw2/verify.sh "$lean"
+
+printf 'Checking the order and finite-tail companions.\n'
+LEAN="$lean" bash ../companions/verify.sh "${extension_args[@]}"

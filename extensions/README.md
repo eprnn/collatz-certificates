@@ -32,7 +32,7 @@ git -C mathlib4 checkout --detach fc4f59e577feb1a4956671bc04ac18aaaf8cd842
         Mathlib/Order/Filter/AtTopBot/Archimedean.lean \
         Mathlib/Algebra/MvPolynomial/Eval.lean \
         Mathlib/Algebra/Polynomial/Degree/SmallDegree.lean \
-        Mathlib/Tactic/Linarith.lean Mathlib/Data/Nat/Choose/Basic.lean
+        Mathlib/Tactic/Linarith.lean Mathlib/Data/Nat/Choose/Basic.lean Mathlib/Order/WellQuasiOrder.lean
 )
 bash verify.sh --mathlib mathlib4
 ```

@@ -1,0 +1,5 @@
+Exact inputs 524288 15 5 400
+Starts with offsets counted 262129
+Histogram i -> links [(5, 7), (6, 6), (7, 2), (8, 2), (9, 1)]
+Maximal i witness (i,start,target,B,j,P,steps) (9, 515, 2051, 3, 11, 1, 52)
+41 -> 137 with B=9 recovered
