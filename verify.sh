@@ -11,7 +11,17 @@ if [[ $version != 'Lean (version 4.36.0,'* ]]; then
     exit 2
 fi
 
-cd -- "$(dirname -- "${BASH_SOURCE[0]}")/lean"
+root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+lean=$("$lean" --print-prefix)/bin/lean
+extension_args=()
+if (( $# )); then
+    if [[ $# != 2 || $1 != --mathlib ]]; then
+        printf 'Usage: %s [--mathlib CHECKOUT_OR_WORKSPACE]\n' "$0" >&2
+        exit 2
+    fi
+    extension_args=(--mathlib "$(cd -- "$2" && pwd)")
+fi
+cd -- "$root/lean"
 build=$(mktemp -d)
 trap 'rm -rf -- "$build"' EXIT
 export LEAN_PATH="$build"
@@ -34,3 +44,6 @@ printf 'All Lean modules checked.\n'
 printf 'Checking both orientations of the rewriting system.\n'
 bash ../rl-poly/verify.sh "$lean"
 python3 -B ../wqo-lr/replay_all_eleven.py
+
+printf 'Checking the one-pair, slice and polynomial extensions.\n'
+LEAN="$lean" bash ../extensions/verify.sh "${extension_args[@]}"
