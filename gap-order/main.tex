@@ -1,0 +1,443 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{booktabs,microtype,graphicx}
+\usepackage{research-paper}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+
+\hypersetup{
+  pdftitle={Power-Saving Sparsity, Cofinite Components, and Finite-Window Limits in the Collatz Size-Gap Graph},
+  pdfauthor={Erno Pirinen},
+  pdfsubject={Sparse return above exponent 2, cofinite components above log2 3, Diophantine thresholds, and finite-window recovery limits in the Collatz size-gap graph},
+  bookmarksopen=true,
+  bookmarksopenlevel=1
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+
+\begin{document}
+
+\ResearchTitle{Power-Saving Sparsity, Cofinite Components, and Finite-Window Limits in the Collatz Size-Gap Graph}{}{Erno Pirinen}{8 December 2026 \textperiodcentered\ Preprint, not peer reviewed}
+
+\begin{abstract}
+We study the directed size-gap Collatz graph $\mathcal{G}(C,P_0)$ on $\mathbb{Z}_{\ge 1}$, obtained by adjoining to the stopped shortcut Collatz map $T$ all $3$-smooth jumps $x \mapsto P\lfloor x/Q\rfloor + r$ with $P \ge P_0 \ge 2$, $x \ge Q \ge P^C$, and $0 \le r < P$. Acyclicity at any $(C,P_0)$ implies both a well-quasi-ordered left-closed model for the mixed-base Collatz rewriting system of Yolcu, Aaronson, and Heule (2023) and the Collatz conjecture. For every $C > 2$ and all sufficiently large $P_0 \ge P_0(C)$, we prove that with $d = \lfloor(\log_2 M)/24\rfloor$, at most $O(M^{1-\delta})$ starts $N \in [M,2M)$ (for an explicit $\delta > 0$) admit a $d$-step path ending at or above $N$---including every directed cycle minimum---via tagged affine set covers of distinct reachable states. Below $2$ and above $\alpha = \log_2 3$, certified cofinite strongly connected components reach $C = 1.67$ at floor $2^{64}$ and some $C_J > \alpha$ at every finite floor, while all-odd one-gap cycles obey the exact threshold $(\alpha-1)(\mu(\alpha)-1)$. We establish ceilings $1.705\dots$ and $2$ for uniform ordinary tables, an all-unit exclusion, and a fixed-weight coverage conjecture whose coarse-modulus excess matches pair counts. Acyclicity above $2$, finiteness of cycle minima, and the transition in $(1.67,2]$ remain open.
+\end{abstract}
+
+\section{The Size-Gap System and the Open Question}\label{sec:intro}
+
+Let $T$ denote the shortcut Collatz map on positive integers, $T(n) = n/2$ for even $n$ and $T(n) = (3n+1)/2$ for odd $n$. In the eleven-rule mixed binary--ternary string-rewriting system $\mathcal{T}$ of Yolcu, Aaronson, and Heule~\cite{YAH23}, positive integers are represented in binary between delimiters $L$ and $R$, and a right-delimited tail $sR$ of $a$ binary and $b$ ternary digits acts on a head value $X \ge 1$ as $N(X,s) = X P + v$, where $P = 2^a 3^b$ is a $3$-smooth radix and $0 \le v < P$. Asking whether $\mathcal{T}$ admits a well-quasi-ordered (wqo) interpretation that strictly orients $tR \to 2R$ leads directly to a bare numerical directed graph on $\mathbb{Z}_{\ge 1}$.
+
+Fix a real exponent $C > 1$ and an integer floor $P_0 \ge 2$. The \emph{size-gap Collatz graph} $\mathcal{G}(C,P_0)$ has vertex set $\mathbb{Z}_{\ge 1}$ and two classes of directed edges:
+\begin{enumerate}
+  \item \emph{Ordinary Collatz edges:} $x \to T(x)$ for every $x \ge 2$ (with no ordinary edge leaving $1$).
+  \item \emph{Optional size-gap edges:} $x \to P\lfloor x/Q\rfloor + r$ whenever $P,Q \in \{2^a 3^b : a,b \ge 0\}$ are $3$-smooth integers satisfying $P \ge P_0$, $x \ge Q \ge P^C$, and $0 \le r < P$.
+\end{enumerate}
+Writing $X = \lfloor x/Q\rfloor \ge 1$ for the shared head, an optional gap replaces a long tail modulo $Q$ by an arbitrary short tail modulo $P$ under the same head $X$. Denote by $\mathrm{GAP}(C,P_0)$ the statement that $\mathcal{G}(C,P_0)$ has no directed cycle. For $C > \log_2 3$, every $3$-smooth gap satisfies $Q \ge 2P$ (hence $PX + r < QX$ for all $X \ge 1$), so every even step and every gap move strictly decreases the integer value and every directed cycle contains at least one odd step.
+
+Three foundational facts motivate the problem and frame the phase diagram in Figure~\ref{fig:map}:
+\begin{itemize}
+  \item \emph{Reduction to wqo termination and Collatz (Claim~R).} If $\mathrm{GAP}(C,P_0)$ holds, then $\mathcal{T}$ admits a left-closed wqo model with $tR \to 2R$ uniformly strict (formalized and kernel-checked in Lean~4.36.0 in \code{ClaimR\_full.lean}, with independent cold replay; see Section~\ref{sec:authorship}). Moreover, $\mathrm{GAP}(C,P_0)$ implies that every orbit starting at $N \ge 2P_0$ stays strictly below $2N^C$ (otherwise the peak returns to $N$ via a head-one binary gap), hence implies the Collatz conjecture. More robustly, if only finitely many gap pairs occur on cycles at one setting and $T$ has no nontrivial ordinary cycle, deleting those finitely many pairs still leaves a left-closed wqo model.
+  \item \emph{No affine cycles above $\log_2 3$ (Lemma~A).} For every $C > \alpha := \log_2 3 \approx 1.58496$, no composition of ordinary blocks and gap moves has product slope $1$ (formalized in \code{CollatzGapOrder\allowbreak{}LemmaAAnd\allowbreak{}Collatz.lean}). Indeed, a block of $K$ steps with $O \le K$ odd steps has slope $3^O/2^K$ and a gap $(P,Q) = (2^a 3^b, 2^{a'} 3^{b'})$ has slope $P/Q$; slope $1$ requires $\sum(a'+b') \le \sum(a+b)$, contradicting $a+b \le \log_2 P \le C^{-1}\log_2 Q \le (\alpha/C)(a'+b') < a'+b'$. Hence no arithmetic progression of heads can pump a cycle above $\log_2 3$. The threshold is sharp: for $C < \log_2 3$, $3^j \ge 2^{Cj}$ produces cycles at every head.
+  \item \emph{Refutation of loose settings above $2$.} Above $C = 2$, $\mathrm{GAP}(C,P_0)$ is \emph{not} automatically true at small floors: at $(C,P_0) = (3,32)$, an explicit $3$-swap directed cycle of $198$ ordinary steps and $3$ gap moves ($201$ moves total; $158$ odd, peaking near $2^{53}$) closes from $3{,}191{,}911$ via $(P',P) = (2^{17},48)$, $(39{,}366,32)$, and $(2^{46},39{,}366)$, and lifts to a $5{,}303$-step literal derivation in $\mathcal{T}$ (independently replayed in Section~\ref{sec:authorship}).
+\end{itemize}
+
+This leaves a sharp structural question across the $(C,P_0)$ plane (Figure~\ref{fig:map}): above $C = 2$, how sparse must returning paths and cycle minima become at large floors $P_0$; between $\log_2 3$ and $2$, how far can cofinite infinite strongly connected components and explicit cycle families be pushed; and what limits finite-window recovery? Sections~\ref{sec:sparsity}--\ref{sec:basins} answer each part in turn. In relation to the classical Collatz literature, our results are complementary: cycle-length exclusions such as Eliahou~\cite{Eli93}, Simons--de Weger~\cite{SdW05}, and Hercher~\cite{Her23} eliminate nontrivial ordinary cycles with bounded numbers of local minima, and Tao's theorem~\cite{Tao22} proves that almost all ordinary orbits (in logarithmic density) attain almost bounded values, whereas Theorem~\ref{thm:sparsity} establishes an explicit power-saving density bound $O(M^{1-\delta})$ on finite-depth returning starts and cycle minima in the \emph{augmented} multivalued size-gap graph $\mathcal{G}(C,P_0)$ with arbitrarily many optional radix-jump moves.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.96\linewidth]{figs/fig_exponent_floor.png}
+  \caption{Phase map of the Collatz size-gap graph $\mathcal{G}(C,P_0)$ in the $(C,P_0)$ plane. Left of $\alpha = \log_2 3$, slope-$1$ affine cycles occur at every head (Lemma~A). In $(\log_2 3, 1.67]$, blue markers show verified cofinite infinite strongly connected components up to $C = 1.67$ at floor $P_0 \le 2^{64}$ (shading extends downward by monotonicity; padded ladders reach some $C_J > \log_2 3$ at every finite floor, Section~\ref{sec:above-alpha}). Dashed vertical lines mark the analytic ceilings $1.705\dots$ (all-odd continuations) and $2$ (uniform bounded ordinary block tables, Section~\ref{sec:limits}). Right of $C = 2$, green squares show certified sufficient floors for Theorem~\ref{thm:sparsity} (power-saving sparsity of returning starts and cycle minima, Section~\ref{sec:sparsity}). The global transition inside $(1.67,2]$ and acyclicity anywhere above $2$ remain open.}
+  \label{fig:map}
+\end{figure}
+
+\section{Power-Saving Sparsity for Every \texorpdfstring{$C > 2$}{C > 2}}\label{sec:sparsity}
+
+The main theorem of this paper establishes power-saving sparsity of finite-depth returning starts---and therefore of all directed cycle minima---for every exponent $C > 2$ at sufficiently large floors $P_0$.
+
+\begin{theorem}[Power-Saving Sparsity Above Exponent $2$]\label{thm:sparsity}
+For each real $C > 2$, all sufficiently large $P_0$ have the following property. For $d = \lfloor(\log_2 M)/24\rfloor$, the number of $N \in [M,2M)$ with a path in $\mathcal{G}(C,P_0)$ of exactly $d$ steps ending at or above $N$ is $O(M^{1-\delta})$ for some $\delta > 0$. More precisely, for any $\theta \in (1/(C-1), 1)$ define
+\begin{equation}\label{eq:moment}
+  c_\theta = \tfrac{1}{2}\bigl((1/2)^\theta + (3/2)^\theta\bigr), \qquad
+  m = c_\theta + \sum_{P \ge P_0} \sum_{Q \ge P^C} P\,(P/Q)^\theta,
+\end{equation}
+where the sums range over $3$-smooth radices $P,Q \in \{2^a 3^b : a,b \ge 0\}$. If $m < 1$ one can take $\delta = \min\{1/2, -(\log_2 m)/24\}$. The counted set contains the minimum of every directed cycle in $\mathcal{G}(C,P_0)$ whose minimum lies in $[M,2M)$, including that of every nontrivial ordinary Collatz cycle with minimum in this shell.
+\end{theorem}
+
+A path counted by Theorem~\ref{thm:sparsity} may dip below its start before returning. To see the cycle implication, start at a cycle minimum and repeat the cycle for $d$ steps; every state on the repeated cycle is at least the minimum, so the depth-$d$ endpoint lies at or above $N$. The same argument applies to the shortcut $3n-1$ map (which has the nontrivial ordinary cycle $5 \to 7 \to 10 \to 5$): changing the sign of the odd intercept preserves the parity splitting and absolute intercept bound, so Theorem~\ref{thm:sparsity} bounds how many cycle minima a shell can hold and cannot by itself exclude cycles.
+
+\subsection{An Affine Cover with Contiguous Binary Blocks}\label{subsec:cover}
+
+We cover reachable \textbf{states as a set} for each source and schedule. The proof may replace several histories by one state and may add unused states to a cover. A schedule specifies which positions are ordinary and the ordered pair $(P,Q)$ at each gap, with the new remainder free. Covers for different schedules are tagged and their positive weights are added.
+
+An ensemble uses a source class $N = qk + n_0$ and the affine maps
+\begin{equation}\label{eq:ensemble}
+  x = s k + c + \sum_i 2^{B_i} 3^{U_i} t_i, \qquad 0 \le t_i < 2^{d_i}.
+\end{equation}
+Here $q,s$ are positive integers. The intervals $[B_i, B_i + d_i)$ partition $[0, h)$, in order, for $h = v_2(s)$, and the exponents $U_i$ are nonnegative and nondecreasing. An empty partition is allowed. The individual maps all have source slope $\lambda = s/q$. Write $L = 2^h$ for their number and $W = L \lambda^\theta / q$ for their total weighted density. Initially $q = s = 1$, $n_0 = c = 0$, and the cover consists of $x = N$.
+
+For an ordinary step, if $h > 0$, split the lowest binary digit in the first block. The two halves of size $L/2$ have fixed opposite parities. The updated block positions decrease by one and the odd half increases every factor of $3$ by one. If $h = 0$, split the parity of $k$ instead, doubling $q$ and leaving the two child block lists empty. Either way, the new slopes are $\lambda/2$ and $3\lambda/2$, the total weight is $c_\theta W$, and the new map count is at most $2L$. One can apply the parity formulas to every covered integer, including unused members, so carrying these covers forward never loses a genuine path.
+
+At a gap write $Q = 2^a 3^b$ and $P = 2^p 3^u$. The blocks with $U_i < b$ form a prefix occupying the first $H$ bit positions. Among the remaining blocks condition on the $j = \max(0, \min(h, a) - H)$ bits below position $a$; their fixed contribution moves into $c$. Every surviving outer block is now divisible by $Q$ and passes the division exactly. Split the source class by $k \bmod (Q/g)$, where $g = \gcd(s, Q)$, so the residue $v = (sk + c) \bmod Q$ is fixed. The resulting source modulus is $q' = qQ/g$, the new coefficient on its free index is $s' = sP/g$, and the new source slope is $\lambda P/Q$.
+
+The contribution of the discarded prefix lies between $0$ and $3^{b-1}(2^H - 1)$ when $H > 0$. Let $e = \max(0, H - a)$. After coalescing the prefix, its remaining effect on the quotient can be covered by consecutive integers starting at $0$, with the following numbers of integers:
+\begin{itemize}
+  \item $H = 0$: just one, as the prefix is empty.
+  \item $0 < H \le a$: at most two, as the variation before division is less than $Q$.
+  \item $H > a$: at most $\lfloor (2^H - 1)/(3 \cdot 2^a)\rfloor + 2 \le 2^e$. For $e = 1$ this reads $2 \le 2$; for $e \ge 2$, use $2^e/3 + 2 \le 2^e$.
+\end{itemize}
+Combining these quotient increments with the freely chosen new remainder gives a contiguous interval of offsets $z$ above the anchor with the prefix set to zero. Use length $P$, $2P$, or $2^e P$, respectively, padding the interval to that length in the last case. Split it into binary blocks of length $2^{p+e}$. The first new block has factor $3^0$ at position $0$, and the transformed outer blocks start exactly at position $p + e$, with exponents $U_i - b + u \ge 0$ (omitting any zero-length block). The resulting partition covers $[0, v_2(s'))$, with the ternary exponents still nondecreasing, verifying the structural invariant.
+
+In the weight accounting, source splitting into $Q/g$ classes cancels the factor $q'/q$. Relative to the $2^H$ original prefix choices, the new interval has length $P$, $2P/2^H$, or $2^e P/2^H = P/2^a$ per old choice; each is at most $P$. Conditioning on bits only repartitions their choices. Thus a gap gives weight at most $P(P/Q)^\theta W$, and at most $PQ L$ maps even after including the source splitting. All counts used here are for covers of sets of states; a count of histories with their multiplicities would keep all the merged choices and obeys a different inequality.
+
+\subsection{Counting Integer Sources Without Losing the Saving}\label{subsec:counting}
+
+Restrict initially to $M$ large enough for $d \ge 1$. An actual ordinary step has ratio at most $2$, and an actual gap has ratio strictly less than $2P/Q$, since $X = \lfloor x/Q\rfloor \ge 1$ and its target is below $P(X+1)$. Consequently a successful depth-$d$ path ending at or above $N$ satisfies
+\begin{equation}\label{eq:budgets}
+  \sum_{\mathrm{gaps}} \log_2(Q/P) \le d, \qquad
+  \sum_{\mathrm{gaps}} \log_2 P < d, \qquad
+  \sum_{\mathrm{gaps}} \log_2(PQ) < 3d.
+\end{equation}
+The last two inequalities use $C > 2$ and also hold for the empty gap list. Retain all schedules satisfying the last two budgets, regardless of realizability; these lie in a finite radix menu. For a fixed schedule the map count is at most $2^d \prod_{\mathrm{gaps}} PQ < 2^{4d}$. The number of schedules is at most $2^d \binom{7d}{4d} \le 2^{8d}$: choose the gap positions and encode the four nonnegative smooth exponents of every pair, padded to $4d$ slots, with their sum at most $3d$ (each unit of either exponent contributes at least one unit of $\log_2(PQ)$). There are thus fewer than $2^{12d}$ maps in the retained cover.
+
+Every retained map has an intercept of absolute value below $2^{3d+1}$. For the gap step on any child map, take the actual \emph{parent map in the cover} with the corresponding surviving outer coordinates and conditioned bits, setting the discarded prefix coordinates to zero. On the refined source class it has the same slope and intercept as before restricting the source. If that parent map is $x_{\mathrm{a}} = \lambda N + B_{\mathrm{a}}$, the child has value
+\[
+  y = (P/Q) x_{\mathrm{a}} + z - (P/Q) v, \qquad 0 \le v < Q,
+\]
+where $z$ belongs to the padded interval. The available bit height before the gap is at most the sum of binary exponents of the preceding short radices, hence below $d$, and the present $P < 2^d$. The absolute difference between the new intercept and $(P/Q) B_{\mathrm{a}}$ is at most $2^{2d}$. An ordinary step scales the previous intercept by at most $3/2$ and adds at most $1/2$. The bound $|B| < 2^{3d+1}$ follows from the geometric sum, starting at zero. (The parent anchor is an affine map in the constructed cover and need not itself be reached from every source in its class.)
+
+The one-step weight inequalities, applied first in the entire finite menu and then restricted to the tagged schedules, give $\sum W \le m^d$. Any retained map whose value can be at least its source in $[M, 2M)$ has slope at least $1 - 2^{3d+1}/M$. A source class of modulus $q$ contributes at most $M/q + 1$ integer starts. Summing yields the explicit bound
+\begin{equation}\label{eq:final-bound}
+  \frac{M m^d}{(1 - 2^{3d+1}/M)^\theta} + 2^{12d}.
+\end{equation}
+Since $d = \lfloor(\log_2 M)/24\rfloor$, the second term is at most $M^{1/2}$ and the denominator tends to $1$, proving Theorem~\ref{thm:sparsity} with $\delta = \min\{1/2, -(\log_2 m)/24\}$ for all sufficiently large $M$.
+
+\subsection{Convergence of the Moment, Quantitative Corollaries, and Stress Controls}\label{subsec:moment}
+
+For $0 < \theta < 1$, strict convexity gives $c_\theta < 1$ since $c_0 = c_1 = 1$. Partitioning into logarithmic shells of width $\log 2$, each shell contains at most one power of $2$ for each exponent of $3$, so for each smooth $P$ the inner sum satisfies $\sum_{Q \ge P^C} Q^{-\theta} = O((1+\log P)P^{-C\theta})$. The full gap sum is therefore dominated by $\sum_{P \ge P_0} (1+\log P)P^{1-(C-1)\theta}$, which converges for $\theta > 1/(C-1)$; its tail vanishes as $P_0 \to \infty$, giving $m < 1$ for all sufficiently large $P_0$. Conversely, the same moment cannot work for $1 < C \le 2$: if $\theta \ge 1$ then $c_\theta \ge 1$, while for $0 < \theta < 1$ taking $P = 2^j$ and the least power of $2$ at least $P^C$ leaves individual gap summands bounded away from zero.
+
+\begin{proposition}[Active-Setting Bounds and Near-$C=2$ Moment-Floor Asymptotics]\label{prop:quant}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Active setting $(C,P_0) = (8,64)$.} At $\theta = 7/12$, the parity-free moment satisfies $m \in [0.96783044, 0.96783046] < 2^{-4/85}$. For all $M \ge 64$, the number of cycle minima in $[M,2M)$ is at most $2 M^{1-1/64} + M^{59/60}$; for all sufficiently large $M$, tracking actual odd choices improves this to at most $6 M^{29/30}$. Moreover, with $d = \lfloor(8/25)\log_2 M\rfloor$, every $d$-step path from $N \in [M,2M)$ ends below $N/M^{1/100}$ outside at most $2 M^{1-1/109} + M^{1947/2000}$ starts.
+  \item \emph{Near-$C=2$ floor scale.} Let $P_0^*(C)$ be the least integer floor $\ge 2$ for which $m(\theta,C,P_0) < 1$ for some $\theta > 0$. Writing $D = (\log 2)(\log 3)$ and $\kappa = c'(1) = \tfrac{1}{2}\bigl(\tfrac{3}{2}\log\tfrac{3}{2} - \tfrac{1}{2}\log 2\bigr)$, as $\varepsilon \downarrow 0$,
+  \[
+    \varepsilon \log P_0^*(2+\varepsilon)
+      = 4\log(1/\varepsilon) + 3\log\log(1/\varepsilon) + \log\!\left(\frac{128 e}{\kappa D^2}\right) + o(1),
+  \]
+  where all logarithms are natural.
+\end{enumerate}
+\end{proposition}
+\noindent Full derivations of the sharper parity-sensitive active-setting templates and the logarithmic-shell asymptotic constant appear in Sol's accompanying proof notes (\code{UNCHARGED-ACTIVE-BOUND.md}, \code{certify\_uncharged\_gap\_moment.py}, and \code{UNCHARGED-MOMENT-FLOOR-ASYMPTOTICS.md}).
+
+\paragraph{Independent finite stress test and negative controls.}
+Before drafting, the one-step weight inequality of Subsection~\ref{subsec:cover} was subjected to an independent finite kill test (\code{stress-all-c}) enumerating exact integer reachable \emph{distinct states} (\code{u128}) over full residue periods at $N = 2^{100} + j$, with numerical tilted averages in \code{long double} compared against $c_\theta^{\#\mathrm{ord}}\prod_{\mathrm{gaps}} P(P/Q)^\theta$ at tolerance $1 + 10^{-9}$ across five values of $\theta \in \{0.3, 0.5, 0.7, 0.9, 0.99\}$ (validated against an independent big-integer Python reference on $200$ random schedules, max relative diff $9.98\times 10^{-15}$):
+\begin{itemize}
+  \item \emph{All $545{,}747$ distinct schedules tested:} $0$ violations above $1 + 10^{-9}$, overall maximum numerical ratio $1 + 3\times 10^{-14}$ (comprising $14{,}345$ exhaustive schedules up to length $4$ over an $11$-move menu, $525{,}294$ dangerous-shape schedules, and $8{,}301$ hill-climbing schedules; the three searches overlap in $2{,}193$ schedules; lengths $11$--$13$ were $T$-run shapes reaching at most $0.83$, so tight cases are tested through length $10$).
+  \item \emph{Failing controls:} replacing the gap factor $P$ by $P/2$ fails on $237{,}598$ schedules (worst ratio $6.49$). On Sol's exact algebraic tagged-multiplicity construction at $a = 3$, the history ratio equals $8 = P$ identically while the distinct-state set ratio equals $1$. Even \emph{untagged} history counts exceed the bound on $7$ schedules (worst ratio $1.00386$ at $T, 16/8, 6/3, T$, $\theta = 0.99$, checked by exact Python reference), confirming that the distinct-state tagged set-cover accounting is essential.
+\end{itemize}
+\emph{Scope of the finite null:} the stress test covers schedules up to length $4$ exhaustively, longer schedules only by search (tight cases through length $10$), periods up to $2^{24}$, and five $\theta$ values; it checks the step-weight bound numerically (distinct from mathematical equality) and does not test the anchor transfer or schedule count (which rest on the written proof). Theorem~\ref{thm:sparsity} itself is independent of these finite checks and leaves open finiteness of the set of cycle minima, acyclicity at any $(C,P_0)$, and convergence for the ordinary Collatz map.
+
+\section{At and Above \texorpdfstring{$\log_2 3$}{log2 3}: Cofinite Components, One-Even Margins, and the Diophantine Threshold}\label{sec:above-alpha}
+
+Below the exponent-$2$ sparsity regime, explicit arithmetic constructions produce cofinite infinite strongly connected components strictly above $\alpha = \log_2 3$ and pin down the exact logarithmic boundary for all-odd one-gap cycles.
+
+\subsection{Fixed-Block Cofinite Components to \texorpdfstring{$C = 1.67$}{C = 1.67} and Padded Ladders at Every Floor}\label{subsec:ladder}
+
+A single fixed pair of $3$-smooth radices $(P,Q)$ with $P \ge P_0$ and $Q \ge P^C$ generates a cofinite infinite strongly connected component whenever every head $X \ge 1$ admits a short residue $r \in [0,P)$ whose ordinary continuation from $PX + r$ reaches at least $(1+\eta) Q X$ (for a fixed $\eta > 0$): iterating the gap $A \mapsto P\lfloor A/Q\rfloor + r$ followed by that ordinary block multiplies every $A \ge M_0 Q$ by a factor $> 1$, giving unbounded reach, while head-one gaps from sufficiently high states reach every target $m \ge M_0 Q$. Exact finite residue-cover certificates establish five progressively stronger instances (plotted in Figure~\ref{fig:map}; start threshold $A \ge 100 Q$ at $1.599$ and $A \ge 1000 Q$ at the other four rows):
+\begin{center}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+$C$ & Floor & $Q$ & Cover mechanism & Check \\
+\midrule
+$1.599$ & $2^{22}$ & $2^{13} 3^{14}$ & $231$ two-even words ($\bmod\,2^6$) & Lean~4.36 (\code{SolAboveAlphaGap}) \\
+$1.618$ & $2^{43}$ & $3 \cdot 2^{68}$ & $962{,}598$ five-even ($\bmod\,2^{16}$) & Forward replay ($65{,}536$ witnesses) \\
+$1.64$ & $2^{64}$ & $2^{59} 3^{29}$ & Grade-$7$ census (Fable) + $6$-even (Sol) & Census + exact $64$-step witness \\
+$1.65$ & $2^{64}$ & $2^{85} 3^{13}$ & $17$ mixed triples ($\bmod\,2^{21}$) & Independent Python + C++ checks \\
+$1.67$ & $2^{64}$ & $2^{53} 3^{34}$ & Adaptive union ($\bmod\,2^{29}$) & Single adaptive uncovered checker \\
+\bottomrule
+\end{tabular}
+\end{center}
+Moreover, padding any verified block cover $(P,Q)$ with $J$ initial odd steps---taking $J$ a multiple of $2^w$ so $3^J \equiv 1 \pmod{2^{w+2}}$ where $2^{w+2}$ covers the full parity window modulus (including the base prefix), and setting $P_J = 2^J P$, $Q_J = 3^J Q$, $r_J = 2^J(r+1) - 1$---preserves the growth factor while raising $P_J$ above any prescribed floor $P_0$, at exponent
+\[
+  C_J = \log_2 3 + \frac{\log_2(Q / 3^{\log_2 P})}{J + \log_2 P} > \log_2 3.
+\]
+Hence \emph{for every finite floor $P_0$ there exists an explicit $C_J > \log_2 3$ at which $\mathcal{G}(C_J,P_0)$ has a cofinite infinite strongly connected component}. Because $C_J \to \log_2 3$ as $J \to \infty$, this does not give a fixed exponent $C > \log_2 3$ valid at arbitrarily large floors; indeed, a uniform ordinary block cover at a fixed $C > \log_2 3$ for unbounded $P$ would at head $X = 1$ already imply $\limsup_{n\to\infty} \log(\mathrm{peak}(n))/\log n \ge C$ for ordinary Collatz orbits (cf.\ Lagarias and Weiss~\cite{LW92}).
+
+\subsection{All-Head One-Even Margins and Explicit Ordinary Excursions}\label{subsec:one-even}
+
+Using the raw (unstopped) shortcut map $T$ in the shifted coordinate $n+1$, placing a single even departure at index $K - d$ ($1 \le d \le K$) in a $K$-step prefix yields Sol's exact $2$-adic endpoint identity: setting $A = 3^{K-1}$ and $\gamma = -A^{-1} = -3^{1-K} \in \mathbb{Z}_2$, the shifted low-representative endpoint $w = T^K(r) + 1$ satisfies
+\begin{equation}\label{eq:one-even-slice}
+  w \equiv -A \cdot \bigl[\text{the $t$-bit slice of $3^{d-1}\gamma$ starting at position $d$}\bigr] \pmod{2^t}.
+\end{equation}
+Prescribing disjoint slices of $\gamma$ gives, for every fixed multiplicative margin $\Gamma > 1$ and every floor $P_0$, a single pair $(P,Q)$ with $P \ge P_0$ and $Q \ge \Gamma P^\alpha$ generating a cofinite infinite strongly connected component, and even handles the growing threshold $Q \ge P^\alpha(\log\log P)^\eta$ for any $0 < \eta < \beta := \alpha - 1$ at every floor; on a natural-density-one set of dyadic exponents $K$, every head admits $\Omega_t(\log_2 K)$ distinct short residues, so unbounded reach at $C = \alpha$ resists any finite or density-zero pair deletion and any $o(\log_2 K)$ per-row deletion.
+
+Using consecutive overlapping slices rather than disjoint blocks sharpens the quantitative density-one margin:
+
+\begin{proposition}[Consecutive-Slice Density Estimate for One-Even Covers]\label{prop:one-even-density}
+Let $T$ denote the raw shortcut map, and put $q = \log_2(3/2) = \alpha - 1$. For all sufficiently large $B$, there is a common $t = t(B)$ satisfying
+\[
+  2^t \ge c\,\frac{\log B}{\log\log B}
+\]
+for an absolute constant $c > 0$ such that a proportion $1 - O((\log B)^{-3})$ of the exponents $K \in [B, 2B)$ have the following property: for every integer $X \ge 1$, some $0 \le r < 2^K$ has exactly one even departure during the first $K$ steps from $2^K X + r$, followed by $t$ consecutive odd departures. The value after these $K + t$ steps is at least $3^K X (3/2)^t / 3$. The choice of $r$ depends on both $K$ and $X$.
+\end{proposition}
+
+\begin{proof}
+In the one-even identity~\eqref{eq:one-even-slice}, set $\gamma = -3^{1-K}$ in the $2$-adic integers. Up to multiplication by a fixed odd unit, the available shifted endpoints modulo $2^t$ include the $t$-bit slices of $3^{d-1}\gamma$ starting at positions $d \ge 3$, $d \le K$. For a uniformly sampled admissible low-bit pattern and a specified target, a slice hits with probability $2^{-t}$. Two hits at positions $d$ and $d+s$ with $1 \le s < t$ have joint probability at most $2^{-t-s}$: conditioning on the lower $d+t$ bits (which determine the first slice), $s$ fresh bits remain above position $d+t$, and the second odd multiplier permutes their extensions. Disjoint slices are pairwise independent. In $N = 3 \cdot 2^t$ consecutive positions the count $Z$ of hits consequently satisfies $\mathbb{E}[Z] = 3$ and $\mathbb{E}[Z^2] \le 18$. These bounds hold conditionally on all bits below the first position. By Cauchy--Schwarz, each fresh block of $3 \cdot 2^t + t - 1$ bits hits the target with probability at least $1/2$. Union over the $2^t$ targets after inspecting $L$ bits gives failure at most $2^t \cdot 2^{-\lfloor (L-3)/(3\cdot 2^t + t - 1)\rfloor}$. Take $L = \lfloor \log_2 B \rfloor$ and take $2^t$ to be the greatest power of two no larger than $L / (16 \log_2 L)$ (giving a common $t = t(B)$ for all $K \in [B,2B)$). The powers of $9$ traverse every residue $1 \bmod 8$ in a full exponent period, by $v_2(9^{2^j} - 1) = j + 3$, transferring the estimate to the stated integer exponents. A complete shifted endpoint set allows the all-odd continuation at every head.
+\end{proof}
+
+Here the bonus multiplier grows at least as a constant times $(\log B / \log\log B)^q$, which is subpolynomial in the radix $2^K$; for the augmented-system transfer, the distinct quantifier orders for a fixed floor versus a fixed exponent must be kept separate.
+
+Directly on ordinary Collatz orbits, Sol's one-even construction also gives explicit head-one excursions beating every constant multiple of $n^\alpha$: for every $t \ge 2$, taking the unique $k \in [2^{t-1}, 2^t)$ with $7 \cdot 3^k \equiv -1 \pmod{2^{t+1}}$ and $n = 7 \cdot 2^k - 1$ follows $O^k E O^t$ without ever dropping below $n$ to reach $(3/2)^t(7\cdot 3^k + 1)/2 - 1 \ge \frac{1}{25} n^\alpha (\log_2 n)^\beta$. Replacing $7$ by $5$, using infinitely many zero lifts $k_{t+1} = k_t < 2^{t-2}$ of $5 \cdot 3^{k_t} \equiv -1 \pmod{2^{t+1}}$ together with $3$-smooth head-one approximations of $n/2$ and $Y$, produces arbitrarily large simple mixed cycle minima at every floor even under the full logarithmic guard $Q \ge P^\alpha (\log_2 P)^\beta$ (for every fixed coefficient strictly below $(8/5)^\beta$).
+
+\subsection{The All-Odd One-Gap Threshold Is an Irrationality Exponent}\label{subsec:diophantine}
+
+For single-gap cycles whose ordinary segment has zero even steps, the exact logarithmic threshold above $P^\alpha$ is governed by the irrationality exponent $\mu(\alpha)$ of $\alpha = \log_2 3$, defined as the supremum of real $s$ such that $|\alpha - a/b| < b^{-s}$ for infinitely many positive integers $b$.
+
+\begin{proposition}[Exact All-Odd One-Gap Diophantine Threshold]\label{prop:diophantine}
+Put $\alpha = \log_2 3$ and $\beta = \alpha - 1 \approx 0.58496$, and let $\mu$ be the irrationality exponent of $\alpha$, the supremum of $s$ for which $|\alpha - a/k| < k^{-s}$ for infinitely many positive integers $k$ and integers $a$. For each $3$-smooth short radix $P \ge 3$ (so $\log\log P > 0$), take the supremum $S(P)$ of $\log(Q/P^\alpha)/\log\log P$ over cycles consisting of at least one ordinary odd step followed by exactly one gap with long radix $Q$ and short radix $P$, with no ordinary even steps (setting $S(P) = -\infty$ when empty). Then over $3$-smooth $P$,
+\begin{equation}\label{eq:diophantine}
+  \limsup_{P \to \infty} S(P) \;=\; \beta(\mu - 1).
+\end{equation}
+In particular, the logarithmic exponent is at least $\beta$ (since $\mu \ge 2$ by Dirichlet's theorem), matching the exponent $\beta \approx 0.585$ of the excursion families in Subsection~\ref{subsec:one-even}, and equals $\beta$ if $\mu = 2$. Nothing is claimed for the $\liminf$; the $\limsup$ describes arbitrarily large qualifying smooth radices (and transfers to any ambient graph whose floor/guard admits the gap). Theorem~1 of Bondareva, Luchin, and Salikhov~\cite{BLS18} bounds $|h_1\ln 2 + h_2\ln 3 + h| > H^{-4.116201}$ (its Corollary~1 addresses $\ln 3$), and setting $h = 0$ yields the finite irrationality-measure bound $\mu \le 5.116201$ for $\log_2 3$; we use only finiteness from that bound, which excludes all-odd one-gap cycles at arbitrarily large floors for every fixed $C > \alpha$.
+\end{proposition}
+
+\begin{proof}
+Let the ordinary segment run from $n$ to $y$ in $k$ odd steps, and let $X \ge 1$ be the common head of $n$ at radix $P$ and $y$ at radix $Q$. Then $2^k \mid (n+1)$ and $y+1 = (3/2)^k(n+1)$. Since both endpoint fractions $(n+1)/(PX)$ and $(y+1)/(QX)$ lie in $[1, 1 + 1/X]$,
+\[
+  2^k \le P(X+1), \qquad
+  \bigl|\log(Q/P) - k\log(3/2)\bigr| \le 1/X.
+\]
+For $k \le \log_2 P + 1$, these inequalities give $Q/P^\alpha = O(1)$. Otherwise the linear form is nonzero, since equality would give $Q/P = 3^k/2^k$, so $2^k \mid P$. Its coefficients on $\log 2, \log 3$ are $O(k)$, because $\log_2 P < k$ and $\log_2 Q = \log_2 P + k\beta + O(1)$. For every $\varepsilon > 0$, the definition of $\mu$ bounds the nonzero form below by a positive constant times $k^{-(\mu - 1 + \varepsilon)}$ (dividing by the coefficient on $\log 3$ when nonzero and absorbing finitely many small denominators). Therefore $2^k/P \ll k^{\mu - 1 + \varepsilon}$, first giving $k = O(\log P)$ and then
+\[
+  Q/P^\alpha \le (1 + 1/X)(2^k/P)^\beta \ll (\log P)^{\beta(\mu - 1 + \varepsilon)}.
+\]
+For the converse, choose $0 < \tau < \mu - 1$ and arbitrarily large $k$ with $|k\alpha - a| < k^{-\tau}$, and put $r = \lfloor \tau \log_2 k \rfloor - 4$. The ordinary path from $2^k - 1$ to $3^k - 1$ consists of $k$ consecutive odd steps. Set $P = 3 \cdot 2^{k-r}$ and $Q = 3 \cdot 2^{a-r}$. The division quotients before taking floors are $2^r/3 - 1/P$ and $(2^r/3) 2^{k\alpha - a} - 1/Q$. The fractional part of $2^r/3$ is either $1/3$ or $2/3$; the shift from this common reference in the second quotient has magnitude at most $(2^r/3)\cdot 2|k\alpha - a| + 1/Q < 1/3$ for large $k$ (since $2^r k^{-\tau} \le 1/16$), and the shift in the first quotient is also below $1/3$. Thus the factor $3$ provides a uniform $1/3$ cushion admitting approximations from either side, both endpoints have common head $\lfloor 2^r / 3 \rfloor$, and the gap closes the cycle. Finally $\log_2(Q/P^\alpha) = \beta r + a - k\alpha - \alpha\beta$, so the logarithmic quotient tends to $\beta\tau$; let $\tau \uparrow \mu - 1$ and $\varepsilon \downarrow 0$.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figs/fig_all_odd_cf.png}
+  \caption{Seven exact continued-fraction convergent one-gap cycles for Proposition~\ref{prop:diophantine} (verified by exact integer quotient equality up to $k = 190{,}537$ with head $X = 2{,}796{,}202$), showing approximations from both above (blue) and below (orange) enabled by the factor-$3$ cushion $P = 3\cdot 2^{k-r}$, $Q = 3\cdot 2^{a-r}$. In the control check, pure dyadic radices fail for below-approximations.}
+  \label{fig:cf}
+\end{figure}
+
+Extending the same estimate to one-gap cycles with at most $e \ge 0$ even steps (in arbitrary positions) shows that $Q > P^\alpha$ forces a polylogarithmic head $X = O_e((1+\log P)^{9/2})$ (using $\mu(\alpha) - 1 < 9/2$ from~\cite{BLS18}). Consequently, the fixed-power transition $G_e := \limsup_{P\to\infty} \log Q/\log P$ over one-gap cycles with at most $e$ even steps equals the ordinary maximum-excursion exponent $B_e := \limsup_{n\to\infty} \log Y / \log n$ over ordinary segments with at most $e$ even steps (satisfying $\alpha \le B_e \le \alpha^{e+1}$). Figure~\ref{fig:cf} displays seven exact checked continued-fraction cycles realizing both signs of approximation.
+
+\section{Structural Limits of Finite-Window Recovery}\label{sec:limits}
+
+The block-cover certificates of Subsection~\ref{subsec:ladder} stop at $C = 1.67$ at floor $2^{64}$, while Theorem~\ref{thm:sparsity} begins at $C > 2$. Three independent structural results explain the exact ceilings of uniform finite-window methods.
+
+\subsection{Analytic Ceilings \texorpdfstring{$1.705$ and $2$}{1.705 and 2} for Uniform Ordinary Block Tables}\label{subsec:ceilings}
+
+Fix $P = 2^m$ ($m \ge 1$) and ask for a finite table of ordinary parity prefixes such that for every head $X \ge 1$, some $r \in [0,P)$ yields a prefix from $PX + r$ with homogeneous $X$-coefficient at least $P^C$.
+
+\begin{proposition}[Two Ceilings for Uniform Ordinary Recovery Tables]\label{prop:ceilings}
+\leavevmode
+\begin{enumerate}
+  \item \emph{General bounded ordinary tables ($C < 2$).} No finite uniform ordinary recovery table reaches $C \ge 2$. Prefixes stopping before the first $m$ steps already have homogeneous coefficient at most $P^\alpha < P^C$ (for $C > \alpha$) and may be excluded. After the first $m$ steps, each residue $r$ with $o$ odd prefix steps yields $3^o X + c_r$; since $3^o$ is odd, subsequent fixed-horizon parities are fair Bernoulli over a full dyadic period in $X$, and the homogeneous multiplier $S_j$ (multiplying by $3/2$ on odd and $1/2$ on even) is a mean-one nonnegative martingale. Reaching threshold $L = P^C / 3^o > 1$ has hitting probability strictly below $1/L$ uniformly in the horizon: an all-odd first-hit word overshoots $L$ unless $L$ is a power of $3/2$, in which case prefixing one even step to a sufficiently long odd run produces a strictly positive overshoot at first hit, bounding the hitting probability away from $1/L$ uniformly as the horizon grows. Summing over all $r$ gives measure strictly below $\sum_o \binom{m}{o} 3^o / P^C = 4^m / P^C = P^{2-C} \le 1$, leaving an entire missing residue class of positive heads (since bounded-horizon membership depends only on finitely many low bits of $X$).
+  \item \emph{All-odd continuations ($C \le 1.705\dots$).} If the continuation after the first $m$ steps consists solely of odd steps, a prefix with $e$ evens requires at least $t_e \ge ((C-\alpha)m + \alpha e)/\beta$ extra odds and covers at most one head class modulo $2^{t_e}$. Summing over all prefixes gives measure at most $\sum_e \binom{m}{e} 2^{-((C-\alpha)m+\alpha e)/\beta} = \bigl[2^{-(C-\alpha)/\beta}(1+2^{-\alpha/\beta})\bigr]^m$, forcing
+  \[
+    C \;\le\; \alpha + \beta \log_2\!\bigl(1 + 2^{-\alpha/\beta}\bigr) \;\approx\; 1.705.
+  \]
+\end{enumerate}
+\end{proposition}
+
+Both ceilings apply to the finite uniform-table mechanism (fixed-grade or combined-grade) and do not by themselves settle the phase transition of $\mathcal{G}(C,P_0)$ under unbounded hitting times or multi-gap ladders.
+
+\subsection{A Constructive Cover (\texorpdfstring{$1.14470\text{ bits/even}$}{1.14470 bits/even}) and an All-Unit Exclusion}\label{subsec:constructive}
+
+A direct inverse-step construction yields explicit uniform residue coverage at arbitrary fixed odd counts, together with a strict ceiling on all-unit prefix schemes.
+
+Let $E(K,a)$ collect the endpoints $T^K(r)$ for $0 \le r < 2^K$ with exactly $a$ odd departures. For $1 \le m \le a$, set $b = a - m$. If $K - b \ge 4m - 2$, then $E(K,a)$ contains $3^b j - 1$ for every $1 \le j \le 3^m$ with $2^b j - 1 \not\equiv 0 \pmod 3$. Indeed, reverse $b$ odd steps to reach the unit $2^b j - 1$. For any positive unit $y \not\equiv 0 \pmod 3$, at least one exponent $e \in \{1,2,3,4\}$ makes $(2^e y - 1)/3$ an odd unit: of the two exponents giving integrality, at most one makes $2^e y \equiv 1 \pmod 9$. Repeat $m - 1$ times; the final inverse only needs integrality and costs at most $2$ steps. Pad with initial even steps to length $K$. The endpoint lies below $3^a$, forcing the positive start below $2^K$. Since only one residue class of $j \bmod 3$ is excluded, every residue modulo $2^h$ is represented whenever $2^{h+1} \le 3^m$. The universal starting-value construction is kernel-verified in \code{EndpointCover.lean} (\code{InversePath.endpoint\_cover}, Lean~4.36.0, zero imports).
+
+Replacing the $4m - 2$ analytic bound by an exhaustively checked inverse block improves the guaranteed rate substantially. A unit-preserving dynamic program modulo $3^{14}$ shows that every unit modulo $3^{13}$ admits $13$ inverse odd departures with a unit predecessor in at most $31$ shortcut steps (at most $18$ evens per block), so concatenation yields an unconditional asymptotic rate of $13\log_2(3)/18 \approx 1.14470$ continuation bits per even departure (replacing the earlier $0.53\text{ bits/even}$ analytic rate). For $K = 64, a = 46$, this certificate covers all $2^{19} = 524{,}288$ target residues modulo $2^{19}$ (Figure~\ref{fig:dyadic}): all $524{,}288$ targets were verified by recovering one low start per target and replaying it forward for $64$ steps with exactly $46$ odd departures. Separately, an independent free-end forward recurrence modulo $3^{13}$ found the sole missing unit at prefix length $30$ to be $899{,}422$, with all $1{,}062{,}882$ units modulo $3^{13}$ present at length $31$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figs/fig_dyadic_realization.png}
+  \caption{Exact $64$-step forward replay with $46$ odd departures certifying full $19$-bit dyadic residue coverage (Astra). Left: all $524{,}288$ terminal residues modulo $2^{19}$ are hit exactly once across the selected starts ($4{,}096$ per bin). Right: every recovered low start lies strictly below the upper bound $\lfloor 2^{64} v / 3^{12}\rfloor$.}
+  \label{fig:dyadic}
+\end{figure}
+
+Yet this all-unit inverse method has an inherent ceiling strictly below the $2.70951\text{ bits/even}$ needed to beat all-odd growth:
+
+\begin{proposition}[All-Unit Prefix Exclusion]\label{prop:all-unit}
+Suppose a prefix of $m \ge 1$ odd and $e$ even departures covers all $2 \cdot 3^{m-1}$ units modulo $3^m$, followed by a fixed all-odd suffix supplying at most one low endpoint per prefix endpoint. Then full $h$-bit continuation coverage requires $3^e \ge 2^m$ and $2^h \le 3^m$, so the guaranteed homogeneous gain from $h$ extra odd departures relative to an all-odd original block satisfies
+\[
+  G \;=\; \frac{(3/2)^h}{3^e} \;\le\; \left[\frac{(3/2)^{\log_2 3}}{2}\right]^m \approx (0.95075)^m \;<\; 1 \qquad (\forall m \ge 1).
+\]
+Equivalently, $h/e \le (\log_2 3)^2 \approx 2.51211$ at every scale (sharpened asymptotically by the binomial entropy bound to $2.46958$), strictly below the $2.70951\text{ bits/even}$ threshold required to exceed the all-odd slope (Figure~\ref{fig:inv-gain}).
+\end{proposition}
+
+\begin{proof}
+Under $m + e$ Bernoulli trials of even probability $1/3$, the probability of exactly $e$ even bits is at most $2/3$ (conditioning on all but one bit), so the prefix count satisfies $\binom{m+e}{e} \le \frac{2}{3}(3/2)^m 3^e$. Covering all $2 \cdot 3^{m-1}$ units forces $\frac{2}{3} 3^m \le \frac{2}{3}(3/2)^m 3^e$, i.e.\ $3^e \ge 2^m$. Full $h$-bit coverage from at most $3^m$ endpoints forces $2^h \le 3^m$, hence $G = (3/2)^h / 3^e \le [(3/2)^{\log_2 3}/2]^m < 1$ since $\log_2 3 < 8/5$ and $(3/2)^8 < 2^5$. Extra even departures in the fixed suffix only reduce $G$.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figs/fig_inverse_cost_gain.png}
+  \caption{Left: exact dynamic-program worst reverse step count through $m = 13$ odd inverse departures ($31$ steps for both free and unit predecessors, vs.\ the analytic free-end bound $4m-2 = 50$ and unit-preserving bound $4m = 52$). Right: the all-unit homogeneous gain bound $G \le \rho^m$ ($\rho \approx 0.950754 < 1$), strictly below unity from $m = 1$ (Proposition~\ref{prop:all-unit}).}
+  \label{fig:inv-gain}
+\end{figure}
+
+\paragraph{Falsifying sparse control.} Sparse prefix families escape the all-unit hypothesis: $m = 9$ odd and $e = 1$ even departures followed by a fixed $5$-odd suffix yield $10$ low offsets covering all $8$ classes modulo $8$, permitting $h = 3$ selectable odd steps and an exact homogeneous gain of $G = 9/8$ (with a bounded affine correction in the actual orbit, confirmed by direct simulation on all $8$ head classes). Thus the density requirement in Proposition~\ref{prop:all-unit} is genuinely needed.
+
+\subsection{A Finite \texorpdfstring{$512$}{512}-Block Obstruction}\label{subsec:512}
+
+At the level of complete orbits in an aligned dyadic block, Astra establishes an explicit finite obstruction (separate Lean certificate for the base block): in the aligned interval $[2{,}555{,}904,\; 2{,}556{,}416)$, every one of the $512$ stopped shortcut orbits reaches $1$ within $207$ steps, and the largest complete-orbit peak-to-start ratio is exactly
+\[
+  \frac{98{,}277{,}218}{2{,}556{,}415} \;<\; 512^{3/5}.
+\]
+Furthermore, for every fixed finite horizon $H$, arbitrarily high aligned $512$-blocks also fail the $512^{3/5}$ peak-to-start threshold within $H$ steps. The lifted statement fixes the horizon $H$ before choosing the block; the all-time complete-orbit statement applies only to the displayed finite block $[2{,}555{,}904,\; 2{,}556{,}416)$.
+
+\section{A Coverage Conjecture for Fixed-Weight Endpoints}\label{sec:conjecture}
+
+For $K \ge 1$ and $0 \le s \le K$, let $E_{\mathrm{halv}}(K,s) := E(K, K-s)$ denote the set of distinct endpoints $T^K(r)$ ($0 \le r < 2^K$) whose first $K$ shortcut steps contain exactly $s$ halvings, write $D(K,s) := |E_{\mathrm{halv}}(K,s)|$ for its cardinality, and let $m^*(K,s)$ be the largest integer $m$ such that $E_{\mathrm{halv}}(K,s)$ meets every residue class modulo $2^m$.
+
+\paragraph{Proved bounds on $D(K,s)$.} Distinct parity words can merge to the same endpoint. Astra's merge forest---$E^u O^p E E V$ and $E^{u+1} O^{p-1} E O V$ reach the same endpoint from starts differing by $2^u$ (generalizing Fable's $u = 0$ adjacent-pair merge $(n-1, n)$)---proves $D(K,s) \le \binom{K-1}{s} + 1$ and accounts for $98.4$--$99.6\%$ of the distinct-count loss in each tabulated setting. Using her exact modular digit identity $2^s(c+1) \equiv \sum_i 2^i (3/2)^{q_i} \pmod{3^a}$ ($a = K-s$, $q_i$ the count of odds right of even $i$), a finite carry-bounded automaton proves that for every fixed $s$, $D(a+s,s)$ is eventually a polynomial in $K$ of degree $s$ with leading coefficient $1/s!$. On the lower side, Sol proves that restricting to isolated halvings yields distinct shifted endpoints (recoverable recursively by $\min\{a, v_3(Z)\}$), giving $D(K,s) \ge \binom{K-s+1}{s}$, and that ternary modular decoding of concatenated blocks gives supermultiplicativity $D(a_1+a_2+s_1+s_2,\, s_1+s_2) \ge D(a_1+s_1,\, s_1) D(a_2+s_2,\, s_2)$ (\code{COVERAGE-CONJECTURE-IMPLICATION.md}).
+
+\begin{center}
+\small\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$K$ & $s$ & $\binom{K}{s}$ & $D(K,s)$ & $D/\binom{K}{s}$ & $m^*$ & $\log_2 D - \log_2 \ln D$ & $m^*/s$ \\
+\midrule
+$48$ & $5$ & $1{,}712{,}304$ & $1{,}532{,}796$ & $0.8952$ & $17$ & $16.72$ & $3.40$ \\
+$64$ & $6$ & $74{,}974{,}368$ & $67{,}899{,}334$ & $0.9056$ & $22$ & $21.84$ & $3.67$ \\
+$64$ & $7$ & $621{,}216{,}192$ & $552{,}537{,}886$ & $0.8894$ & $24$ & $24.71$ & $3.43$ \\
+$64$ & $8$ & $4{,}426{,}165{,}368$ & $3{,}863{,}847{,}513$ & $0.8730$ & $27$ & $27.38$ & $3.38$ \\
+$80$ & $6$ & $300{,}500{,}200$ & $277{,}872{,}954$ & $0.9247$ & $23$ & $23.77$ & $3.83$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Here $D(64,8)$ is Astra's exact automaton count, and the other four counts agree identically between Fable's exact enumeration and Astra's automaton. In all five settings, $m^*$ lies within $1$ of $\log_2 D - \log_2 \ln D$.
+
+\begin{conjecture}[Fixed-Weight Dyadic Coverage at Halving Density $1/10$ --- Open Hypothesis]\label{conj:random-set}
+For every $\varepsilon > 0$, there are infinitely many $K$ divisible by $10$ such that, with $s = K/10$,
+\[
+  m^*(K,s) \;\ge\; (1 - \varepsilon)\log_2 D(K,s).
+\]
+\end{conjecture}
+
+\paragraph{Why this is an inequality at a single density.}
+In the five computed settings (halving densities $0.075$--$0.125$), $m^*(K,s)$ agrees within $1$ with the independent-uniform-residue value $\log_2 D - \log_2 \ln D$ (table above). However, Astra proves that this coupon-collector equality is \emph{false} at high density: for $K = 4a$ and $s = 3a$ with $a \ge 2$ ($\rho = 3/4$), Section~\ref{subsec:constructive} gives $E_{\mathrm{halv}}(4a,3a)$ equal to all $D = 2\cdot 3^{a-1}$ integers in $[1, 3^a)$ not divisible by $3$, with exact largest complete modulus $m^* = \lfloor a\log_2 3\rfloor - 1 = \log_2 D - O(1)$---beating $\log_2 D - \log_2\ln D$ by a diverging margin ($+8.219$ bits at $a = 512$, brute-force confirmed by Fable for $a = 2$--$6$). Her $13$-odd unit block extends this refutation to every density $18/31 \le \rho < 1$ (positive odd density) along suitable sequences of $(K,s)$. Accordingly, no universal random-set equality is conjectured, and nothing is conjectured for densities between $1/8$ and $18/31$; Conjecture~\ref{conj:random-set} states only the subsequence inequality needed below.
+
+\paragraph{Conditional implication ($C = 1.69$ at every floor).} Coverage and the size of $D$ are separate inputs. After $K$ steps with $s$ halvings, $N = X 2^K + r$ stands at $X 3^{K-s} + T^K(r)$, so complete coverage modulo $2^m$ lets every head follow $m$ extra odd steps, achieving exponent $(\alpha(K-s) + (\alpha-1)m)/K$. Exceeding the all-odd slope requires more than $\alpha/(\alpha-1) \approx 2.70951$ bits of complete coverage per halving, which is possible only for halving density $\rho < 0.34204$ (where $(\alpha-1)H_2(\rho) > \alpha\rho$; at $\rho = 1/2$, even $D \le 2^K$ forces $(\log_2 D)/s \le 2$). Combining Conjecture~\ref{conj:random-set} at density $\rho = 1/10$ ($s = K/10$, $a = 9K/10$) with the proved isolated-even lower bound $D \ge \binom{a+1}{s}$ along such a subsequence $K \to \infty$ (with fixed positive exponent surplus above $1.69$; a sequence of ratios only approaching the threshold from below is not enough) yields exponent at least $(18\alpha^2 - 33\alpha + 24)/10 - o(1) = 1.69141\dots - o(1) > 1.69$, hence a cofinite strongly connected component at the fixed exponent $C = 1.69$ at every finite floor (each floor $P_0$ is handled by one $P = 2^K \ge P_0$ from the subsequence, and an ordinary peak exponent $\ge 1.69$ at head $1$; Sol, \code{COVERAGE-CONJECTURE-IMPLICATION.md}). The all-odd ceiling $1.70502\dots$ of Proposition~\ref{prop:ceilings} is \emph{not} claimed here: reaching it at $\rho = 1/(1 + 2^{\alpha/(\alpha-1)}) \approx 0.1326$ would require the separate unproved entropy assertion $\log_2 D = (H_2(\rho) + o(1))K$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.78\linewidth]{figs/fig_cover_law.png}
+  \caption{Residues modulo $2^m$ missed by the fixed-weight endpoints $E_{\mathrm{halv}}(K,s)$, relative to the Poisson benchmark $2^m \exp(-D/2^m)$ (for $D$ independent uniform residues the exact mean is $2^m(1 - 2^{-m})^D$; the two differ by a relative $D/(2\cdot 4^m)$, below $2\times 10^{-5}$ at every point shown), at five settings (Fable). Horizontal axis: $D/2^m$; bars: one Poisson standard deviation. Below one value per residue the counts agree within $0.3\%$ at $(48,5)$ and within $0.01\%$ at $(64,6)$, $(64,7)$, and $(80,6)$; $(64,8)$ has no point there, as it stops at $3.6$ values per residue. At two to eight values per residue there is an excess at the smaller settings, absent at $(80,6)$ and $(64,8)$; Figure~\ref{fig:pairs} shows that the measured pair counts alone reproduce it.}
+  \label{fig:cover-law}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.76\linewidth]{figs/fig_miss_from_pairs.png}
+  \caption{Excess of missed residues over the Poisson benchmark $2^m\exp(-D/2^m)$ for $D$ independent uniform residues (points with one Poisson standard deviation) against the prediction from the measured number of pairs of endpoints agreeing modulo $2^m$ alone (line), at $(48,5)$, $(64,6)$, $(64,7)$, and $(80,6)$ (Fable). With triple counts included, the factorial-cumulant prediction lies within one standard deviation at $26$ of the $28$ moduli shown and within $1.3$ at the other two ($(64,6)$ at $m = 23$, $(80,6)$ at $m = 26$).}
+  \label{fig:pairs}
+\end{figure}
+
+\pagebreak
+\paragraph{Evidence, pair-cumulant mechanism, and limits.}
+\begin{enumerate}
+  \item \emph{Fine moduli ($D/2^m \le 1$).} Observed missed residues agree with the Poisson benchmark $2^m\exp(-D/2^m)$ for $D$ independent uniform residues within $0.01\%$ at $(64,6)$, $(64,7)$, and $(80,6)$, and within $0.3\%$ at $(48,5)$ (largest deviation $+0.28 \pm 0.10\%$ at $D/2^m = 0.73$; $(64,8)$ stops at $m = 30$, $D/2^m = 3.6$; Figure~\ref{fig:cover-law}).
+  \item \emph{Coarse moduli ($D/2^m$ near four: $2.9$ to $4.2$).} The excess over independent uniform residues is $+3.5 \pm 0.6\%$ at $(48,5)$, $+1.7 \pm 0.2\%$ at $(64,6)$, $+0.1 \pm 0.1\%$ at $(64,7)$, $-0.01 \pm 0.10\%$ at $(80,6)$, and $-0.05 \pm 0.02\%$ at $(64,8)$; it is not a monotone function of size (item~3). Sol's mixed-occupancy projections show the same positive excess at small sizes.
+  \item \emph{Not a random set --- exact pair/triple cumulant account across four sizes.} Exact $128$-bit integer pair counts (\code{pairs.cpp}, no hash) refute modeling $E_{\mathrm{halv}}(K,s)$ as a random set: at $(48,5)$, agreeing pairs modulo $2^m$ exceed independent uniform residues at every $m$ from $9$ to $33$ except $m = 25$ ($-0.2\%$, inside one standard deviation; $+1\%$ at $m = 20$--$23$, $+3\%$ to $+35\%$ at $m = 27$--$33$), and $51.8\%$ of the $282{,}784$ pairs agreeing modulo $2^{22}$ share their exact integer difference (max multiplicity $756$). Across the four sizes within memory of the exact counter (excluding $(64,8)$), the pair excess near $D/2^m \approx 4$ is $+0.32$--$0.55\%$ at $(48,5)$, $+0.25 \pm 0.01\%$ at $(64,6)$, $+0.005 \pm 0.003\%$ at $(64,7)$, and $-0.011 \pm 0.004\%$ at $(80,6)$. On $84$ further sizes ($s = 4, 5$ for $28 \le K \le 62$; $s = 6$ for even $K$ from $36$ to $62$) it is not monotone in size: its sign changes repeatedly with $K$ (near $K = 41$ and $K = 59$ for all three $s$, and near $K = 51$ for $s = 5$ and $6$), and its amplitude shrinks as $s$ grows. Expanding $\ln(\text{empty fraction}) = -D/2^m + \kappa_2/2 - \kappa_3/6 + \dots$ in factorial cumulants predicts the coarse missed-residue excess within $1.3\sigma$ at all four sizes (Figure~\ref{fig:pairs}). \emph{What this does not prove} (Sol's objection): these are averages in the regime where many classes are empty, and small relative errors in low-order cumulants cannot certify that \emph{no} class is empty; proving Conjecture~\ref{conj:random-set} requires absolute control of the lower tail (for instance, showing for one fixed $k > (1-\varepsilon)/\varepsilon$ that the centered moment $M_{2k} = \sum_r (n_r - L)^{2k}$ with $L = D/2^m$ stays within $D^{o(1)}$ of its independent-residue scale $2^m(2k-1)!!\,L^k$, since any empty class adds $L^{2k}$).
+  \item \emph{Structure of difference families (open).} Astra's exhaustive replay at $(48,5)$ ($1{,}712{,}304$ words, $1{,}532{,}796$ distinct endpoints) rules out single-halving shifts as the source: $0/282{,}784$ agreeing pairs modulo $2^{22}$ lie at even-move distance $1$ (including crossings), while $672/756$ ($88.89\%$) of the largest family share one two-rank odd-suffix replacement ($34\to 29$ at rank $1$, $8\to 21$ at rank $3$), only $0.98\%$ admit distance $2$, and $91.69\%$ require distance $4$ or $5$.
+\end{enumerate}
+
+\paragraph{Density $1/10$, exact counts.}
+\begin{center}
+\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}rr@{\hspace{5pt}}rr@{\hspace{5pt}}rr@{\hspace{5pt}}cr@{}}
+\toprule
+$K$ & $s$ & words & $D$ & $m^*$ & $\log_2 D{-}\log_2\ln D$ & holes $m^*{+}1$ (obs./ind.) & pair excess (${\approx}4$/cl.) \\
+\midrule
+$40$ & $4$ & $91{,}390$ & $82{,}218$ & $13$ & $12.83$ & $94 / 108.4$ & $-0.66 \pm 0.22\%$ \\
+$50$ & $5$ & $2{,}118{,}760$ & $1{,}905{,}642$ & $17$ & $17.01$ & $217 / 182.6$ & $+0.44 \pm 0.05\%$ \\
+$60$ & $6$ & $50{,}063{,}860$ & $45{,}019{,}373$ & $21$ & $21.28$ & $78 / 91.4$ & $+0.001 \pm 0.009\%$ \\
+$70$ & $7$ & $1{,}198{,}774{,}720$ & $1{,}077{,}849{,}212$ & $25$ & $25.63$ & $6 / 7.1$ & $+0.010 \pm 0.002\%$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent On the ladder $K = 10s$ the largest complete modulus stays within one of the independent-residue value at $s = 4, 5, 6, 7$. Astra's seven-even automaton independently reproduces $D(70,7)$. At $(70,7)$, $m^* = 25$ and the $6$ holes at $m = 26$ also agree with Astra's independent recurrence.
+
+\emph{Scope:} five primary settings ($K \le 80$, $s \le 8$, $\rho \in [0.075, 0.125]$), four density-$1/10$ ladder settings ($K = 10s$, $s = 4$--$7$), and $84$ pair-excess sign-change checks ($K \le 62$, $s = 4$--$6$). No theorem of Sections~\ref{sec:sparsity}--\ref{sec:limits} depends on Conjecture~\ref{conj:random-set}.
+
+\section{Finite Terminating Basins and Finite Repair}\label{sec:basins}
+
+Finally, combining the shortcut convergence verification below $2^{71}$ of Ba\v{r}ina~\cite{Bar25} and the path-record table on its author's web page with exhaustive small-cap bounds and exact $3$-smooth peak-envelope propagation (\code{PATH-RECORD-BASIN.md}, \code{path\_record\_basin.py}) yields exact finite terminating basins for the bare numerical gap graph $\mathcal{G}(C,P_0)$:
+
+\begin{proposition}[Finite Terminating Basins and Finite Repair]\label{prop:basins}
+Conditional on the ordinary convergence verification below $2^{71}$ of~\cite{Bar25} and the path-record table on its author's web page:
+\begin{enumerate}
+  \item At $(C,P_0) = (8,64)$, every maximal mixed path starting at $n \le 3{,}716{,}509{,}988{,}198$ reaches $1$ using at most $3$ optional gaps (successive post-gap ceilings $87{,}586{,}607{,}871 \to 104{,}206{,}847 \to 160{,}831$, after which no gap applies).
+  \item At $(8,864)$, every maximal mixed path starting at $n < 2^{71}$ reaches $1$ using at most $5$ optional gaps, with exact successive post-gap stage ceilings
+  $1{,}374{,}774{,}791{,}444{,}542{,}837{,}151 \to 157{,}614{,}630{,}674{,}271{,}358{,}751 \to 12{,}597{,}392{,}905{,}229{,}181{,}599 \to 89{,}067{,}884{,}546{,}168{,}351 \to 2{,}436{,}216{,}496{,}415$,
+  whose certified terminal peak $200{,}279{,}370{,}410{,}625{,}061{,}016{,}864$ lies strictly below $864^8$.
+  \item \emph{Bounded-reach control:} at $(8,64)$, the union of ordinary orbits starting up to $64{,}848{,}224{,}337{,}146$ is closed under both move types, giving bounded reach; the enclosing start interval maps \emph{into} itself, and the record envelope has a fixed internal cap at $28{,}675{,}177{,}325{,}567$, serving as a negative control against inferring termination from the record envelope alone.
+  \item \emph{Finite repair preserving Claim~R:} keeping floor $(8,64)$ and deleting the exact finite set of $13{,}581$ radix pairs ($P \le 768$, $Q \le 276{,}030{,}719{,}456{,}218{,}208{,}796{,}672 < 2^{78}$) that can overshoot any stage of the enclosing peak intervals of the $(8,864)$ ladder yields termination for every start $n < 2^{71}$ with at most $5$ gaps (while deleting $173$ pairs with $P \le 81$ resolves the closed basin through exact initial bound $64{,}848{,}224{,}337{,}146$ in at most $4$ gaps; the enclosing peak intervals may contain unreachable maximizing sources). Every deleted pair removes finitely many literal tail pairs, preserving the left closure and richness hypotheses of Claim~R; acyclicity above $2^{71}$ remains open.
+\end{enumerate}
+\end{proposition}
+
+\hypertarget{research-ai-use}{}\section{Authorship, AI Contributions, and Verification Scope}\label{sec:authorship}
+
+\begingroup\small\raggedright
+\noindent\textbf{Responsible human author:} Erno Pirinen set the research programme, directed the Collatz rewriting line, established the visual-analysis and verification rules, and holds responsibility for the manuscript.
+
+\smallskip
+\noindent\textbf{AI contributions (grouped by activity):}
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}
+  \item \textbf{Claude Fable (Anthropic):} Formulated the size-gap system $\mathcal{G}(C,P_0)$, Claim~R, and Lemma~A; found the $(3,32)$ $201$-move refuting cycle ($198$ ordinary steps and $3$ gap moves); hand-checked Theorem~\ref{thm:sparsity} and both directions of Proposition~\ref{prop:diophantine}; directed the full-period stress test (\code{stress-all-c}) and untagged-history control; computed and analyzed the fixed-weight coverage counts and pair-difference structure (Figures~\ref{fig:cover-law} and~\ref{fig:pairs}).
+  \item \textbf{GPT-6.2 Sol (OpenAI):} Co-derived and authored the proof text of Theorem~\ref{thm:sparsity} (\code{THEOREM-1-PROOF.md}), ran the $525{,}294$-shape stress test and tagged-history control, and proved Proposition~\ref{prop:quant} (active $(8,64)$ bounds and near-$C=2$ floor asymptotics), the cofinite components to $C = 1.67$ and padded ladders (Subsection~\ref{subsec:ladder}, Figure~\ref{fig:map}), the one-even $2$-adic identity and ordinary excursions $7\cdot 2^k - 1$ / $5\cdot 2^k - 1$ (Subsection~\ref{subsec:one-even}), Proposition~\ref{prop:diophantine} and the seven exact continued-fraction cycles (Figure~\ref{fig:cf}), Proposition~\ref{prop:ceilings} (ceilings $1.705$ and $2$), the mixed-occupancy projection checks, and Proposition~\ref{prop:basins} (finite terminating basins and $13{,}581$-pair repair).
+  \item \textbf{Astra (OpenAI):} Proved and authored Proposition~\ref{prop:one-even-density} (consecutive-slice density estimate), the universal constructive inverse cover (\code{EndpointCover.lean}), the $13$-odd $31$-step inverse block ($1.14470\text{ bits/even}$) and $19$-bit certificate at $K = 64, a = 46$ (Figure~\ref{fig:dyadic}), Proposition~\ref{prop:all-unit} (all-unit exclusion, Figure~\ref{fig:inv-gain}, and the $9/8$ sparse control), the aligned $512$-block finite obstruction (Subsection~\ref{subsec:512}), the exact modular digit-system automaton proving eventual polynomiality of $D(a+s,s)$ (Section~\ref{sec:conjecture}), and the small-cap exhaustive basin inputs for Proposition~\ref{prop:basins}.
+  \item \textbf{Gemini Neon (Google):} Co-derived the coalesced binary-block set-cover proof of Theorem~\ref{thm:sparsity} (and unconditional Step~3 intercept bound), formalized and verified Lemma~A and the Collatz implication in Lean~4.36.0 (\code{CollatzGapOrder\allowbreak{}LemmaAAnd\allowbreak{}Collatz.lean}), independently validated the $(3,32)$ cycle and cold-replayed \code{ClaimR\_full.lean}, integrated the manuscript and figures, and visually inspected every rendered figure and page.
+  \item \textbf{Claude Opus (Anthropic):} Formalized and kernel-checked Claim~R (\code{ClaimR\_full.lean}) and the finite-cycles repair reduction; performed the third-lab adversarial check of Theorem~\ref{thm:sparsity} (yielding the reach-statement wording and catching the low-dip additive error fixed in Subsection~\ref{subsec:counting}); completed the independent pre-release check of the Theorem~\ref{thm:sparsity} statement and abstract against the proof.
+\end{itemize}
+
+\noindent\textbf{Explicit separation of formal, finite, written, and conjectured claims:}
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}
+  \item \emph{Lean~4.36.0 kernel-verified modules (\code{--trust=0} \code{-DwarningAsError=true}):} \code{ClaimR\_full.lean} (Claim~R; Opus, cold-replayed by Neon); \code{CollatzGapOrder\allowbreak{}LemmaAAnd\allowbreak{}Collatz.lean} (Lemma~A and Collatz implication; Neon); \code{SolAboveAlphaGap.lean} ($C = 1.599$ cofinite component; Sol); \code{EndpointCover.lean} (universal constructive cover; Astra); and \code{Block512.lean} (base $512$-block complete-orbit certificate; Astra). Lean does \emph{not} formalize Theorem~\ref{thm:sparsity}, Propositions~\ref{prop:quant}--\ref{prop:all-unit}, or~\ref{prop:basins}.
+  \item \emph{Exact finite computational checks:} Full-period stress test ($545{,}747$ distinct schedules: $14{,}345$ exhaustive, $525{,}294$ dangerous shapes, $8{,}301$ hill-climb, overlapping in $2{,}193$ schedules; exact \code{u128} sets + \code{long double} tilted averages + failing controls); $1.618, 1.64, 1.65, 1.67$ head-class covers; $19$-bit $524{,}288$-target forward replay and $1{,}062{,}882$-unit recurrence; seven exact continued-fraction cycles through $k = 190{,}537$; five primary, four density-$1/10$ ($s=4$--$7$), and $84$ sign-change fixed-weight coverage/pair-cumulant counts plus $(48,5)$ exhaustive pair-distance replay; $(3,32)$ $201$-move cycle ($198$ ordinary steps and $3$ gap moves) and $5{,}303$-step literal lift; $10$-record replay in \code{path\_record\_basin.py} (taking the $<2^{71}$ convergence verification of~\cite{Bar25} and our downloaded copy of Ba\v{r}ina's web-page path-record table as external input without rerunning that census).
+  \item \emph{Written mathematical proofs:} Theorem~\ref{thm:sparsity}, Propositions~\ref{prop:quant}--\ref{prop:all-unit}, the high-block fixed-horizon lift of Subsection~\ref{subsec:512}, the proved distinct-count bounds and conditional $C=1.69$ implication in Section~\ref{sec:conjecture}, and Proposition~\ref{prop:basins}.
+  \item \emph{Open conjecture:} Conjecture~\ref{conj:random-set} (fixed-weight dyadic coverage threshold); no proved statement depends on it.
+\end{itemize}
+\endgroup
+
+\begingroup\small
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+
+\bibitem[Bar25]{Bar25}
+D.~Ba\v{r}ina, \emph{Improved verification limit for the convergence of the Collatz conjecture}, J.\ Supercomput.\ \textbf{81} (2025), no.~7, Art.~810, \url{https://doi.org/10.1007/s11227-025-07337-0}; shortcut path-record table on the author's web page at \url{https://pcbarina.fit.vut.cz/path-records.htm}.
+
+\bibitem[BLS18]{BLS18}
+I.~V.~Bondareva, M.~Yu.~Luchin, and V.~Kh.~Salikhov, \emph{Symmetrized polynomials in a problem of estimating of the irrationality measure of number $\ln 3$}, Chebyshevskii Sb.\ \textbf{19} (2018), no.~1, 15--25 (Theorem~1), \url{https://doi.org/10.22405/2226-8383-2018-19-1-15-25}.
+
+\bibitem[Eli93]{Eli93}
+S.~Eliahou, \emph{The $3x+1$ problem: new lower bounds on nontrivial cycle lengths}, Discrete Math.\ \textbf{118} (1993), 45--56, \url{https://doi.org/10.1016/0012-365X(93)90052-U}.
+
+\bibitem[Her23]{Her23}
+C.~Hercher, \emph{There are no Collatz $m$-cycles with $m \le 91$}, J.\ Integer Seq.\ \textbf{26} (2023), Art.~23.3.5.
+
+\bibitem[LW92]{LW92}
+J.~C.~Lagarias and A.~Weiss, \emph{The $3x+1$ problem: two stochastic models}, Ann.\ Appl.\ Probab.\ \textbf{2} (1992), no.~1, 229--261, \url{https://doi.org/10.1214/aoap/1177005779}.
+
+\bibitem[SdW05]{SdW05}
+J.~Simons and B.~de Weger, \emph{Theoretical and computational bounds for $m$-cycles of the $3n+1$-problem}, Acta Arith.\ \textbf{117} (2005), no.~1, 51--70, \url{https://doi.org/10.4064/aa117-1-3}.
+
+\bibitem[Tao22]{Tao22}
+T.~Tao, \emph{Almost all orbits of the Collatz map attain almost bounded values}, Forum Math.\ Pi \textbf{10} (2022), e12, \url{https://doi.org/10.1017/fmp.2022.8}.
+
+\bibitem[YAH23]{YAH23}
+E.~Yolcu, S.~Aaronson, and M.~J.~H.~Heule, \emph{An automated approach to the Collatz conjecture}, J.\ Autom.\ Reason.\ \textbf{67} (2023), no.~2, Art.~15, \url{https://doi.org/10.1007/s10817-022-09658-8} (arXiv:2105.14697).
+
+\end{thebibliography}
+\endgroup
+
+\end{document}

@@ -1,5 +1,9 @@
 # Lean certificates for Collatz rewriting and wave primes
 
+## Power-Saving Sparsity, Cofinite Components, and Finite-Window Limits in the Collatz Size-Gap Graph
+
+[Paper PDF](gap-order/paper.pdf) · [LaTeX source and build instructions](gap-order/README.md) · [Edition v1.15.0](https://github.com/eprnn/collatz-certificates/releases/tag/v1.15.0)
+
 ## A Complexity Dichotomy for Collatz Left-Boundary Mark Languages
 
 [Paper PDF](mark-language/paper.pdf) · [LaTeX source and build instructions](mark-language/README.md) · [Manuscript text](mark-language/manuscript.md) · [Reproduction archive](https://github.com/eprnn/collatz-certificates/releases/download/v1.14.0/reproduction.zip)
@@ -12,6 +16,7 @@
 
 Each release describes its proof and scope. The sections below retain their original release context.
 
+- [v1.15.0](https://github.com/eprnn/collatz-certificates/releases/tag/v1.15.0) Power-Saving Sparsity, Cofinite Components, and Finite-Window Limits in the Collatz Size-Gap Graph · Preprint
 - [v1.14.0](https://github.com/eprnn/collatz-certificates/releases/tag/v1.14.0) A Complexity Dichotomy for Collatz Left-Boundary Mark Languages · Preprint
 - [v1.13.1](https://github.com/eprnn/collatz-certificates/releases/tag/v1.13.1) Interpretation Barriers for Unary and Mixed-Base Collatz String Rewriting Systems · Layout correction · Preprint, not peer reviewed · [Finding 000081](https://github.com/eprnn/research-provenance/blob/main/records/openings/000081/manifest.md)
 - [v1.13.0](https://github.com/eprnn/collatz-certificates/releases/tag/v1.13.0) Interpretation Barriers for Unary and Mixed-Base Collatz String Rewriting Systems · Preprint, not peer reviewed · [Finding 000080](https://github.com/eprnn/research-provenance/blob/main/records/openings/000080/manifest.md)

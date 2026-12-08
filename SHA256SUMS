@@ -1,4 +1,4 @@
-0820e3d9dfa7b9ebcddd054c98501d17d5dd09bada3cc8b7ed95386de029c453  ./README.md
+6e5de1f5a58a0c07ccba638bae46ae50be141e58d45c4661e08727699998ca0b  ./README.md
 39c055971cad55d50dcfab7621dc03231c5e3b8d52da13038a46c5733eb3524f  ./alternating-pumps/LEAN-SHA256SUMS
 060e93030fbff9d56449e0a336b0dbda0cedc0f90bf7c3315875aa6ead775926  ./alternating-pumps/MODULES
 36addecd685653aa0f8e19d848bb1f8b318633771fd54e83e3f68488002c852e  ./alternating-pumps/README.md
@@ -172,6 +172,16 @@ ef9da7cfda0e01dcc8abe251442ed7059583b32125a686036bb3f41cc32cfe41  ./fr-exact-glo
 8e1f7d2a25481c8673e14a8c1d33b2c03061456e8441c7bbee31f29ef7023e78  ./fr-exact-global/lean/PowerCliqueWindow.lean
 178f8babce06f881ad004a625e7a2d862282c418bc3649d33eeea1fb98666a84  ./fr-exact-global/lean/Score.lean
 f5752fc4777da7ca041d843cc44e6c16721ee4ae5eeb336a19cb280d6eb1783a  ./fr-exact-global/verify.sh
+5b6d4c51e584496528ac0af9f6aeae0ce670b957e003424c1642e248a0ba3e41  ./gap-order/README.md
+5bf2c6396563ed376b2c09077fdd07d355dee262b5b1c6c2b0bbf842f2bd0f6a  ./gap-order/figs/fig_all_odd_cf.png
+7044bb70c6f8c45ef1ea970d0b346e1e68fc38c1b91735f844c38ec435772d30  ./gap-order/figs/fig_cover_law.png
+6f56ffbd62d9994827cb18064b803bcf12cbe98840c96e109f089a6bdf286574  ./gap-order/figs/fig_dyadic_realization.png
+e16644535750d720b5b0197e388b9170f7c4d8661765a3a8af1e8e9296e07503  ./gap-order/figs/fig_exponent_floor.png
+f7fd1299ade8069e98c109bd62dcb1afcf57c883dac35b7f06070bc082f6f161  ./gap-order/figs/fig_inverse_cost_gain.png
+feafa89ed28e92244902adb54c6b95b3c8d04e0c6a20a3c05b7555ddbcf66c63  ./gap-order/figs/fig_miss_from_pairs.png
+aff31c2dad1102c88d90a20dec006940432c6e0ed690bfff0b302f73fb2747f5  ./gap-order/main.tex
+253f18c43c8a5e4f4a41706576fdb34b9846459cf9b5b4a8da68ce1b33a72dac  ./gap-order/paper.pdf
+16af8ef59592b12aede4ead40265bcb45e32ed4ddbfa460a4ae6c4f1473e5795  ./gap-order/research-paper.sty
 f6001d04829a64d67ceb0e359b8f0982e122be7457da9997b4c060c4c0fb0e9a  ./hw2/EXACT-WITNESSES.log
 9b2ab0acdda97d9ec5e2012ac70f53835e412ce6c8ca39e169095bb6bbd549b6  ./hw2/README.md
 54e0aca0d4b4a204aed3c113589fee466b501a615d71c9c17011c79c7b249923  ./hw2/SHA256SUMS
