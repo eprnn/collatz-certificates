@@ -1,8 +1,8 @@
 # Lean certificates for Collatz rewriting and wave primes
 
-**This result uses left-to-right evaluation only.** On the eleven displayed mixed-base rules of Yolcu, Aaronson and Heule, the leftmost symbol acts first. In their standard interpretation convention the rightmost symbol acts first, so this is a theorem about the reversed system $T^{\mathrm{rev}}$. On a nonempty well-quasi-order, if the symbols preserve the weak and strict comparisons and all eleven rules are weakly oriented, no individual rule is strict at every input. The corresponding theorem for arbitrary such interpretations of the unreversed $T$ remains open. [Yolcu, Aaronson and Heule, Definition 2.7 and §2.2, pp. 5–6](https://d-nb.info/1304874818/34#page=5)
+**No single rule of the eleven-rule Collatz system T is strict at every input under the following hypotheses.** Use the standard interpretation, in which the rightmost symbol acts first. On natural vectors of any finite dimension with componentwise weak order, the binary-zero symbol f has polynomial coordinates with natural-number coefficients. The other six symbol maps are arbitrary. All seven maps preserve the weak and strict comparisons, a strict comparison excludes the reverse weak comparison, and all eleven rules are weakly oriented. More generally, on any nonempty preorder the same conclusion holds under these order assumptions whenever fixed integers K ≥ 0 and P > 0 satisfy `f^K(x) ≤ f^(K+P)(x)` for every x, where powers denote iteration. For arbitrary comparison-preserving maps, T on general well-quasi-orders and real-vector carriers in both orientations remain open. [Yolcu, Aaronson and Heule, Definition 2.7 and §2.2, pp. 5–6](https://d-nb.info/1304874818/34#page=5)
 
-The new proof, its related work, and the one-command replay are in [the v1.1.0 source package](wqo-lr/README.md). The earlier wave-prime, arithmetic and interpretation certificates are available in [v1.0.0](https://github.com/eprnn/collatz-certificates/releases/tag/v1.0.0).
+The [v1.2.0 theorem, proof and replay](rl-poly/README.md) specialize the iterate condition to natural-coefficient polynomial f. For the reversed system, the [v1.1.0 theorem](wqo-lr/README.md) covers arbitrary comparison-preserving maps on any nonempty well-quasi-order. The [v1.0.0 release](https://github.com/eprnn/collatz-certificates/releases/tag/v1.0.0) contains the earlier wave-prime, arithmetic and interpretation certificates.
 
 ## Wave primes and earlier certificates
 
@@ -33,7 +33,7 @@ The theorem `WaveMinimumStormer.no_finite_wave_support` explicitly assumes Stør
 
 ## Verify
 
-With Lean 4.36.0 installed, run `bash verify.sh` from the repository root. Set `LEAN` to the absolute path of the executable if needed. The script checks both the earlier modules and the new well-quasi-order package with `--trust=0` and warnings as errors, using temporary space for build products. There are no external Lean packages. To check the files against the frozen manifest, run `sha256sum --check SHA256SUMS`.
+With Lean 4.36.0 and Python 3 installed, run `bash verify.sh` from the repository root. Set `LEAN` to the absolute path of the executable if needed. The script checks the earlier modules and both orientations of the rewriting system with `--trust=0` and warnings as errors, using temporary space for build products. There are no external Lean packages. To check the files against the frozen manifest, run `sha256sum --check SHA256SUMS`.
 
 ## Credits and companion formalizations
 

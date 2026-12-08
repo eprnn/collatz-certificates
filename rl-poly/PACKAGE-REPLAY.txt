@@ -1,0 +1,81 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+checked PowerCliqueWQO
+checked PowerCliqueLift
+checked PowerCliquePeriod
+checked PowerCliqueHigh
+checked PowerCliqueCoverage
+checked PowerCliqueAmplify
+checked PowerCliqueWindow
+checked PowerCliqueSlopes
+checked PowerCliqueBarrier
+checked PowerCliqueResult
+checked PowerCliqueInfinite
+checked PowerCliqueFamily
+checked PowerCliqueHW
+checked PowerCliqueWeakTop
+checked PowerCliqueTrace
+checked RLPumpBridge
+checked GraphPump
+checked SupportPeriod
+checked PolyFaces
+checked PolyIteration
+checked RLPumpResult
+checked RLPumpControls
+'RLPumpResult.dimension_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RLPumpResult.no_uniform_rule_HW_RL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RLPumpBridge.no_uniform_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RLPumpControls.no_uniform_pump' depends on axioms: [propext, Quot.sound]
+RLPumpResult.no_uniform_rule_RL {d : Nat} (I : PowerCliqueWQO.Sym → PolyFaces.Vec d → PolyFaces.Vec d)
+  (F : PolyFaces.PMap d) (binaryZero : I PowerCliqueWQO.Sym.f = PolyFaces.applyMap F)
+  (lt : PolyFaces.Vec d → PolyFaces.Vec d → Prop)
+  (compatible : ∀ {a b : PolyFaces.Vec d}, lt a b → ¬∀ (j : Fin d), b j ≤ a j)
+  (mono : RLPumpBridge.Preserves (fun a b => ∀ (j : Fin d), a j ≤ b j) I) (strictMono : RLPumpBridge.Preserves lt I)
+  (weak : RLPumpBridge.WeakRulesRL (fun a b => ∀ (j : Fin d), a j ≤ b j) I)
+  (rule : PowerCliqueWQO.Word × PowerCliqueWQO.Word) :
+  rule ∈ PowerCliqueWQO.rules →
+    ¬∀ (p : PolyFaces.Vec d), lt (RLPumpBridge.evalRL I rule.snd p) (RLPumpBridge.evalRL I rule.fst p)
+'PowerCliqueTrace.infinite_linked_powers_one_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerCliqueFamily.linked_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerCliqueHW.no_uniform_rule_HW_LR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerCliqueWeakTop.no_uniform_right_drop_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerCliqueResult.no_uniform_rule_LR' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerCliqueResult.no_uniform_rule_LR.{u} {α : Type u} [Nonempty α] (W : PowerCliqueWQO.WQO α)
+  (I : PowerCliqueWQO.Sym → α → α) (lt : α → α → Prop) (compatible : ∀ {a b : α}, lt a b → ¬W.le b a)
+  (mono : PowerCliqueWQO.WeakMono W I) (strictMono : PowerCliqueWQO.StrictMono lt I)
+  (weak : PowerCliqueWQO.WeakRules W I) (rule : PowerCliqueWQO.Word × PowerCliqueWQO.Word) :
+  rule ∈ PowerCliqueWQO.rules → ¬∀ (p : α), lt (PowerCliqueWQO.eval I rule.snd p) (PowerCliqueWQO.eval I rule.fst p)
+PowerCliqueHW.no_uniform_rule_HW_LR (d : Nat) (I : PowerCliqueWQO.Sym → (Fin (d + 1) → Nat) → Fin (d + 1) → Nat)
+  (mono :
+    ∀ (s : PowerCliqueWQO.Sym) {a b : Fin (d + 1) → Nat},
+      PowerCliqueHW.weakLE a b → PowerCliqueHW.weakLE (I s a) (I s b))
+  (strictMono :
+    ∀ (s : PowerCliqueWQO.Sym) {a b : Fin (d + 1) → Nat},
+      PowerCliqueHW.firstLT a b → PowerCliqueHW.firstLT (I s a) (I s b))
+  (weak :
+    ∀ (rule : PowerCliqueWQO.Word × PowerCliqueWQO.Word),
+      rule ∈ PowerCliqueWQO.rules →
+        ∀ (p : Fin (d + 1) → Nat),
+          PowerCliqueHW.weakLE (PowerCliqueWQO.eval I rule.snd p) (PowerCliqueWQO.eval I rule.fst p))
+  (rule : PowerCliqueWQO.Word × PowerCliqueWQO.Word) :
+  rule ∈ PowerCliqueWQO.rules →
+    ¬∀ (p : Fin (d + 1) → Nat),
+        PowerCliqueHW.firstLT (PowerCliqueWQO.eval I rule.snd p) (PowerCliqueWQO.eval I rule.fst p)
+PowerCliqueTrace.infinite_linked_powers_one_trace :
+  ∃ e,
+    (∀ (u v : Nat), u < v → e u < e v) ∧
+      ∀ (u v : Nat),
+        u < v →
+          ∃ r a B,
+            6 ≤ r ∧
+              r < a ∧
+                B < 2 ^ a ∧
+                  have ps :=
+                    List.replicate r PowerCliqueLift.Parity.odd ++
+                      List.replicate (e v - e u) PowerCliqueLift.Parity.even;
+                  have x := 2 ^ a * 2 ^ e u + B;
+                  have y := 2 ^ a * 2 ^ e v + B;
+                  have rs := PowerCliqueTrace.canonicalTrace ps x;
+                  PowerCliqueLift.Follows ps x y ∧
+                    PowerCliqueCoverage.Traced rs (PowerCliqueWQO.closed (PowerCliqueWQO.encode x))
+                        (PowerCliqueWQO.closed (PowerCliqueWQO.encode y)) ∧
+                      ∀ (rule : PowerCliqueWQO.Word × PowerCliqueWQO.Word), rule ∈ PowerCliqueWQO.rules → rule ∈ rs

@@ -31,5 +31,6 @@ do
 done
 printf 'All Lean modules checked.\n'
 
-printf 'Checking the well-quasi-order package.\n'
-bash ../wqo-lr/verify.sh "$lean"
+printf 'Checking both orientations of the rewriting system.\n'
+bash ../rl-poly/verify.sh "$lean"
+python3 -B ../wqo-lr/replay_all_eleven.py
