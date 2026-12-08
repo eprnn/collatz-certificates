@@ -2,15 +2,15 @@
 
 ## Power-Saving Sparsity, Cofinite Components, and Finite-Window Limits in the Collatz Size-Gap Graph
 
-[Paper PDF](gap-order/paper.pdf) · [LaTeX source and build instructions](gap-order/README.md) · [Edition v1.15.0](https://github.com/eprnn/collatz-certificates/releases/tag/v1.15.0)
+[Paper PDF](gap-order/paper.pdf) · [LaTeX source and build instructions](gap-order/README.md) · [Edition v1.15.0](https://github.com/eprnn/collatz-certificates/releases/tag/v1.15.0) · [Zenodo](https://doi.org/10.5281/zenodo.24987742)
 
 ## A Complexity Dichotomy for Collatz Left-Boundary Mark Languages
 
-[Paper PDF](mark-language/paper.pdf) · [LaTeX source and build instructions](mark-language/README.md) · [Manuscript text](mark-language/manuscript.md) · [Current edition v1.14.1](https://github.com/eprnn/collatz-certificates/releases/tag/v1.14.1) · [Reproduction archive](https://github.com/eprnn/collatz-certificates/releases/download/v1.14.1/reproduction.zip)
+[Paper PDF](mark-language/paper.pdf) · [LaTeX source and build instructions](mark-language/README.md) · [Manuscript text](mark-language/manuscript.md) · [Current edition v1.14.1](https://github.com/eprnn/collatz-certificates/releases/tag/v1.14.1) · [Reproduction archive](https://github.com/eprnn/collatz-certificates/releases/download/v1.14.1/reproduction.zip) · [Zenodo](https://doi.org/10.5281/zenodo.24987730)
 
 ## Manuscript
 
-[Interpretation Barriers for Unary and Mixed-Base Collatz String Rewriting Systems](paper/paper.pdf) · [Editable LaTeX](paper/paper.tex) · [Manuscript text and contributions](paper/manuscript.md) · [Current edition v1.13.2](https://github.com/eprnn/collatz-certificates/releases/tag/v1.13.2) · [Reproduction archive](https://github.com/eprnn/collatz-certificates/releases/download/v1.13.2/reproduction.zip)
+[Interpretation Barriers for Unary and Mixed-Base Collatz String Rewriting Systems](paper/paper.pdf) · [Editable LaTeX](paper/paper.tex) · [Manuscript text and contributions](paper/manuscript.md) · [Current edition v1.13.2](https://github.com/eprnn/collatz-certificates/releases/tag/v1.13.2) · [Reproduction archive](https://github.com/eprnn/collatz-certificates/releases/download/v1.13.2/reproduction.zip) · [Zenodo](https://doi.org/10.5281/zenodo.24987707)
 
 ## Releases
 
