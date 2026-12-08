@@ -1,0 +1,20 @@
+# A sparse infinite linked set of powers of two
+
+Use the positive shortcut Collatz map, stopping at 1. Call a directed link from n to m an actual finite trajectory from (2^a)n+B to (2^a)m+B, with a≥1 and 0≤B<2^a, containing an even step.
+
+**Theorem.** There is an infinite increasing sequence of powers of two such that every earlier member links to every later member by a run of odd steps followed by a run of even steps. Every later member also links to every earlier one using only even steps. The suffix width and value may depend on the pair.
+
+Write α=2/log₂(3/2). It is irrational by unique factorization. Set k₀=1. After choosing k_t, use density of irrational rotation to choose a positive h_t with 0<{α h_t}<2^(−k_t−4), and set k_{t+1}=k_t+h_t. For any two selected exponents i<j, the fractional increments between them sum to less than 2^(−i−3), since the indices increase by at least one. Their sum is positive and less than one, hence equals δ={α(j−i)}.
+
+Set n=2^i, m=2^j, v=j−i, r=floor(αv), A=3^r, Q=2^(r+v), and λ=A/Q. Then λ/(m/n)=(3/2)^(−δ). The relative shortfall from one is at most δ log(3/2)<1/(8n). In comparison, 1−[(m+1)/(n+1)]/(m/n)=(m−n)/(m(n+1))≥1/(2(n+1))≥1/(4n). Therefore (m+1)/(n+1)<λ<m/n. In particular D=A−Q>0 is odd, and H=Qm−An satisfies 0<H<D.
+
+Put C=A−2^r. Modulo D we have A≡Q, C≡2^r(2^v−1) and H≡Q2^i(2^v−1). Choose arbitrarily large a with 2^(a+j)≡1 (mod D). Such exponents form an arithmetic progression because D is odd; for D=1 the congruence is automatic. Since r+v+i=r+j, we get 2^aH≡C (mod D). For a large enough, B=(2^aH−C)/D is an integer satisfying 0≤B<2^a. Take x=2^a n+B and y=2^a m+B.
+
+The defining equation of B gives A(x+1)=2^r(1+2^v y). Because A and 1+2^v y are odd, x+1=2^r w for an odd positive integer w, and 3^r w−1=2^v y. For 0≤s<r the state 3^s 2^(r−s)w−1 is odd. The next state after the r odd steps is 2^v y, and v even steps reach y. The odd run increases from x>1, and all states in the even run are at least y>1. Thus the whole word satisfies the guards and the stop convention. For the reverse link choose a=1,B=0 and halve j−i times.
+
+**Concrete instance of the lift.** The exponents i=1,j=2 already work for this pair, without requiring the sufficient recursive phase bound. Here r=3,v=1,D=11,H=10,C=19,a=8,B=231. The actual trajectory is 743 → 1115 → 1673 → 2510 → 1255; its endpoints are 256·2+231 and 256·4+231.
+
+**Consequence for the mixed-base simulation.** In LR evaluate the binary prefixes L followed by k_t copies of f from a fixed external input. A well-quasi-order on the carrier supplies an earlier prefix value ≤ a later one. Appending their common suffix and R preserves this comparison by weak monotonicity. The canonical shortcut derivation on the same pair supplies the opposite comparison, strict if either selected right-boundary rule is uniformly strict on the required reachable inputs: each forward orbit includes both a halving and an odd shortcut step. A strict comparison here must exclude the opposite weak comparison and compose with weak steps. This contradicts the good pair. The argument concerns interpretations ranking these right-boundary rules. See ALL-ELEVEN.md for a strengthening that also handles every middle and left rule under strict context preservation. Universal convergence remains open.
+
+
+**A shorter construction using only arithmetic windows.** For a chosen starting exponent i, the one-sided approximation lemma gives j>i and r≥6 with (2^j+1)/(2^i+1)<3^r/2^(r+j−i)<2^j/2^i. Choose these adjacent indices recursively. For any two endpoints of the sequence, multiply the adjacent inequalities between them. The lower bounds telescope, as do the upper bounds; the middle terms multiply to the same slope with r the sum of the adjacent odd counts. This yields exactly the required window for every pair, with no accumulated error estimate. Apply the suffix lift anew for each pair, running all its odd steps first, then all its even steps. Concatenation of the previously lifted trajectories is unnecessary. The indices need not be effective for the order argument, although every next window can be found by exact enumeration.

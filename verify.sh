@@ -30,3 +30,6 @@ do
     "$lean" --trust=0 -DwarningAsError=true -o "$build/${module##*/}.olean" "$module.lean"
 done
 printf 'All Lean modules checked.\n'
+
+printf 'Checking the well-quasi-order package.\n'
+bash ../wqo-lr/verify.sh "$lean"
