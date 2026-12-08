@@ -10,7 +10,7 @@
 
 ## Manuscript
 
-[Interpretation Barriers for Unary and Mixed-Base Collatz String Rewriting Systems](paper/paper.pdf) · [Editable LaTeX](paper/paper.tex) · [Manuscript text and contributions](paper/manuscript.md) · [Current edition v1.13.1](https://github.com/eprnn/collatz-certificates/releases/tag/v1.13.1)
+[Interpretation Barriers for Unary and Mixed-Base Collatz String Rewriting Systems](paper/paper.pdf) · [Editable LaTeX](paper/paper.tex) · [Manuscript text and contributions](paper/manuscript.md) · [Current edition v1.13.2](https://github.com/eprnn/collatz-certificates/releases/tag/v1.13.2) · [Reproduction archive](https://github.com/eprnn/collatz-certificates/releases/download/v1.13.2/reproduction.zip)
 
 ## Releases
 
@@ -18,6 +18,7 @@ Each release describes its proof and scope. The sections below retain their orig
 
 - [v1.15.0](https://github.com/eprnn/collatz-certificates/releases/tag/v1.15.0) Power-Saving Sparsity, Cofinite Components, and Finite-Window Limits in the Collatz Size-Gap Graph · Preprint
 - [v1.14.0](https://github.com/eprnn/collatz-certificates/releases/tag/v1.14.0) A Complexity Dichotomy for Collatz Left-Boundary Mark Languages · Preprint
+- [v1.13.2](https://github.com/eprnn/collatz-certificates/releases/tag/v1.13.2) Interpretation Barriers for Unary and Mixed-Base Collatz String Rewriting Systems · Replay instructions, exposition, and citation correction · Preprint
 - [v1.13.1](https://github.com/eprnn/collatz-certificates/releases/tag/v1.13.1) Interpretation Barriers for Unary and Mixed-Base Collatz String Rewriting Systems · Layout correction · Preprint, not peer reviewed · [Finding 000081](https://github.com/eprnn/research-provenance/blob/main/records/openings/000081/manifest.md)
 - [v1.13.0](https://github.com/eprnn/collatz-certificates/releases/tag/v1.13.0) Interpretation Barriers for Unary and Mixed-Base Collatz String Rewriting Systems · Preprint, not peer reviewed · [Finding 000080](https://github.com/eprnn/research-provenance/blob/main/records/openings/000080/manifest.md)
 - [v1.12.0](https://github.com/eprnn/collatz-certificates/releases/tag/v1.12.0) Iterate comparisons for ft and tf preclude uniformly strict Collatz rules · [Source and proof scope](alternating-pumps/README.md) · [Expected replay](alternating-pumps/REPLAY.txt) · [Finding 000079](https://github.com/eprnn/research-provenance/blob/main/records/openings/000079/manifest.md)

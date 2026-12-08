@@ -18,7 +18,7 @@ Use Python 3.9 or later, Pandoc 3.9 and Tectonic 0.17.0. The converter finds `pa
 ~~~sh
 export SOURCE_DATE_EPOCH=1796688000
 python3 build.py manuscript.md --jobname paper \
-  --sha256 a47693703be8a8d3664c438e93b02f75afbcb894da9ea894e1029dc35d54be62
+  --sha256 f97b59870c4e6bd2dfccaccc49c892c51814ee258336b36cc3dec69037786001
 ~~~
 
 The converter verifies the input digest, uses Pandoc to typeset the manuscript and compiles in a fresh staging directory. A successful build writes `paper.tex`, `paper.pdf` and compiler logs beside the script. It preserves the disclosure, mathematics, printed public locators and exact replay commands.
@@ -33,12 +33,12 @@ python3 audit_pdf.py manuscript.md paper.pdf
 python3 render_qa.py paper.pdf qa-pages
 ~~~
 
-Two clean compilations produced byte-identical TeX and PDF files. The print copy has 27 A4 pages. The rendered pages were visually inspected. On page 1 a single disclosure line links the full statement heading, and the Introduction follows. The statement begins on page 26 and ends on page 27 immediately before References. Tectonic reported no overfull boxes, oversized floats or missing characters. The audit recovered all nine commands verbatim, including ASCII spaces between arguments, from raw PDF text. The remaining literal checks allow whitespace introduced by typesetting. They cover 390 distinct code spans, 50 digest and commit identifiers, 136 distinct Appendix B trace words, 15 reference keys and 22 printed link destinations. The editable TeX retains all 1,537 mathematical expressions in source order. The recorded result is in `PDF-AUDIT.json`.
+Two clean compilations produced byte-identical TeX and PDF files. The 27-page A4 reading copy has six shell commands as standalone lines on page 25. Each line was compared verbatim in raw and layout PDF text. The general PDF audit reports inline codes and does not count fenced command blocks. Its recorded results are in `PDF-AUDIT.json`.
 
 | File | SHA-256 |
 | --- | --- |
-| manuscript.md | `a47693703be8a8d3664c438e93b02f75afbcb894da9ea894e1029dc35d54be62` |
-| paper.tex | `e2b45f9cd6672752cbed52d498b6674f45d851c2224d37ad3103205e59bd4740` |
-| paper.pdf | `0032a6c517a628629cd873067e17617cc2837b4b38b6a0c7f7aa1b3953ed0bb0` |
+| manuscript.md | `f97b59870c4e6bd2dfccaccc49c892c51814ee258336b36cc3dec69037786001` |
+| paper.tex | `46ce1a37ca2586c30b30d2157c989d8a42db495199281c04da613a83034e7d15` |
+| paper.pdf | `1074be4c11bd3948bdede2053da988fbcd60789069f20d72eb16db3cfbb4c626` |
 
 The source archive contains the Markdown and TeX, style, converter, two inspection scripts, recorded PDF audit, this guide and the source checksum manifest. The PDF is distributed separately.
