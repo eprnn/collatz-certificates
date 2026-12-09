@@ -2,7 +2,7 @@
 
 ## Structural Barriers and Counter-Models for Signed Real Rational-Series Interpretations of the Rewriting System collatz-T-5or7mod8
 
-[Paper PDF](signed-real-h/paper.pdf) · [Source and build instructions](signed-real-h/README.md) · [Reproduction](signed-real-h/reproduction/README.md) · [Edition v1.18.0](https://github.com/eprnn/collatz-certificates/releases/tag/v1.18.0)
+[Paper PDF](signed-real-h/paper.pdf) · [Source and build instructions](signed-real-h/README.md) · [Reproduction](signed-real-h/reproduction/README.md) · [Edition v1.18.0](https://github.com/eprnn/collatz-certificates/releases/tag/v1.18.0) · [Zenodo](https://doi.org/10.5281/zenodo.25023483)
 
 ## Nonnegative Real Matrix Interpretations Remove No Rule of collatz-T-5or7mod8 or the Ten Used Rules of R_H
 
