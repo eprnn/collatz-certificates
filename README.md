@@ -2,7 +2,7 @@
 
 ## Real Matrix Interpretations Remove No Rule of collatz-T
 
-[Paper PDF](real-matrix/paper.pdf) · [Source and build instructions](real-matrix/README.md)
+[Paper PDF](real-matrix/paper.pdf) · [Source and build instructions](real-matrix/README.md) · [Edition v1.16.0](https://github.com/eprnn/collatz-certificates/releases/tag/v1.16.0) · [Zenodo edition DOI](https://doi.org/10.5281/zenodo.24990501) · [All versions](https://doi.org/10.5281/zenodo.24990500)
 
 ## Power-Saving Sparsity, Cofinite Components, and Finite-Window Limits in the Collatz Size-Gap Graph
 
