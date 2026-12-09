@@ -1,5 +1,9 @@
 # Lean certificates for Collatz rewriting and wave primes
 
+## Nonnegative Real Matrix Interpretations Remove No Rule of collatz-T-5or7mod8 or the Ten Used Rules of R_H
+
+[Paper PDF](real-matrix-h/paper.pdf) · [Source and build instructions](real-matrix-h/README.md) · [Reproduction](real-matrix-h/reproduction/README.md) · [Edition v1.17.0](https://github.com/eprnn/collatz-certificates/releases/tag/v1.17.0)
+
 ## Real Matrix Interpretations Remove No Rule of collatz-T
 
 [Paper PDF](real-matrix/paper.pdf) · [Source and build instructions](real-matrix/README.md) · [Edition v1.16.0](https://github.com/eprnn/collatz-certificates/releases/tag/v1.16.0) · [Zenodo edition DOI](https://doi.org/10.5281/zenodo.24990501) · [All versions](https://doi.org/10.5281/zenodo.24990500)
@@ -20,6 +24,7 @@
 
 Each release describes its proof and scope. The sections below retain their original release context.
 
+- [v1.17.0](https://github.com/eprnn/collatz-certificates/releases/tag/v1.17.0) Nonnegative Real Matrix Interpretations Remove No Rule of collatz-T-5or7mod8 or the Ten Used Rules of R_H · Preprint
 - [v1.15.0](https://github.com/eprnn/collatz-certificates/releases/tag/v1.15.0) Power-Saving Sparsity, Cofinite Components, and Finite-Window Limits in the Collatz Size-Gap Graph · Preprint
 - [v1.14.1](https://github.com/eprnn/collatz-certificates/releases/tag/v1.14.1) A Complexity Dichotomy for Collatz Left-Boundary Mark Languages · Verification and citation correction · Preprint
 - [v1.14.0](https://github.com/eprnn/collatz-certificates/releases/tag/v1.14.0) A Complexity Dichotomy for Collatz Left-Boundary Mark Languages · Preprint

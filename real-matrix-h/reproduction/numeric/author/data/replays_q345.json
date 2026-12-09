@@ -1,0 +1,68 @@
+[
+  {
+    "q": 3,
+    "j": 1,
+    "k": 2,
+    "prefix": "L",
+    "ffR": 276,
+    "tttR": 828,
+    "carries": 5862378,
+    "left_rules": 0,
+    "label": "q=3\n(1,2) L"
+  },
+  {
+    "q": 3,
+    "j": 2,
+    "k": 1,
+    "prefix": "L",
+    "ffR": 138,
+    "tttR": 414,
+    "carries": 3664383,
+    "left_rules": 0,
+    "label": "q=3\n(2,1) L"
+  },
+  {
+    "q": 3,
+    "j": 1,
+    "k": 3,
+    "prefix": "Ltf01",
+    "ffR": 414,
+    "tttR": 1242,
+    "carries": 10993149,
+    "left_rules": 0,
+    "label": "q=3\n(1,3) Ltf01"
+  },
+  {
+    "q": 3,
+    "j": 2,
+    "k": 2,
+    "prefix": "L2t0f",
+    "ffR": 276,
+    "tttR": 828,
+    "carries": 8795154,
+    "left_rules": 0,
+    "label": "q=3\n(2,2) L2t0f"
+  },
+  {
+    "q": 4,
+    "j": 1,
+    "k": 1,
+    "prefix": "L",
+    "ffR": 1649,
+    "tttR": 6596,
+    "carries": 513904254,
+    "left_rules": 0,
+    "label": "q=4\n(1,1) L"
+  },
+  {
+    "q": 5,
+    "j": 1,
+    "k": 1,
+    "prefix": "L",
+    "ffR": 720,
+    "tttR": 3600,
+    "carries": 145397880,
+    "left_rules": 0,
+    "label": "q=5\n(1,1) L"
+  }
+]
