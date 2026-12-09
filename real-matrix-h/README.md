@@ -2,7 +2,7 @@
 
 Erno Pirinen · Preprint, not peer reviewed
 
-[Paper PDF](paper.pdf) · [LaTeX source](source/main.tex) · [Build instructions](source/README.md) · [Reproduction and Lean instructions](reproduction/README.md) · [Lean claim map](reproduction/lean/CLAIM-MAP.md) · [Edition v1.17.0](https://github.com/eprnn/collatz-certificates/releases/tag/v1.17.0)
+[Paper PDF](paper.pdf) · [LaTeX source](source/main.tex) · [Build instructions](source/README.md) · [Reproduction and Lean instructions](reproduction/README.md) · [Lean claim map](reproduction/lean/CLAIM-MAP.md) · [Edition v1.17.0](https://github.com/eprnn/collatz-certificates/releases/tag/v1.17.0) · [Zenodo edition DOI](https://doi.org/10.5281/zenodo.25004617)
 
 The paper proves a framed-word obstruction to removing any of the eleven
 rules of `collatz-T-5or7mod8` or any of the ten used rules of `R_H` with

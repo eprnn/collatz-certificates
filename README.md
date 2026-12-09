@@ -2,7 +2,7 @@
 
 ## Nonnegative Real Matrix Interpretations Remove No Rule of collatz-T-5or7mod8 or the Ten Used Rules of R_H
 
-[Paper PDF](real-matrix-h/paper.pdf) · [Source and build instructions](real-matrix-h/README.md) · [Reproduction](real-matrix-h/reproduction/README.md) · [Edition v1.17.0](https://github.com/eprnn/collatz-certificates/releases/tag/v1.17.0)
+[Paper PDF](real-matrix-h/paper.pdf) · [Source and build instructions](real-matrix-h/README.md) · [Reproduction](real-matrix-h/reproduction/README.md) · [Edition v1.17.0](https://github.com/eprnn/collatz-certificates/releases/tag/v1.17.0) · [Zenodo edition DOI](https://doi.org/10.5281/zenodo.25004617)
 
 ## Real Matrix Interpretations Remove No Rule of collatz-T
 
