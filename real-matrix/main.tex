@@ -1,0 +1,751 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{booktabs,microtype,graphicx,needspace}
+\usepackage{research-paper}
+\newcommand{\code}[1]{{\normalfont\small\texttt{#1}}}
+\newcommand{\bin}{\operatorname{bin}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\desc}{\operatorname{desc}}
+\newcommand{\core}{\operatorname{core}}
+\newcommand{\JSR}{\operatorname{JSR}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+
+\hypersetup{
+  pdftitle={Real Matrix Interpretations Remove No Rule of collatz-T: Blended-Mean Boundedness with No Diagonal Assumption and a Barrier for the FSCD 2026 Core Matrix Classes},
+  pdfauthor={Erno Pirinen},
+  pdfsubject={Blended-mean boundedness with no diagonal assumption and impossibility of rule removal for collatz-T by nonnegative real and core matrix interpretations in arbitrary finite dimension},
+  bookmarksopen=true,
+  bookmarksopenlevel=1
+}
+
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corsec}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\newtheorem*{remark*}{Remark}
+
+\begin{document}
+
+\ResearchTitle{Real Matrix Interpretations Remove No Rule of \texttt{collatz-T}}{Blended-Mean Boundedness with No Diagonal Assumption and a Barrier for the FSCD 2026 Core Matrix Classes}{Erno Pirinen}{9 December 2026 \textperiodcentered\ Preprint, not peer reviewed}
+
+\begin{abstract}
+Every finite-dimensional nonnegative real matrix family weakly orienting all eleven rules of \code{collatz-T} in written order satisfies $\sup_{n \ge 0} e_i^T M_L U^n (M_1 + M_2) M_R e_j < \infty$ for all $0 < \theta < 1$ and $(i, j)$ with no diagonal assumption, where $U = (1-\theta)P + \theta Q$ blends the binary and ternary means (Theorem~A). Paired with a canonical mean-firings bound, this rules out strict orientation among interpretations weakly orienting all eleven rules of \code{collatz-T} or its reversal by FSCD~2026 core interpretations for strings over product-closed domains $D \ni I_N$ ($E_I, M_I$) and unary terms over $E_I, M_I$, WST~2007 corner, Endrullis--Waldmann--Zantema linear/affine (both orders), and vector forms (Corollary~1). Under the corresponding weak-orientation hypotheses with no diagonal bound, strict first-component orientation fails for the top rules and essential dependency pairs, answering the nonnegative rational and real affine cases of Nashida's Q5(c) in all three forms of Theorem~9.2. Outside inputs are Bell (2006) and Thiemann et al.\ (2026, Lemma~24). Corollary~1 is derived in Lean~4 from Theorem~A and the strictness reduction of Lemmas~\ref{lem:mean-firings} and~\ref{lem:strict-reduction}, which enter as hypotheses; their proofs are not formalized. Other semirings, nonlinear interpretations, other systems, and the Collatz conjecture remain open.
+\end{abstract}
+
+\section{Introduction, Setup, and Main Results}\label{sec:intro}
+
+Yolcu, Aaronson, and Heule~\cite{YAH23} encoded the Collatz conjecture as the termination of an eleven-rule mixed binary--ternary string-rewriting system, denoted \code{collatz-T}, and asked which automated termination techniques can make progress by strictly orienting even a single rule while weakly orienting all eleven rules. Matrix interpretations---introduced for string rewriting by Hofbauer and Waldmann~\cite{HW06} and Gebhardt, Hofbauer, and Waldmann~\cite{GHW07}, extended to term rewriting and real/rational $\delta$-orderings by Endrullis, Waldmann, and Zantema~\cite{EWZ08}, Lucas~\cite{Luc10}, and Neurauter and Middeldorp~\cite{NM12}, and recently unified into a general framework of \emph{core matrix interpretations} by Thiemann, Hofbauer, Le Huitouze, and Waldmann~\cite{THLW26}---form one of the strongest automated families for string rewriting.
+
+This paper answers the nonnegative rational and real affine-matrix cases of~\cite[Q5(c)]{Nas26r5} for \code{collatz-T} and its reversal \code{collatz-T}$^{\mathrm{rev}}$, in all three forms of~\cite[Theorem~9.2]{Nas26r5}: rule removal, the specified top rules, and the indicated essential dependency-pair problems. It also rules out the non-diagonal core class $M_I$ raised in~\cite[Q5(b)]{Nas26r5}. Prior unrefereed 2026 preprints established one-stage natural affine barriers in dimensions $N \le 2$~\cite{KK26}, a real affine barrier in dimension $N = 2$~\cite{Val26}, a growth-rate bound for nonnegative affine matrix interpretations of any dimension excluding those having a primitive relevant block of maximal growth rate with positive growth~\cite{Nas26II}, and natural-number and arctic matrix barriers for \code{collatz-T} in arbitrary dimension~\cite{Nas26r5}. Pirinen~\cite{Pir26} proves well-quasi-order, pumping, and product-order obstructions for these systems and lists real-vector carriers among its open problems~\cite[Section~5.3]{Pir26}. Here we treat only the nonnegative real matrix classes of Corollary~1. Here we resolve the unrestricted nonnegative real case in every finite dimension $N \ge 1$, with no diagonal lower bound on any matrix, and thereby rule out strict orientation by all FSCD~2026 string-rewriting core matrix interpretations (including $M_I$), FSCD~2026 unary term-rewriting core interpretations over $D \in \{E_I, M_I\}$ (including negative constant entries under $E_I$), WST~2007 $E'$ corner interpretations, Endrullis--Waldmann--Zantema real linear and affine interpretations in both composition orders, vector-form interpretations, and---under the corresponding weak-orientation hypotheses---strict first-component orientation in the real top-rule and essential dependency-pair forms of~\cite[Theorem~9.2(ii)--(iii)]{Nas26r5}. We know of no earlier barrier covering arbitrary-dimension nonnegative real matrices with no diagonal lower bound or the FSCD~2026 $M_I$ and unary $E_I, M_I$ core classes, based on published termination-rewriting literature~\cite{HW06,GHW07,EWZ08,Luc10,NM12,YAH23,THLW26} and the 2026 Zenodo preprints~\cite{KK26,Val26,Nas26II,Nas26r5,Pir26}.
+
+\subsection{The Rewriting System and Matrix Notation}\label{subsec:setup}
+
+Let $\Sigma = \{f, t, 0, 1, 2, L, R\}$ and $\Sigma_D = \{f, t, 0, 1, 2\}$. The eleven-rule mixed binary--ternary Collatz string-rewriting system \code{collatz-T}~\cite{YAH23} is
+\[
+  \mathcal{R} = \left\{
+  \begin{aligned}
+    &fR \to R, && tR \to 2R, \\
+    &f0 \to 0f, && f1 \to 0t, && f2 \to 1f, && t0 \to 1t, && t1 \to 2f, && t2 \to 2t, \\
+    &L0 \to Lt, && L1 \to Lff, && L2 \to Lft
+  \end{aligned}
+  \right\}.
+\]
+Its string-reversal system \code{collatz-T}$^{\mathrm{rev}}$ has rules $\ell^{\mathrm{rev}} \to r^{\mathrm{rev}}$ for $(\ell \to r) \in \mathcal{R}$.
+
+A \emph{bit} ($f$ or $t$) has radix $2$ and value $0$ or $1$; a \emph{trit} ($0$, $1$, or $2$) has radix $3$ and value $0$, $1$, or $2$. Appending a digit of radix $r$ and value $d$ updates a numerical head $H$ to $rH + d$. For any digit word $w \in \Sigma_D^*$, write $[w]$ for its offset starting from head $H = 0$, and $N(Lw)$ for its numerical value starting from head $H = 1$ (so $N(Lw) = R_w + [w]$, where $R_w$ is the product of the radices of the digits of $w$). For any fixed sequence of digit radices $(r_1, \dots, r_k) \in \{2, 3\}^k$ with product $R_0 = \prod_{s=1}^k r_s$, the words of that radix pattern take $[w]$ bijectively through $[0, R_0)$ and $N(Lw)$ bijectively through $[R_0, 2R_0)$. An integer $n$ is a \emph{unit} if $3 \nmid n$.
+
+The six middle rules sort a bit followed by a trit into a trit followed by a bit ($\text{bit}\cdot\text{trit} \to \text{trit}\cdot\text{bit}$), preserving offsets and numerical values by Euclidean division of $0, \dots, 5$. Reverse-sorting to binary-first ($\text{trit}\cdot\text{bit} \to \text{bit}\cdot\text{trit}$) weakly increases any weakly orienting matrix product. Each $L$-rule replaces the leftmost trit after head $1$ by its binary spelling ($3 \to 11$, $4 \to 100$, $5 \to 101$); moving each trit left across preceding bits and firing the matching $L$-rule forward-rewrites every $Lw$ to the unique canonical binary spelling $L\,\bin(N(Lw))$ of $N(Lw)$, where $\bin(n) \in \{f, t\}^*$ denotes the binary expansion of $n \ge 1$ with its leading~$1$ dropped (represented by $L$).
+
+Throughout this paper, matrices multiply in \emph{written (left-to-right) order}: for a family $\{M_s\}_{s \in \Sigma} \subset \mathbb{R}_{\ge 0}^{N \times N}$ ($N \ge 1$) of entrywise nonnegative real matrices and a word $w = s_1 \cdots s_k \in \Sigma^*$, set $M_w := M_{s_1} \cdots M_{s_k}$ ($M_\varepsilon := I_N$). We write $F := M_f$, $T := M_t$, $C := M_2$, and define the uniform radix means and interior blends
+\[
+  P := \tfrac{1}{2}(M_f + M_t), \qquad
+  Q := \tfrac{1}{3}(M_0 + M_1 + M_2), \qquad
+  U := (1-\theta)P + \theta Q, \qquad
+  V := (1-\phi)P + \phi Q
+\]
+for fixed parameters $0 < \theta < \phi < 1$ (taking $\theta = \tfrac{1}{2}$ and $\phi = \tfrac{3}{4}$ whenever concrete weights are used). The family \emph{weakly orients} \code{collatz-T} if $M_\ell \ge M_r$ entrywise for all eleven rules $(\ell \to r) \in \mathcal{R}$.
+
+For any fixed pair of indices $(i, j) \in \{1, \dots, N\}^2$, set the actual boundary row and columns (computed in the full $N$-state model)
+\[
+  \lambda := e_i^T M_L \in \mathbb{R}_{\ge 0}^{1 \times N}, \qquad
+  z := M_R e_j \in \mathbb{R}_{\ge 0}^{N \times 1}, \qquad
+  z_u := (M_1 + M_2) z \in \mathbb{R}_{\ge 0}^{N \times 1}.
+\]
+Let $S_u \subseteq \{1, \dots, N\}$ be the \emph{unit-observable trim}: the set of states reachable from $\supp(\lambda)$ and able to reach $\supp(z_u)$ along directed paths (possibly empty) in the five-digit positive-edge graph of $M_f + M_t + M_0 + M_1 + M_2$. Notice that $S_u$ is path-convex: every intermediate state on a digit path between two states of $S_u$ lies in $S_u$. Hence for every digit word $w \in \Sigma_D^*$, $\lambda M_w z_u = \lambda|_{S_u} (M_w|_{S_u}) z_u|_{S_u}$, and for every full-digit strongly connected component (SCC) $C \subseteq S_u$, the $(C, C)$-block of a product equals the product of the $(C, C)$-blocks.
+
+\subsection{Main Results}\label{subsec:results}
+
+\begin{theoremA}[Blended-Mean Boundedness with No Diagonal Assumption]\label{thm:A}
+Let $N \ge 1$ and let $\{M_s\}_{s \in \Sigma} \subset \mathbb{R}_{\ge 0}^{N \times N}$ be any family of entrywise nonnegative real matrices weakly orienting all eleven rules of \code{collatz-T} in written order, with no diagonal lower bound imposed on any $M_s$. Then for every $0 < \theta < 1$ and every pair of indices $(i, j) \in \{1, \dots, N\}^2$,
+\[
+  \sup_{n \ge 0}\; e_i^T M_L U^n (M_1 + M_2) M_R e_j \;<\; \infty.
+\]
+\end{theoremA}
+
+To state the main consequence for matrix-interpretation classes, recall from Thiemann, Hofbauer, Le Huitouze, and Waldmann~\cite[\S4.1--\S4.2, pp.~32:10--32:11]{THLW26} and Hofbauer and Waldmann~\cite{HW06} that over a carrier $C \in \{\mathbb{Z}, \mathbb{Q}, \mathbb{R}\}$ and parameter $\delta > 0$:
+\begin{itemize}
+  \item a \emph{domain} $D \subseteq \mathbb{R}_{\ge 0}^{N \times N}$ is a set of entrywise nonnegative matrices containing $I_N$ and closed under matrix multiplication (so $D^* = D$);
+  \item $P_\delta := \{A \in \mathbb{R}_{\ge 0}^{N \times N} : \exists\, i, j,\; A_{ij} \ge \delta\}$, and the \emph{$\delta$-core} of $D$ is $\core_\delta(D) := \{A \in \mathbb{R}_{\ge 0}^{N \times N} : D^* A D^* \subseteq P_\delta\}$;
+  \item for any nonempty index set $I \subseteq \{1, \dots, N\}$,
+  \begin{align*}
+    E_I &:= \{A \ge 0 : \forall i \in I,\; A_{ii} \ge 1\}, \qquad
+    M_I := \{A \ge 0 : \forall i \in I\; \exists j \in I,\; A_{ij} \ge 1\}, \\
+    P_{I,\delta} &:= \{A \ge 0 : \exists i, j \in I,\; A_{ij} \ge \delta\} = \core_\delta(E_I), \\
+    L_{I,\delta} &:= \{A \ge 0 : \forall i \in I\; \exists j \in I,\; A_{ij} \ge \delta\} \subseteq \core_\delta(M_I).
+  \end{align*}
+\end{itemize}
+
+\begin{corollary}[Barrier for Core and Real Matrix Interpretations]\label{cor:main}
+Let $N \ge 1$ and $\delta > 0$.
+\begin{enumerate}
+  \item \emph{(SRS core matrix interpretations, \cite[Corollary~17, p.~32:12]{THLW26}, including $E_I$ and $M_I$.)} For every product-closed domain $D \subseteq \mathbb{R}_{\ge 0}^{N \times N}$ containing $I_N$, among interpretations $\alpha : \Sigma \to D$ weakly orienting all eleven rules of \code{collatz-T} (or \code{collatz-T}$^{\mathrm{rev}}$), none satisfies $\alpha(\ell_0) - \alpha(r_0) \in \core_\delta(D)$ for any rule $\ell_0 \to r_0$. In particular, neither $E_I$ with $P_{I,\delta}$ nor $M_I$ with $L_{I,\delta}$ (which requires no diagonal lower bound) can strictly orient any rule over $\mathbb{Z}$, $\mathbb{Q}$, or $\mathbb{R}$.
+  \item \emph{(Unary TRS core matrix interpretations with constant matrices, \cite[Theorem~18 and Lemma~24, pp.~32:12--32:15]{THLW26}.)} For every nonempty $I \subseteq \{1, \dots, N\}$ and $D \in \{E_I, M_I\}$, among unary affine matrix interpretations $\alpha(s)(x) = F_{s,0} + F_{s,1} x$ ($F_{s,1} \in D$, $\alpha(s) : D \to D$, with $F_{s,0}$ an arbitrary real matrix: under $E_I$ by~\cite[Lemma~24, p.~32:14]{THLW26}; under $M_I$ with $|I| \ge 2$ the condition $\alpha(s) : M_I \to M_I$ forces $F_{s,0} \ge 0$) weakly orienting all eleven rules of \code{collatz-T} (or \code{collatz-T}$^{\mathrm{rev}}$) on $D$, none satisfies $\alpha(\ell_0) - \alpha(r_0) \in P_{I,\delta}$ (for $E_I$) or $L_{I,\delta}$ (for $M_I$) on $D$ for any rule $\ell_0 \to r_0$.
+  \item \emph{(WST~2007 $E'$ corner form~\cite{GHW07}, Endrullis--Waldmann--Zantema linear/affine LR and RL~\cite{EWZ08} [real and rational extension~\cite{Luc10,NM12}], and vector-form interpretations.)} Among interpretations weakly orienting all eleven rules of the respective system, no rule of \code{collatz-T} or \code{collatz-T}$^{\mathrm{rev}}$ is strictly oriented by:
+  \begin{enumerate}
+    \item[(i)] any nonnegative real matrix interpretation with $(M_s)_{ii}, (M_s)_{jj} \ge 1$ for all $s \in \Sigma$ and $(M_{\ell_0} - M_{r_0})_{ij} \ge \delta$;
+    \item[(ii)] any nonnegative real affine matrix interpretation $(M_s, b_s) \in \mathbb{R}_{\ge 0}^{N \times N} \times \mathbb{R}_{\ge 0}^N$ with $(M_s)_{1,1} \ge 1$ under either left-to-right or right-to-left composition, strict in either $(M_{\ell_0} - M_{r_0})_{1,1} \ge \delta$ or $(b_{\ell_0} - b_{r_0})_1 \ge \delta$;
+    \item[(iii)] any nonnegative real matrix interpretation admitting nonnegative vectors $\lambda_0 \in \mathbb{R}_{\ge 0}^{1 \times N}$ and $\rho_0 \in \mathbb{R}_{\ge 0}^{N \times 1}$ with $\lambda_0 M_s \ge \lambda_0$, $M_s \rho_0 \ge \rho_0$ for all $s \in \Sigma$, and $\lambda_0 (M_{\ell_0} - M_{r_0}) \rho_0 \ge \delta$.
+  \end{enumerate}
+  \item \emph{(Top rules and essential dependency pairs with no diagonal bound, real counterpart of~\cite[Theorem~9.2(ii)--(iii)]{Nas26r5}.)} Write $D_T := \{fR \to R,\, tR \to 2R\}$, $A$ for the six middle carry rules, and $B := \{L0 \to Lt,\, L1 \to Lff,\, L2 \to Lft\}$. Consider nonnegative real affine interpretations $I_s(x) = A_s x + b_s$ ($A_s \in \mathbb{R}_{\ge 0}^{N \times N}$, $b_s \in \mathbb{R}_{\ge 0}^N$) in written composition order $I_{s_1 \cdots s_k} := I_{s_1} \circ \cdots \circ I_{s_k}$ (so $I_w(x) = A_w x + b_w$ with $A_{st} = A_s A_t$ and $b_{st} = A_s b_t + b_s$), with no diagonal lower bound on any $A_s$. Let $(S, R_{\mathrm{top}}, P, U)$ be either row of the following table:
+  \begin{center}\footnotesize\setlength{\tabcolsep}{4.5pt}
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    System $S$ & Top rules $R_{\mathrm{top}}$ & Essential SCC $P$ & Usable rules $U$ \\
+    \midrule
+    \code{collatz-T} & $B$ & $P_B = \{L^\# 0 \!\to\! L^\# t,\; L^\# 1 \!\to\! L^\# ff,\; L^\# 2 \!\to\! L^\# ft\}$ & $D_T \cup A$ \\
+    \code{collatz-T}$^{\mathrm{rev}}$ & $D_T^{\mathrm{rev}} = \{Rf \!\to\! R,\; Rt \!\to\! R2\}$ & $P_{T^{\mathrm{rev}}} = \{R^\# f \!\to\! R^\#,\; R^\# t \!\to\! R^\# 2\}$ & $A^{\mathrm{rev}} \cup B^{\mathrm{rev}}$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{enumerate}
+    \item[(i)] If all eleven rules of $S$ are weakly oriented entrywise ($A_\ell \ge A_r$ and $b_\ell \ge b_r$), then no rule $\ell \to r \in R_{\mathrm{top}}$ has a positive constant gap $(b_\ell)_1 > (b_r)_1$ in the first component.
+    \item[(ii)] If all usable rules in $U$ are weakly oriented entrywise and every pair $\ell^\# \to r^\# \in P$ (with arbitrary nonnegative real affine coefficients for the marked root letter $L^\#$ or $R^\#$) is weakly oriented in the first component ($(A_{\ell^\#})_{1,k} \ge (A_{r^\#})_{1,k}$ for all $k$ and $(b_{\ell^\#})_1 \ge (b_{r^\#})_1$), then no pair of $P$ has a positive constant gap $(b_{\ell^\#})_1 > (b_{r^\#})_1$ in the first component.
+  \end{enumerate}
+  In particular, both clauses hold over $\mathbb{Q}_{\ge 0}$ and with any fixed component $i \in \{1, \dots, N\}$ in place of the first.
+\end{enumerate}
+\end{corollary}
+
+\subsection{Proof Architecture and Scope}\label{subsec:architecture}
+
+Figure~\ref{fig:dag} summarizes the mechanism behind Theorem~A and Corollary~\ref{cor:main}. Section~\ref{sec:firings} shows that along the first $\lfloor J/3 \rfloor$ macro steps of canonical derivations from all units in any interval $[X, 2X)$ ($J = \lfloor \log_2 X \rfloor$), for all $X \ge X_0$ every one of the eleven rules fires at least $J/50$ times on average (Lemma~\ref{lem:mean-firings}), so any strict rule forces linear growth $\Omega(\delta n)$ in a weighted blended mean (Lemma~\ref{lem:strict-reduction}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\linewidth]{figs/fig_layered_dag.pdf}
+  \caption{Proof architecture of Theorem~A on the unit-observable trim $S_u$ (Sections~\ref{sec:corridors}--\ref{sec:assembly}). Assuming $S_u$ contains a chain of $h + 1 \ge 2$ critical SCCs ($\rho(U_C) = \rho(P_C) = \rho(Q_C) = 1$), each consecutive layer transition is an exact corridor with harmonic slopes $(P_k, Q_k)$ (Lemmas~\ref{lem:corridor}--\ref{lem:harmonic}). The left boundary enforces $\alpha^T Q_1 \ge (\log_2 3)\alpha^T P_1$ (Proposition~\ref{prop:left-layer}), the right boundary enforces $P_h \gamma \ge Q_h \gamma$ (Proposition~\ref{prop:right-layer}), and the Abel-resolvent commutator $[R(z), V] \ge 0$ bridges intermediate layers via $P_1 H Q_h \ge Q_1 H P_h$ (Lemma~\ref{lem:abel}, where the diagram's last critical component $B' \in \mathcal{L}_h$ is denoted $B$ in the bridge box and in Lemma~\ref{lem:abel}). Pairing the three inequalities yields $(1 - \log_2 3)\alpha^T P_1 H P_h \gamma \ge 0$, contradicting strict positivity of $\alpha^T U_1 H U_h \gamma$. Hence every directed path in $S_u$ visits at most one critical SCC, forcing $\sup_{n \ge 0} \|(U|_{S_u})^n\|_1 < \infty$.}
+  \label{fig:dag}
+\end{figure}
+
+To contradict this linear growth, Section~\ref{sec:poly} proves without any diagonal hypothesis that the binary unit exponential growth rate $A$ satisfies $A \le 1$ (Lemmas~\ref{lem:preimages}--\ref{lem:A-le-1}), yielding a polynomial entrywise bound $O((1 + |W|)^{3N-1})$ on $S_u$ (Proposition~\ref{prop:poly}) and uniform boundedness of the five-digit product semigroup on every full-digit SCC $C \subseteq S_u$ (Corollary~\ref{cor:scc-bounded}). Section~\ref{sec:corridors} establishes the critical vs.\ blend-subcritical SCC dichotomy (Lemma~\ref{lem:dichotomy}), proves exactness of all six middle carries on every corridor $A \oplus E \oplus B$ between adjacent critical SCCs (Lemma~\ref{lem:corridor}), extracts linear harmonic corridor slopes $h_P(A, B), h_Q(A, B)$ (Lemma~\ref{lem:harmonic}), and derives eventual periodicity of polylogarithmic simultaneously $(\mathbb{R}, 2)$- and $(\mathbb{R}, 3)$-regular sequences from Bell~\cite[Theorem~1.4]{Bel06} together with an inline roots-of-unity argument (Lemma~\ref{lem:regular}).
+
+Sections~\ref{sec:left} and~\ref{sec:right} then establish opposite slope inequalities at the two ends of any maximal chain of $h + 1 \ge 2$ critical SCCs in $S_u$: a common-prefix left-normalization comparison yields $\alpha^T Q_1 \ge (\log_2 3)\alpha^T P_1$ (Proposition~\ref{prop:left-layer}), whereas exponential downstream extinction, unit-trajectory convergence, and Bell-based maximal-run identification yield $P_h \gamma \ge Q_h \gamma$ (Proposition~\ref{prop:right-layer}). Section~\ref{sec:assembly} bridges any intermediate layers ($h \ge 2$) via the Abel-resolvent commutator factorization $P_1 H Q_h \ge Q_1 H P_h$ (Lemma~\ref{lem:abel}), eliminates every chain of two or more critical SCCs to prove Theorem~A, and deduces all parts of Corollary~\ref{cor:main}.
+
+\paragraph{What remains open.}
+Theorem~A and Corollary~\ref{cor:main} apply strictly to nonnegative linear/affine and core matrix interpretations of \code{collatz-T} or \code{collatz-T}$^{\mathrm{rev}}$ in the stated forms. Outside their scope remain: the rest of~\cite[Q5(c)]{Nas26r5} (other semirings and higher-degree polynomial or nonlinear interpretations); the lexicographic matrix comparisons and core interpretations satisfying only~\cite[Property~1]{THLW26} raised in~\cite[Q5(b)]{Nas26r5}; dependency-pair problems transformed by other processors or preprocessing stages; other Collatz rewriting systems (such as $H$ and $R_H$ in~\cite[Q5(a)]{Nas26r5}); and the Collatz conjecture itself.
+
+\section{Mean-Firings Lower Bound and Blended-Mean Strictness Reduction}\label{sec:firings}
+
+Let $T_{\mathrm{col}}(n) = n/2$ for even $n$ and $T_{\mathrm{col}}(n) = (3n+1)/2$ for odd $n$ be the shortcut Collatz map. From a canonical binary word $L w s R$ ($s \in \{f, t\}$, $k = |w|$, $N = N(Lw)$), one \emph{macro step} of the canonical derivation applies $fR \to R$ if $s = f$ (producing $LwR$), or if $s = t$ applies $tR \to 2R$ (value $3N+2$), carries the trit left across all $k$ letters of $w$ via $k$ middle-rule firings to $L d w'' R$ ($|w''| = k$), and fires the unique $L$-rule $L d \to L\,\bin(3+d)$. One macro step applies $T_{\mathrm{col}}$ to $N(Lws)$, and on an odd step the trit $d \in \{0, 1, 2\}$ reaching $L$ satisfies $2^k(3+d) + [w''] = 3N + 2$ with $0 \le [w''] < 2^k$, that is,
+\begin{equation}\label{eq:left-trit}
+  d \;=\; \left\lfloor \frac{3N + 2}{2^k} \right\rfloor - 3, \qquad \text{where } 2^k \le N < 2^{k+1}.
+\end{equation}
+
+\begin{lemma}[Mean Firings on Arbitrary Intervals {$[X, 2X)$}]\label{lem:mean-firings}
+For any integer $X \ge 4$, let $U(X) := \{n \in [X, 2X) : 3 \nmid n\}$, $J := \lfloor \log_2 X \rfloor$, $s := \lfloor J/3 \rfloor$, and for each rule $\rho \in \mathcal{R}$ let $c_\rho(n)$ be the number of firings of $\rho$ during the first $s$ macro steps of the canonical derivation from $L\,\bin(n)\,R$. There exists an absolute threshold $X_0$ such that for all $X \ge X_0$ and all eleven rules $\rho \in \mathcal{R}$,
+\[
+  \frac{1}{|U(X)|} \sum_{n \in U(X)} c_\rho(n) \;\ge\; \frac{J}{50}.
+\]
+\end{lemma}
+
+\begin{proof}
+For $0 \le \tau < s \le J/3$, we have $T_{\mathrm{col}}^\tau(n) \ge n / 2^\tau \ge 2^{J - \tau} \ge 2^{2J/3}$, so for large $X$ the derivation has not terminated and the binary word $\bin(T_{\mathrm{col}}^\tau(n))$ has at least four letters (that is, $T_{\mathrm{col}}^\tau(n) \ge 16$).
+
+\emph{Counting tool.} For $\tau + m \le J$, the map
+\[
+  n \bmod 2^{\tau+m} \;\longmapsto\; \bigl(\text{parity vector of steps } 0, \dots, \tau-1,\; T_{\mathrm{col}}^\tau(n) \bmod 2^m\bigr)
+\]
+is a bijection onto $\{0, 1\}^\tau \times (\mathbb{Z}/2^m\mathbb{Z})$: the first $\tau$ parities determine and are determined by $n \bmod 2^\tau$, and $T_{\mathrm{col}}^\tau(n + 2^\tau a) = T_{\mathrm{col}}^\tau(n) + 3^o a$, where $o$ is the number of odd steps and $\gcd(3^o, 2^m) = 1$. Since $\gcd(3, 2^{\tau+m}) = 1$, each residue class modulo $3 \cdot 2^{\tau+m}$ has $X / (3 \cdot 2^{\tau+m}) + O(1)$ elements in $[X, 2X)$. For $\tau + m \le J/3 + 4$ and $|U(X)| = \frac{2}{3}X + O(1)$, any set $R$ of residues modulo $2^{\tau+m}$ occurs in $U(X)$ with proportion $(|R|/2^{\tau+m})(1 + O(2^{-J/2}))$.
+
+\emph{Right rules.} Step $\tau$ fires $fR \to R$ if and only if $T_{\mathrm{col}}^\tau(n)$ is even and $tR \to 2R$ if and only if it is odd, each with proportion $\tfrac{1}{2} + o(1)$, yielding mean $\ge (s/2)(1 - o(1)) \ge J/7$ for large $X$.
+
+\emph{Middle rules.} On an odd step with current value $x$ (ending in $t$), the trit starts as $2$ and meets the bits left of the last $t$ in turn: ending \code{tt} ($x \equiv 3 \bmod 4$) fires $t2 \to 2t$; \code{ft} ($x \equiv 1 \bmod 4$) fires $f2 \to 1f$ (trit becomes $1$); \code{fft} ($x \equiv 1 \bmod 8$) then fires $f1 \to 0t$ (trit becomes $0$); \code{tft} ($x \equiv 5 \bmod 8$) fires $t1 \to 2f$; \code{ffft} ($x \equiv 1 \bmod 16$) fires $f0 \to 0f$; and \code{tfft} ($x \equiv 9 \bmod 16$) fires $t0 \to 1t$. Thus each middle rule fires at least once at step $\tau$ on a fixed residue class modulo $16$ of $T_{\mathrm{col}}^\tau(n)$. By the counting tool with $m = 4$, each has mean $\ge (s/16)(1 - o(1)) \ge J/49$ for large $X$.
+
+\emph{Left rules.} Fix $\tau < s$, a class $r \bmod 2^{\tau+1}$ where step $\tau$ is odd (with $o$ odd steps among the first $\tau$), and $u \in \{1, 2\} \bmod 3$. On this class $T_{\mathrm{col}}^\tau(n) = (3^o n + c)/2^\tau$ with $0 \le c/2^\tau \le 3^o$, so the prefix value before the last $t$ is $N = (T_{\mathrm{col}}^\tau(n) - 1)/2 = \alpha n + \beta$ with $\alpha = 3^o/2^{\tau+1}$ and $|\beta| \le 3^o$. As $n$ runs through $U(X)$ in this arithmetic progression of step $3 \cdot 2^{\tau+1}$, $N$ runs through an arithmetic progression of step $\Delta = 3^{o+1}$ inside $[Y, Y')$, where $Y = \alpha X + \beta$ and $Y' = 2\alpha X + \beta = 2Y - \beta$. Since $X \ge 2^J$ and $\tau < J/3$, we have $Y \ge 3^o(2^{J - \tau - 1} - 1)$, so $\Delta/Y = O(2^{-2J/3})$ and $|\beta|/Y = O(2^{-2J/3})$. By~\eqref{eq:left-trit}, a real $y \in [2^k, 2^{k+1})$ produces digit $d \in \{0, 1, 2\}$ exactly when $y \in 2^k[\frac{3+d}{3}, \frac{4+d}{3}) - \frac{2}{3}$. Writing $Y = 2^k m_0$ ($1 \le m_0 < 2$), the part of $[Y, 2Y)$ yielding $d$ consists of at most two intervals (at level $k$ above $Y$ and at level $k+1$ below $2Y$) of total length at least $2^k/3 - 2 \ge Y/6 - 2$. Restricting to $[Y, Y')$ removes at most $|\beta| \le 3^o$ in length. Since a progression of step $\Delta$ hits an interval of length $L$ at least $L/\Delta - 1$ times and $[Y, Y')$ at most $(Y'-Y)/\Delta + 1$ times, the fraction of admissible $n$ firing $Ld$ at step $\tau$ is at least $\tfrac{1}{6} - O(2^{-2J/3})$. Summing over the $\tfrac{1}{2} \cdot 2^{\tau+1}$ odd classes $r$, both $u \in \{1, 2\}$, and $\tau < s$ gives mean $\ge (s/2)(\tfrac{1}{6} - o(1)) = (s/12)(1 - o(1)) \ge J/37$ for large $X$.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figs/fig_mean_firings.pdf}
+  \caption{Exact literal-rewriting check of the bound of Lemma~\ref{lem:mean-firings} on $58$ distinct intervals $[X, 2X)$ ($2{,}187 \le X \le 131{,}071$; $59$ rows in \code{data/mean\_firings\_intervals.tsv}, with $X = 98{,}304 = 3 \cdot 2^{15}$ listed under both categories), covering $52$ starts of the $3$-smooth form $X = 3 \cdot 2^a 3^b$ used in Lemma~\ref{lem:strict-reduction} together with $6$ non-$3$-smooth starts ($4{,}099$, $5{,}000$, $65{,}535$, $77{,}777$, $100{,}003$, $131{,}071$). This is an illustration: the lemma is asymptotic ($X \ge X_0$, no explicit $X_0$) and its proof does not use these runs. For every unit $n \in U(X)$, the first $\lfloor J/3 \rfloor$ macro steps ($J = \lfloor \log_2 X \rfloor$) of \code{collatz-T} are executed literally. The minimum mean firing count over all eleven rules is attained at $L2 \to Lft$ on all $58$ intervals and ranges from $0.0321\,J$ to $0.0477\,J$, staying cleanly above the proved asymptotic lower bound $J/50 = 0.02\,J$.}
+  \label{fig:firings}
+\end{figure}
+
+Figure~\ref{fig:firings} illustrates Lemma~\ref{lem:mean-firings} via exact literal rewriting across $58$ distinct intervals $[X, 2X)$.
+
+\begin{lemma}[Blended-Mean Strictness Reduction]\label{lem:strict-reduction}
+Let $\{M_s\}_{s \in \Sigma} \subset \mathbb{R}_{\ge 0}^{N \times N}$ weakly orient all eleven rules of \code{collatz-T}, let $c_{ij} \ge 0$ ($1 \le i, j \le N$) be nonnegative weights, and define $\Phi(w) := \sum_{i,j=1}^N c_{ij}\, e_i^T M_w e_j \ge 0$. Suppose some rule $\rho_0 = (\ell_0 \to r_0) \in \mathcal{R}$ decreases $\Phi$ by at least $\delta > 0$ at every occurrence of $\rho_0$ in the canonical derivations of Lemma~\ref{lem:mean-firings} (in particular, this holds whenever $\rho_0$ decreases $\Phi$ by at least $\delta$ at every contextual firing $u \ell_0 v \to u r_0 v$ with $u, v \in \Sigma^*$). Then for any $0 < \theta < 1$, there exist absolute constants $c > 0$ and $n_0$ such that for all $n \ge n_0$,
+\[
+  \sum_{i,j=1}^N c_{ij}\, e_i^T M_L U^n (M_1 + M_2) M_R e_j \;\ge\; c\,\delta\, n.
+\]
+\end{lemma}
+
+\begin{proof}
+Because $M_s \ge 0$ and $M_\ell \ge M_r$ entrywise, every rule of \code{collatz-T} weakly decreases $\Phi$ in every context. Fix any length-$n$ radix schedule $(r_1, \dots, r_n) \in \{2, 3\}^n$ with $R_0 = \prod_{t=1}^n r_t \ge 2^n$, and write $A_2 = P$, $A_3 = Q$. The mixed words of this schedule represent $[R_0, 2R_0)$ bijectively from head $1$, so appending a final trit $1$ or $2$ enumerates all $2 R_0$ units in $[3R_0, 6R_0)$ bijectively. Left normalization ($L w d R \to^* L\,\bin(N(Lwd))\,R$) uses only weak orientation of the middle and left rules, hence weakly decreases $\Phi$. Averaging over the $R_0$ schedule words and summing over $d \in \{1, 2\}$ gives
+\begin{align*}
+  \sum_{i,j=1}^N c_{ij}\, e_i^T M_L A_{r_1} \cdots A_{r_n} (M_1 + M_2) M_R e_j
+  &\;=\; \frac{1}{R_0} \sum_{\substack{|w| = n \\ \text{pattern }(r_t)}} \sum_{d \in \{1, 2\}} \Phi(L w d R) \\
+  &\;\ge\; \frac{1}{R_0} \sum_{N \in U(3R_0)} \Phi\bigl(L\,\bin(N)\,R\bigr).
+\end{align*}
+Along the finite canonical derivation of Lemma~\ref{lem:mean-firings} starting from $L\,\bin(N)\,R$, every step other than an occurrence of $\rho_0$ uses only weak orientation of the eleven rules (so it does not increase $\Phi$), while each of the $c_{\rho_0}(N)$ occurrences of $\rho_0$ drops $\Phi$ by at least $\delta$; nonnegativity of $\Phi$ and telescoping therefore give $\Phi(L\,\bin(N)\,R) \ge \delta\, c_{\rho_0}(N)$. By Lemma~\ref{lem:mean-firings} with $X = 3R_0 \ge 3 \cdot 2^n$ (so $|U(3R_0)| = 2R_0$ and $\lfloor \log_2(3R_0) \rfloor \ge n + 1$), the right-hand side is at least $2\delta(n+1)/50$ for all $n \ge \log_2 X_0$. Averaging independently over $r_1, \dots, r_n$ with $\Pr(r_t = 3) = \theta$ turns the left-hand side into $\sum_{i,j=1}^N c_{ij}\, e_i^T M_L U^n (M_1 + M_2) M_R e_j$.
+\end{proof}
+
+\begin{remark}[Framed weight form used by Corollary~\ref{cor:main}]\label{rem:no-strict-rule}
+Every word in the canonical derivations of Lemma~\ref{lem:mean-firings} has the framed shape $L m R$ with $m \in \Sigma_D^*$. Pairing Lemma~\ref{lem:strict-reduction} with Theorem~A therefore yields the single common obstruction used by all four parts of Corollary~\ref{cor:main}: among nonnegative matrix families weakly orienting all eleven rules of \code{collatz-T}, no rule drops a nonnegative linear weight $\Phi(w) = \sum_{i,j=1}^N c_{ij} (M_w)_{ij}$ by $\delta > 0$ at every firing inside framed words $L m R$ (formalized as \code{no\_strict\_rule} in \code{Base.lean}).
+\end{remark}
+
+\section{Unit Inputs, Polynomial Growth on \texorpdfstring{$S_u$}{Su}, and SCC Boundedness}\label{sec:poly}
+
+Fix a single nonnegative real weak representation $\{M_s\}_{s \in \Sigma} \subset \mathbb{R}_{\ge 0}^{N \times N}$ (with no diagonal lower bounds) and any boundary pair $(i, j) \in \{1, \dots, N\}^2$, with $\lambda = e_i^T M_L$, $z = M_R e_j$, $z_u = (M_1 + M_2)z$, and unit-observable trim $S_u$. Every step below invokes no diagonal lower bound and no relation between $i$ and $j$.
+
+\needspace{5\baselineskip}
+\begin{lemma}[Right Binary Preimages Preserving the Actual Incoming Unit Residue]\label{lem:preimages}
+\leavevmode
+\begin{enumerate}
+  \item \emph{(Width $\le 6\ell$ for an arbitrary unit-ending ternary word.)} For every ternary word $v \in \{0, 1, 2\}^\ell$ ($\ell \ge 1$) ending in $1$ or $2$ and every integer head $H \ge 1$, there is a binary word $B \in \{f, t\}^*$ of length $|B| \le 6\ell$ such that $B R \to^* v R$ (using only the two $R$-rules and the six middle rules, so the head is never touched) and $N(H \cdot B) = 2^{|B|} H + [B]$ is a unit.
+  \item \emph{(Width $m + O(1)$ for a prescribed $\ell$-trit unit suffix.)} For every $\ell \ge 1$ and every unit residue $J \in (\mathbb{Z}/3^\ell\mathbb{Z})^\times$, there exists a fixed integer $k \in \{1, \dots, 2 \cdot 3^{\ell-1}\}$ such that for every $m \ge \ell$, there is a binary word $B$ of width $m + k$ ending in $t$ with $B R \to^* w R$ for an $m$-trit word $w$ satisfying $[w] \equiv J \pmod{3^\ell}$. Moreover, for any prescribed integer head $H \ge 1$, modifying only the first odd move of $B$ produces a binary word $B_{\mathrm{mod}}$ of width $m + k + 2r$ ($r \in \{0, 1, 2\}$) such that $B_{\mathrm{mod}} R \to^* w R$ (using only the two $R$-rules and the six middle rules, so the head is never touched) and $N(H \cdot B_{\mathrm{mod}})$ is a unit.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Start from $v R$ and reverse suffix moves. At any stage the word consists of $r$ trits followed by $b$ bits with offset $g$ ($3 \nmid g$ initially). Appending $e$ zero bits (reversing $fR \to R$) gives offset $2^e g$. Reverse-sorting the rightmost trit across all $b+e$ bits produces emergent rightmost trit $(2^e g) \bmod 3$ (the remaining trits contribute a multiple of $3$). Whenever $2^e g \equiv 2 \pmod 3$, that trit is $2$; reversing $tR \to 2R$ replaces it by $t$, removing one trit, adding $e+1$ bits, and updating the offset to $g' = (2 \cdot 2^e g - 1)/3$ (from $2^B 3^r H + 2^e g = 3(2^B 3^{r-1} H + [p]) + 2 \mapsto 2(2^B 3^{r-1} H + [p]) + 1$). For every step with $r \ge 2$, choose $e \in \{0, \dots, 5\}$ with $2^e g \equiv 2$ or $8 \pmod 9$ (possible since $2$ generates $(\mathbb{Z}/9\mathbb{Z})^\times$); then $2^{e+1} g \equiv 4$ or $7 \pmod 9$, so $3 \nmid g'$. At the last step ($r = 1$), there are three choices $e = e_0, e_0+2, e_0+4 \in \{0, \dots, 5\}$ with $2^e g \equiv 2 \pmod 3$. Their widths differ by multiples of $2$, so $2^{b+e+1} H \bmod 3$ is identical for all three, while consecutive offset differences are $(2 \cdot 4 - 2) 2^e g / 3 = 2 \cdot 2^e g \equiv 1 \pmod 3$. Hence the three full values $N(H \cdot B)$ cover all residues modulo $3$; pick one coprime to $3$. Total width is at most $6\ell$.
+
+(2) Since $4 = 1 + 3$, successive cubings give $\nu_3(4^{3^t} - 1) = t + 1$ by the binomial theorem, so $4 = 2^2$ has order $3^{\ell-1}$ modulo $3^\ell$; meanwhile $2^{3^{\ell-1}} \equiv 2 \pmod 3$ (as $3^{\ell-1}$ is odd), so $2^{3^{\ell-1}} \not\equiv 1 \pmod{3^\ell}$ and hence $2$ generates $(\mathbb{Z}/3^\ell\mathbb{Z})^\times$ of order $2 \cdot 3^{\ell-1}$. Choose $k \in \{1, \dots, 2 \cdot 3^{\ell-1}\}$ with $-2^{-k} \equiv J \pmod{3^\ell}$. For $m \ge \ell$, let $1 \le U_0 < 2^k$ satisfy $3^m U_0 \equiv 1 \pmod{2^k}$, and let $B$ be the $(m+k)$-bit word of offset $x_0 = 2^m U_0 - 1 \in [0, 2^{m+k})$. Perform $m$ odd moves: replace terminal $tR$ by $2R$ and forward-sort the new trit left across all remaining bits. Inductively, after $\tau$ moves we have $\tau$ trits and $m+k-\tau$ bits of offset $x_\tau = 3^\tau 2^{m-\tau} U_0 - 1$ (odd for $\tau < m$, so the final bit is $t$; replacing $t$ by $2$ maps $x \mapsto (3x+1)/2$, giving $x_{\tau+1} = (3 x_\tau + 1)/2$). After $m$ moves, $x_m = 3^m U_0 - 1$ is divisible by $2^k$, so the last $k$ bits are all $f$. Deleting them at $R$ leaves $m$ trits $w$ of offset $(3^m U_0 - 1)/2^k \equiv -2^{-k} \equiv J \pmod{3^\ell}$.
+
+For any prescribed head $H \ge 1$, write $B = u t$; its first odd move and carries turn $u t R \to u 2 R \to^* d w_1 R$ (one trit followed by $|u|$ bits), with actual value $Y = 3 N(H \cdot u) + 2 \equiv 2 \pmod 3$. For $r \in \{0, 1, 2\}$, append $f^{2r}$ to $d w_1 R$ (value $4^r Y \equiv 2 \pmod 3$), reverse-sort $d$ across $w_1 f^{2r}$ (emergent rightmost trit is $4^r Y \bmod 3 = 2$), and replace $2$ by $t$ to form $B_{\mathrm{mod}}$ of width $m + k + 2r$. Forward-rewriting $B_{\mathrm{mod}} R$ restores $d w_1 f^{2r} R$, deletes $f^{2r}$ at $R$, and resumes the original derivation to $w R$. Its incoming value from head $H$ is $N_r = (2 \cdot 4^r Y - 1)/3$, with consecutive differences $N_{r+1} - N_r = 2 \cdot 4^r Y \equiv 1 \pmod 3$, covering all residues modulo $3$; pick a unit.
+\end{proof}
+
+\begin{lemma}[Exact Blocks, Finite Harmonic Identity, and Reverse-Radix Bootstrap]\label{lem:harmonic-bootstrap}
+Let $C$ be a full-digit SCC with nonzero blend $U_C = (P_C + Q_C)/2$. Then:
+\begin{enumerate}
+  \item All six middle carries hold with exact equality on $C$, $P_C Q_C = Q_C P_C$, and the strictly positive Perron vectors $q_C > 0$ (row) and $v_C > 0$ (column) of irreducible $U_C$ ($q_C v_C = 1$) satisfy $q_C P_C = a q_C$, $P_C v_C = a v_C$, $q_C Q_C = b q_C$, and $Q_C v_C = b v_C$ for $a = \rho(P_C) \ge 0$ and $b = \rho(Q_C) \ge 0$. Each nonzero pure-radix mean has isolated SCCs on $C$.
+  \item Suppose in addition that $a > 0$, $b > 0$, and every ternary word $V \in \{0, 1, 2\}^*$ is supported on $C$ ($M_V|_C \ne 0$). Then all $n$-bit products on $C$ have entrywise bound $O(a^n)$, all $n$-trit products on $C$ have entrywise bound $O(b^n)$, and for every nonzero $y \in \mathbb{R}_{\ge 0}^{|C|}$ there exist a nonempty ternary suffix $w_0$ of width $\ell \ge 1$ and a constant $c > 0$ such that for all $n \ge \ell$ and all $n$-trit words $V$ ending in $w_0$, $q_C (M_V|_C) y \ge c b^n$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Summing the six weak carries gives $P_C Q_C \ge Q_C P_C$, so $U_C Q_C - Q_C U_C = \tfrac{1}{2}(P_C Q_C - Q_C P_C) \ge 0$. Pairing with $q_C, v_C > 0$ yields $q_C (U_C Q_C - Q_C U_C) v_C = \rho(U_C)(q_C Q_C v_C - q_C Q_C v_C) = 0$. Positivity forces $P_C Q_C = Q_C P_C$ and zero slack in each of the six carries on $C$. Since $P_C, Q_C$ commute with irreducible $U_C$, Perron uniqueness gives $q_C P_C = a q_C$, $P_C v_C = a v_C$, $q_C Q_C = b q_C$, and $Q_C v_C = b v_C$. If $a > 0$, the stochastic matrix $\widetilde{P}_{st} = v_{C,s}^{-1} (P_C)_{st} v_{C,t} / a$ has strictly positive stationary distribution $\pi_s = q_{C,s} v_{C,s}$, so it has no transient states and its SCCs are isolated (likewise for $Q_C$ if $b > 0$).
+
+(2) Write $V_n(\xi)$ for the $C$-block of the $n$-trit word of offset $\xi \in [0, 3^n)$, $m = 3^n$, and $g_{n,s}(\xi) := (q_C V_n(\xi))_s / (b^n q_{C,s})$, which has mean $1$ over $\xi$ at every $s \in C$. Because $m = 3^n$ is odd, $\xi$ and $m + \xi$ have opposite parity, so exact carries give
+\[
+  (M_f|_C + M_t|_C) V_n(\xi) \;=\; \sum_{e \in \{0, 1\}} V_n\bigl(2^{-1}(\xi - e) \bmod m\bigr) B_e|_C \qquad (B_0 := M_f,\; B_1 := M_t).
+\]
+Left-multiplying by $q_C$ and dividing by $2 a b^n q_{C,t}$ expresses $g_{n,t}(\xi) = \sum_{e, s} w(s, e \mid t)\, g_{n,s}(2^{-1}(\xi - e) \bmod m)$ with weights $w(s, e \mid t) = q_{C,s} (B_e)_{st} / (2 a q_{C,t})$ summing to $1$. Under the positive stationary measure $\mu(t, \xi) = q_{C,t} v_{C,t} / m$, expanding squares and using that $\xi \mapsto 2^{-1}(\xi - e) \bmod m$ is a bijection with inverse $x \mapsto (2x + e) \bmod m$ and $\sum_{e,t} \mu(t, (2x + e) \bmod m)\, w(s, e \mid t) = \mu(s, x)$ yields
+\[
+  \sum_{t, \xi} \mu(t, \xi) \sum_{e, s} w(s, e \mid t) \bigl(g_{n,s}(2^{-1}(\xi - e) \bmod m) - g_{n,t}(\xi)\bigr)^2 \;=\; 0.
+\]
+Hence on every positive bit edge $s \xrightarrow{e} t$ in $C$, $g_{n,t}(2x + e \bmod 3^n) = g_{n,s}(x)$ identically. Interchanging the bases (since $\gcd(2^n, 3) = 1$, offsets $\xi, \xi+2^n, \xi+2\cdot 2^n$ give three distinct terminal trits) yields identically $h_{n,t}(3x + d \bmod 2^n) = h_{n,s}(x)$ for $h_{n,s}(\xi) := (q_C W_n(\xi))_s / (a^n q_{C,s})$ along every positive trit edge $s \xrightarrow{d} t$ in $C$.
+
+To construct loops without assuming boundedness, start in the ternary graph: pick $r$ with $3^r > |C|^2$. Full ternary support yields two distinct $r$-trit words with positive paths sharing ordered endpoints $(s_0, t_0) \in C^2$. Since $Q_C$ has isolated SCCs, append a positive ternary return path from $t_0$ to $s_0$ to obtain two equal-length ternary loops at $s_0$ with distinct offsets $u \ne v$. Applying $h_{n,t}(3x + d) = h_{n,s}(x)$ along both loops makes $h_{n,s_0}$ invariant under translation by $u - v \bmod 2^n$; for $n \ge t_2 := \nu_2(|u-v|)$, $h_{n,s_0}$ depends only on $\xi \bmod 2^{t_2}$. Averaging over the two leading bits via $q_C P_C = a q_C$ fixes $h_{n,s_0}$ across all $n \ge t_2$, so $h_{n,s_0}$ is uniformly bounded above. Along a bit edge $s \xrightarrow{e} t$, $h_{n+1, t}(2\xi+e) \ge \frac{q_{C,s}(B_e)_{st}}{a q_{C,t}} h_{n,s}(\xi)$, while trit edges permute $\mathbb{Z}/2^n\mathbb{Z}$. A fixed mixed path from any $s \in C$ to $s_0$ therefore uniformly bounds $h_{n,s}$, and positivity of $q_C$ bounds every $n$-bit matrix entry on $C$ by $O(a^n)$.
+
+It follows that every binary word is supported on $C$: if an $h$-bit word were absent on $C$, the uniformly bounded weight $q_C (B_w|_C) v_C / a^{|w|} \le M$ would have mean $1$ over $\{0, 1\}^{kh}$ while vanishing off the fraction $(1 - 2^{-h})^k$ avoiding that word on $k$ disjoint $h$-bit blocks, impossible for large $k$. Picking $r'$ with $2^{r'} > |C|^2$ and appending a binary return path in the isolated pure-binary SCC supplies two equal-length distinct-offset bit loops at some $s_1 \in C$. Repeating the exact same argument for $g_{n,s}$ gives $t_3 = \nu_3(|u'-v'|)$ such that $g_{n, s_1}$ is fixed as a function of $\xi \bmod 3^{t_3}$ for all $n \ge t_3$, uniformly bounded above and taking value at least $1$ on at least one residue class modulo $3^{t_3}$ (since its mean is $1$). A mixed path $s \to^* s_1$ uniformly bounds $g_{n,s}$ (hence every $n$-trit entry is $O(b^n)$); a mixed path $s_1 \to^* s$ (choosing $s$ with $y_s > 0$) carries the positive lower bound onto a full residue cylinder modulo $3^{t_3 + b_1}$ at $s$ (each bit edge permutes residue classes modulo $3^r$; each trit edge appends its digit, advancing $r \to r+1$, via the trit-edge inequality $g_{n+1,t}(3x+d) \ge \frac{q_{C,s}(M_d)_{st}}{b\,q_{C,t}}\, g_{n,s}(x)$ obtained from the definition of $g_{n+1,t}$ by keeping one term of the sum on every positive trit edge $s \xrightarrow{d} t$). Refining by one trit if $t_3 + b_1 = 0$ yields the nonempty suffix $w_0$ of width $\ell \ge 1$ with $q_C (M_V|_C) y \ge (q_{C,s} y_s c_s) b^n$ for all $n \ge \ell$ and $[V] \equiv [w_0] \pmod{3^\ell}$.
+\end{proof}
+
+\begin{lemma}[Bounding the Ternary $\theta$-Moment by the Binary Unit Rate $A$]\label{lem:ternary-moment}
+Define the binary unit exponential growth rate
+\[
+  A \;:=\; \limsup_{n \to \infty} \Bigl(\max\bigl\{\lambda M_w z : w \in \{f, t\}^n,\; 3 \nmid N(Lw)\bigr\}\Bigr)^{1/n}
+\]
+(with empty maxima set to $0$). There exists $\theta_0 \in (0, 1]$ such that with $Z := \max(1, A)^{\theta_0}$,
+\[
+  \limsup_{m \to \infty} \Bigl(\frac{1}{3^m} \sum_{V \in \{0, 1, 2\}^m} (\lambda M_V z_u)^{\theta_0}\Bigr)^{1/m} \;\le\; Z.
+\]
+\end{lemma}
+
+\begin{proof}
+We show that for one sufficiently small $\theta_0 \in (0, 1]$, every full-digit SCC $C \subseteq S_u$ has internal ternary $\theta_0$-moment rate $\limsup_{m\to\infty} (\mathbb{E}_{|V|=m}[\|M_V|_C\|_1^{\theta_0}])^{1/m} \le Z$.
+
+\emph{Case 1 ($C$ misses some trit word of width $h \ge 1$, including $Q_C = 0$).} With $\max_d \|M_d|_C\|_1 \le K$ ($K \ge 1$), any nonzero $M_V|_C$ avoids the missing word on each of $\lfloor m/h \rfloor$ disjoint blocks, so $\mathbb{E}[\|M_V|_C\|_1^{\theta_0}] \le K^{\theta_0 m} (1 - 3^{-h})^{\lfloor m/h \rfloor}$. Choose $\theta_0 \in (0, 1]$ small enough (once over the finitely many such SCCs in $S_u$) that $K^{\theta_0}(1 - 3^{-h})^{1/h} < 1 \le Z$.
+
+\emph{Case 2 ($C$ has full ternary support and $P_C \ne 0$, so $a, b > 0$).} We prove $b \le A$. For each $s \in C \subseteq S_u$, fix a mixed connector $p_s$ with $(\lambda M_{p_s})_s > 0$. Fix a right witness from $C$ to $\supp(z_u)$ (ending in $\delta \in \{1, 2\}$ applied to $z$), and reverse-sort all digits before $\delta$ to a bit word $u$ of width $L \ge 0$ followed by trits $V$ (ending in $\delta$) of width $h \ge 1$; then $y := (M_u M_V z)|_C \ne 0$. By Lemma~\ref{lem:harmonic-bootstrap}(2), fix a nonempty ternary suffix $w_0$ of width $\ell \ge 1$ and $c > 0$ with $q_C (M_v|_C) y \ge c b^m$ for all $m \ge \ell$ and $[v] \equiv [w_0] \pmod{3^\ell}$. Set the unit residue
+\[
+  J \;:=\; \bigl((2^L [w_0] + [u]) 3^h + [V]\bigr) \bmod 3^{\ell + h} \qquad (J \equiv \delta \not\equiv 0 \bmod 3).
+\]
+By Lemma~\ref{lem:preimages}(2), there is a fixed $k$ such that for all sufficiently large $m \ge \ell$, a binary word $B$ of width $m + h + k$ ending in $t$ rewrites at $R$ to $v' V R$ with $|v'| = m$ and $[v'] \equiv 2^L[w_0] + [u] \pmod{3^\ell}$. Let $u' \in \{f, t\}^L$ be the unique $L$-bit word with $3^m [u'] + [v'] \equiv [u] \pmod{2^L}$. Forward-sorting $u' v'$ produces $v u$, where $[v] = (3^m [u'] + [v'] - [u])/2^L \in [0, 3^m)$ satisfies $2^L [v] \equiv 2^L [w_0] \pmod{3^\ell}$, hence $[v] \equiv [w_0] \pmod{3^\ell}$. Pick $s = s(m) \in C$ maximizing $(M_v|_C y)_s \ge c b^m / \sum_{t \in C} q_{C,t}$. Now apply the Lemma~\ref{lem:preimages}(2) modification to $B$ alone with prescribed head $H = N(L p_s u')$ to obtain $B_{\mathrm{mod}}$ of width $m + h + k + 2r$ ($r \le 2$) making $N(L p_s u' B_{\mathrm{mod}})$ a unit while preserving $B_{\mathrm{mod}} R \to^* v' V R$. Forward rewriting $p_s u' B_{\mathrm{mod}} R \to^* p_s v u V R$ gives $\lambda M_{p_s u' B_{\mathrm{mod}}} z \ge c' b^m$ with $c' > 0$ independent of $m$. Reverse-sorting $p_s u' B_{\mathrm{mod}}$ to bit-first $W_{\mathrm{bit}} V_{\mathrm{trit}}$ leaves $|V_{\mathrm{trit}}| \le \max_{t \in C} |p_t| = O(1)$; if $V_{\mathrm{trit}}$ is nonempty, it ends in a unit trit (as $N(L W_{\mathrm{bit}} V_{\mathrm{trit}})$ is a unit), so Lemma~\ref{lem:preimages}(1) replaces it at $O(1)$ bit cost by a binary preimage preserving unit incoming value. The resulting unit binary word has width $m + O(1)$ and score $\ge c' b^m$, proving $b \le A$. By Lemma~\ref{lem:harmonic-bootstrap}(2), $\|M_V|_C\|_1 \le K_C b^m$, so its $\theta_0$-moment rate is $\le b^{\theta_0} \le Z$.
+
+\emph{Case 3 ($P_C = 0$, zero binary diagonal blocks on $C$).} Proceed by reverse topological induction on the DAG of SCCs in $S_u$. For every $s_2 \in C$ there are a mixed word $w$ and $\delta \in \{1, 2\}$ with $(M_w M_\delta z)_{s_2} > 0$. From $f2 \to 1f$, $t1 \to 2f$, and $fR \to R$ we have $M_1 z \le F M_2 z$ and $M_2 z \le T M_1 z$. Substituting for $M_\delta z$ inserts a bit while keeping a unit trit at the right; reverse-sorting places a bit $e$ first, yielding a live exit $e : s_2 \to q$ with $(B_e)_{s_2 q} > 0$ and $q \in S_u$ strictly downstream of $C$ (in particular, no sink SCC of $S_u$ can fall in Case~3). For any $s_1, s_2 \in C$ and $m$-trit word $V$,
+\[
+  (M_V|_C)_{s_1 s_2} (B_e)_{s_2 q} \;\le\; (M_V B_e)_{s_1 q} \;\le\; (B_{e'} M_{V'})_{s_1 q} \;=\; \sum_r (B_{e'})_{s_1 r} (M_{V'})_{rq},
+\]
+where reverse-sorting $V e$ to $e' V'$ satisfies $[V'] = (2[V] + e) \bmod 3^m$. Since $(B_{e'})|_C = 0$, every contributing $r$ and subsequent $V'$-path to $q$ stays in the strict descendant graph $\desc(C) \subseteq S_u$. Using $(\sum x_r)^{\theta_0} \le \sum x_r^{\theta_0}$ and the fact that $[V] \mapsto (2[V]+e) \bmod 3^m$ bijects $\{0, 1, 2\}^m$, the $\theta_0$-moment rate on $C$ is at most that on $\desc(C)$.
+
+For a union of strongly connected components, take the restriction to their induced graph and the maximum-entry norm. Suppose each diagonal component product of independent random digits has a moment of order $0 < \theta_0 \le 1$ with exponential rate at most $Z$. Fix $R > Z$, with $R > 0$. Finiteness of the graph and the definition of the limsup give one constant $K_R$ for which the expected $\theta_0$-power of each diagonal product norm of length $\ell$ is at most $K_R R^\ell$, including $\ell = 0$. Expand a product entry along its component chain, specifying the times and endpoints of the $k$ transitions between components. The component graph is acyclic, so $k \le N - 1$. There are finitely many choices of components and endpoints and at most $(m + 1)^k$ choices of transition times in a product of length $m$. Subadditivity of the $\theta_0$-power lets us sum the moments of these terms. The diagonal segments depend on disjoint digit blocks, so their moments multiply. The transition weights are bounded, and the total diagonal length is $m - k$. Each term is therefore at most a constant depending on $R$ and the graph times $R^m$. The maximum over entries is bounded after taking the power by the sum over their finitely many values. Taking $m$-th roots and then $R \downarrow Z$ proves the bound, including $Z = 0$. In the exit argument of Case~3 every remaining path starts downstream of the component it left and ends at the live state $q$, so all its states lie in the downstream live restriction $\desc(C) \subseteq S_u$. This closes the reverse topological induction in Case~3 and bounds $\limsup_{m\to\infty} \mathbb{E}[(\lambda M_V z_u)^{\theta_0}]^{1/m}$ by $Z$.
+\end{proof}
+
+\begin{lemma}[Elimination of Exponential Unit Growth: $A \le 1$]\label{lem:A-le-1}
+The binary unit growth rate of Lemma~\ref{lem:ternary-moment} satisfies $A \le 1$.
+\end{lemma}
+
+\begin{proof}
+Lift the binary matrices to the state space $\{1, \dots, N\} \times (\mathbb{Z}/3\mathbb{Z})$ by transitions $(s, r) \to (t, (2r+e) \bmod 3)$ of weight $(B_e)_{st}$, starting with the row $\lambda$ on residue $1$ and putting the column $z$ on accepting residues $1, 2$. For a fixed bit word $w$ the residue is determined at each position, so the resulting scalar is exactly $\lambda M_w z$ when the final residue is a unit and is zero otherwise. Trimming to states on positive start-to-accept paths preserves every such scalar. Let $J$ be the largest joint spectral radius $\JSR(B_0|_D, B_1|_D)$ over the diagonal SCCs $D$ of the lifted trim, with $J = 0$ for an empty trim. For any positive $R > J$, all length-$\ell$ diagonal product entries are bounded uniformly in the word by $K_R R^\ell$. The same component-chain expansion, now bounding each term deterministically, gives a polynomial in $m$ times $R^m$ for the largest accepted scalar, hence $A \le J$. If $J > 0$, choose a component $D$ attaining it and a sequence of words whose largest entries have root limit $J$. Pass to a subsequence with the same two endpoint states. Trimming supplies a fixed positive access path to the first and a fixed positive exit path from the second to acceptance. Inserting the chosen words between these paths gives unit words, increases width by a fixed constant, and multiplies the entry by a fixed positive factor in a lower bound for the accepted scalar. Thus $A \ge J$. When $J = 0$, the upper bound and nonnegativity already give $A = J = 0$.
+
+Suppose for contradiction that $A > 1$. Among lifted SCCs $D$ attaining $\JSR(D) = A$, choose one whose projection into $\{1, \dots, N\}$ lies in an upstream-minimal full-digit SCC $C$ (every lifted SCC projects into a single full-digit SCC). Necessarily $P_C \ne 0$.
+
+\emph{Case 1 ($C$ misses some ternary word $v_0$ of length $l_0 \ge 1$).} Let $R_- < A$ be the maximum bit JSR over all live lifted SCCs projecting to strict full-digit predecessors of $C$ ($0$ if none), and pick $R_- < \beta' < \beta < \gamma < A$ with $\beta > 0$. Arbitrarily long bit products on $D$ achieve entry $\ge \gamma^n$; taking repeated ordered endpoints and appending a fixed positive lifted return path yields a nonempty bit word $w$ of width $h \ge 1$ with diagonal weight $W > \beta^h$ at some $(s_0, r) \in D$. Fix lifted bit connectors $p$ from start to $(s_0, r)$ and $q$ from $(s_0, r)$ to accept. For $t \ge 0$, with $x := [w]/(2^h - 1) \in [0, 1]$,
+\[
+  N(L p w^t) \;=\; 2^{ht}(N(Lp) + x) - x.
+\]
+Since $N(Lp) + x \ge 1$ and $h \log_3 2 \notin \mathbb{Q}$, the fractional part $\{\log_3 N(L p w^t)\}$ enters the nonempty open interval $\bigl(\log_3(1 + [v_0]/3^{l_0}),\; \log_3(1 + ([v_0]+1)/3^{l_0})\bigr) \subset (0, \log_3 2)$ for arbitrarily large $t$. Pick such a large $t$: then $N(L p w^t)$ has base-$3$ spelling starting with leading digit~$1$ followed by $v_0$, i.e., $N(L p w^t) = N(L v)$ for a ternary word $v$ of width $\ell \ge l_0$ beginning with $v_0$. Left normalization gives $L v \to^* L p w^t$, hence $(\lambda M_v)_{s_0} \ge (\lambda M_p)_{s_0} W^t > 0$, $N(Lv) \equiv r \pmod 3$, and $(M_v)|_C = 0$.
+
+Let $k \ge 1$ be the order of the bijection $X \mapsto (2^h X + [w]) \bmod 3^\ell$. For every $n \ge 1$, reverse-sorting $v w^{kn}$ yields $u_n v$ with the same suffix $v$ and $|u_n| = h k n$. Since $(M_v)|_C = 0$ and no successor of $C$ can reach $s_0 \in C$,
+\[
+  (\lambda M_v)_{s_0} W^{kn} (M_q z)_{s_0} \;\le\; (\lambda M_{u_n} M_v)_{s_0} (M_q z)_{s_0} \;=\; \sum_{s \text{ strictly before } C} (\lambda M_{u_n})_s (M_v)_{s s_0} (M_q z)_{s_0}.
+\]
+For every nonzero summand $s$, we have $(M_v M_q z)_s > 0$. Reverse-sort the fixed word $v q$ to $q' v'$ ($|v'| = \ell \ge 1$): then $N(L u_n q' v') = N(L v w^{kn} q)$ is accepted (a unit), so $v'$ ends in a unit trit. Lemma~\ref{lem:preimages}(1) replaces $v'$ after head $N(L u_n q')$ by a binary word $B_{\mathrm{rep}}$ making $N(L u_n q' B_{\mathrm{rep}})$ a unit with $(M_{q' B_{\mathrm{rep}}} z)_s \ge (M_v M_q z)_s > 0$. Hence $(s, N(L u_n) \bmod 3)$ and every state on every contributing path of $u_n$ to it are live and project strictly upstream of $C$. Chain expansion bounds the right-hand side by $O((\beta')^{hkn})$, contradicting $W > \beta^h > (\beta')^h$.
+
+\emph{Case 2 ($C$ has full ternary support).} Since $P_C \ne 0$ and $Q_C \ne 0$ share the strictly positive eigenvector $v_C$ (Lemma~\ref{lem:harmonic-bootstrap}(1)), we have $a = \rho(P_C) > 0$ and $b = \rho(Q_C) > 0$. By Lemma~\ref{lem:harmonic-bootstrap}(2), every $n$-bit entry on $C$ is $\le K a^n$, so $A \le a$. The lifted mean $\tilde P = (\tilde B_0 + \tilde B_1)/2$ on $C \times (\mathbb{Z}/3\mathbb{Z})$ has strictly positive left and right eigenvectors $q_C \otimes \mathbf{1}$ and $v_C \otimes \mathbf{1}$ of eigenvalue $a$ (each bit permutes $\mathbb{Z}/3\mathbb{Z}$), hence isolated SCCs. Since every state communicating with a live state in $C \times (\mathbb{Z}/3\mathbb{Z})$ is live, $D$ is an entire isolated SCC of $\tilde P$. Fixing $d \in D$ and its lifted access and exit words, periodic Perron--Frobenius gives $(\tilde P_D^n)_{dd} \ge c a^n$ for all large multiples $n$ of the period of $\tilde P_D$. Since each individual word has entry $\le K a^n$, at least $\frac{c}{2K} 2^n$ distinct $n$-bit words have entry $\ge (c/2) a^n$; wrapping with fixed access and exit words yields at least $c_1 2^n$ distinct accepted unit binary words $w$ of common width $N_0 = n + O(1)$ with $\lambda M_w z \ge c_2 a^n$. For each such $w$, let $M = N(Lw)$; if its leading base-$3$ digit is~$1$, set $w' = w$ ($M' = M$), and if it is~$2$, set $w' = w f$ ($M' = 2M$, leading base-$3$ digit~$1$, score weakly increased by $fR \to R$). Write $M'$ with its leading~$1$ as $L V \delta$ ($\delta \in \{1, 2\}$ since $3 \nmid M'$). Left normalization gives $\lambda M_V z_u \ge \lambda M_V M_\delta z \ge \lambda M_{w'} z \ge c_2 a^n$. Each $V$ has at most $4$ preimages (choice of $\delta$ and doubling), and $m = |V| = n \log_3 2 + O(1)$ takes at most $3$ values per $n$. Picking the most populated width $m(n)$ gives at least $c_4 3^{m(n)}$ words $V$ of width $m(n)$ with $\lambda M_V z_u \ge c_2 a^n$, so the $\theta_0$-moment rate per trit is at least $a^{\theta_0 \log_2 3}$. Lemma~\ref{lem:ternary-moment} yields $a^{\theta_0 \log_2 3} \le A^{\theta_0}$, hence $a^{\log_2 3} \le A \le a$, impossible for $a \ge A > 1$.
+\end{proof}
+
+\begin{proposition}[Polynomial Bound on $S_u$]\label{prop:poly}
+For every $s_1, s_2 \in S_u$ and every mixed word $W \in \Sigma_D^*$, $(M_W)_{s_1 s_2} = O((1 + |W|)^{3N-1})$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:A-le-1}, every live lifted bit SCC $D$ has $\JSR(D) \le 1$. Closing any entry $(M_w|_D)_{uv}$ by a fixed positive return path $r_{vu}$ inside $D$ gives diagonal weight $(M_{w r_{vu}}|_D)_{uu} \le 1$ (otherwise repeating $w r_{vu}$ gives $\JSR(D) > 1$), so $(M_w|_D)_{uv} \le 1/(M_{r_{vu}}|_D)_{vu}$ uniformly in $w$ (taking empty return for a loop-free singleton). Expanding any lifted word along its component chain (at most $3N - 1$ inter-SCC transitions) bounds $\lambda M_w z = O((1+|w|)^{3N-1})$ for all unit binary words $w$.
+
+For any $s_1, s_2 \in S_u$, fix mixed connectors $p$ from $\supp(\lambda)$ to $s_1$ and $q$ from $s_2$ to $\supp(M_\delta z)$ ($\delta \in \{1, 2\}$), so $c := (\lambda M_p)_{s_1} (M_q M_\delta z)_{s_2} > 0$. For any $W \in \Sigma_D^*$, reverse-sort $p W q$ to bit-first $U_1 V'$ leaving $\delta$ at the right ($V := V'\delta$, $|V| \le |p| + |q| + |W| + 1$). Applying Lemma~\ref{lem:preimages}(1) to $V$ after head $N(LU_1)$ produces a binary word $B$ of width $\le 6|V|$ making $N(L U_1 B)$ a unit and
+\[
+  c\,(M_W)_{s_1 s_2} \;\le\; \lambda M_{U_1 B} z \;=\; O\bigl((1 + |U_1 B|)^{3N-1}\bigr) \;=\; O\bigl((1 + |W|)^{3N-1}\bigr). \qedhere
+\]
+\end{proof}
+
+\begin{corsec}[Uniform SCC Boundedness]\label{cor:scc-bounded}
+On every full-digit SCC $C \subseteq S_u$, the five-digit product semigroup $\{M_W|_C : W \in \Sigma_D^*\}$ is uniformly bounded (entrywise $\le K_C$).
+\end{corsec}
+
+\begin{proof}
+For any full-digit SCC $C \subseteq S_u$ and $s_1, s_2 \in C$, fix a positive return word $r_{s_2 s_1}$ from $s_2$ to $s_1$ inside $C$ (taking $r_{s_1 s_1} = \varepsilon$ when $s_1 = s_2$), with $c_0 := (M_{r_{s_2 s_1}}|_C)_{s_2 s_1} > 0$. For every mixed word $W \in \Sigma_D^*$ and every $k \ge 1$, Proposition~\ref{prop:poly} gives
+\[
+  \bigl(c_0 (M_W|_C)_{s_1 s_2}\bigr)^k \;\le\; \bigl(M_{(W r_{s_2 s_1})^k}|_C\bigr)_{s_1 s_1} \;=\; O\Bigl(\bigl(1 + k(|W|+|r_{s_2 s_1}|)\bigr)^{3N-1}\Bigr),
+\]
+which forces $c_0 (M_W|_C)_{s_1 s_2} \le 1$, hence $(M_W|_C)_{s_1 s_2} \le 1/c_0$ uniformly in $W$.
+\end{proof}
+
+\section{Exact Carries, Spectral Dichotomy, Corridor Exactness, and Regular Periodicity}\label{sec:corridors}
+
+\begin{lemma}[Dichotomy, Joint Perron Structure, and Exact Normalization on Critical SCCs]\label{lem:dichotomy}
+On every full-digit SCC $C \subseteq S_u$, $\rho(U_C) = (1-\theta)\rho(P_C) + \theta\rho(Q_C) \le 1$, yielding the exhaustive dichotomy:
+\begin{itemize}
+  \item \emph{Critical:} $\rho(U_C) = 1 \iff \rho(P_C) = \rho(Q_C) = 1$;
+  \item \emph{Blend-subcritical:} $\rho(U_C) < 1$ (equivalently $\min(\rho(P_C), \rho(Q_C)) < 1$).
+\end{itemize}
+On every critical SCC $C \subseteq S_u$: all six middle carries hold with exact equality; the strictly positive common Perron vectors $q_C, v_C > 0$ ($q_C v_C = 1$) satisfy $q_C P_C = q_C Q_C = q_C$ and $P_C v_C = Q_C v_C = v_C$; the Ces\`aro projectors $\Pi_{P_C}, \Pi_{Q_C}, \Pi_{U_C}$ satisfy $\Pi_{P_C} \Pi_{Q_C} = \Pi_{U_C} = v_C q_C$; and for every mixed digit word $w \in \Sigma_D^*$, $q_C (M_w|_C) v_C = 1$.
+\end{lemma}
+
+\begin{proof}
+By Corollary~\ref{cor:scc-bounded}, $\{M_W|_C\}$ is uniformly bounded ($\le K_C$), so $\rho(P_C), \rho(Q_C) \le 1$. If $U_C = 0$, then $\rho(U_C) = \rho(P_C) = \rho(Q_C) = 0 < 1$. Otherwise Lemma~\ref{lem:harmonic-bootstrap}(1) gives exact carries and common Perron vectors $q_C, v_C > 0$ with $\rho(U_C) = (1-\theta)\rho(P_C) + \theta\rho(Q_C)$, proving the dichotomy.
+
+When $\rho(U_C) = 1$, $P_C$ and $Q_C$ are power-bounded commuting matrices sharing $q_C, v_C > 0$ of eigenvalue $1$, so their Ces\`aro projectors $\Pi_{P_C} = \lim_{n\to\infty} \frac{1}{n}\sum_{k<n} P_C^k$ and $\Pi_{Q_C}$ commute and satisfy $\im(\Pi_{P_C}\Pi_{Q_C}) = \ker(I - P_C) \cap \ker(I - Q_C) = \ker(I - U_C) = \mathbb{R} v_C$ (since $U_C$ is irreducible with $\rho(U_C) = 1$ and $v_C, q_C > 0$); likewise $\ker(I - U_C^T) = \mathbb{R} q_C^T$, so $\Pi_{P_C}\Pi_{Q_C} = \Pi_{U_C} = v_C q_C$.
+
+To prove $q_C (M_w|_C) v_C = 1$ for any nonempty word $w$ of radix pattern $\pi$ (with $D = \prod r_t$ equally likely words of pattern $\pi$), draw $k$ independent uniform blocks $W_1, \dots, W_k$ of pattern $\pi$, and put $X := q_C (M_{W_1 \cdots W_k}|_C) v_C$. Then $0 \le X \le K$ (uniformly in $k$ by Corollary~\ref{cor:scc-bounded}) and $\mathbb{E}[X] = q_C S_0^k v_C = 1$ (since the single-block mean $S_0$ is a product of $P_C, Q_C$). Letting $H := \frac{1}{k}\sum_{t=1}^k \mathbf{1}_{W_t = w}$, conditioning on $W_t = w$ gives $\mathbb{E}[X \mid W_t = w] = q_C (M_w|_C) v_C$, hence $\Cov(X, H) = \frac{1}{D}(q_C (M_w|_C) v_C - 1)$. Since $\Var(H) = \frac{D-1}{k D^2}$ and $\Var(X) \le \mathbb{E}[X^2] - 1 \le K - 1$, Cauchy--Schwarz gives
+\[
+  \bigl|q_C (M_w|_C) v_C - 1\bigr| \;\le\; \sqrt{\frac{(K - 1)(D - 1)}{k}} \;\longrightarrow\; 0 \qquad (k \to \infty).
+\]
+The empty word has $q_C v_C = 1$. In particular $q_C (T_C^a C_C^b) v_C = 1$ for all $a, b \ge 0$, so $q_C \Pi_{T_C} \Pi_{C_C} v_C = 1$.
+\end{proof}
+
+\begin{lemma}[Corridor Exactness via Balanced Pairing]\label{lem:corridor}
+Let $A, B \subseteq S_u$ be two critical SCCs with a digit path from $A$ to $B$ such that every intermediate SCC on every path from $A$ to $B$ is blend-subcritical. Let $E$ be the set of all states outside $A \cup B$ that lie on a path from $A$ to $B$, so the induced subgraph $V_{AB} = A \oplus E \oplus B$ has $\rho(U_E) < 1$ and preserves all digit products between states of $V_{AB}$. Then all six middle carries hold with exact equality on the entire corridor $V_{AB}$.
+\end{lemma}
+
+\begin{proof}
+Set $U = \tfrac{1}{2}(P + Q)$ and $V = \tfrac{1}{4}(P + 3Q)$ on $V_{AB}$; then $24[U, V] = 6[P, Q] = \sum_{\text{6 rules}} (M_b M_d - M_{d'} M_{b'}) \ge 0$ entrywise. Define the nonnegative row $r := (q_A,\; \ell,\; 0)$ and column $c := (0,\; g,\; v_B)^T$ on $A \oplus E \oplus B$, where $\ell := q_A U_{AE} (I - U_E)^{-1}$ and $g := (I - U_E)^{-1} U_{EB} v_B$. Because every state of $E$ is reachable from $A$ and reaches $B$ in $V_{AB}$, we have $\ell > 0$ and $g > 0$, so $r$ is strictly positive on $A \oplus E$ and $c$ is strictly positive on $E \oplus B$.
+
+Check the block-upper-triangular identities $r U = r + a$ where $a := (0, 0, a_B)$, $a_B := q_A U_{AB} + \ell U_{EB}$, and $U c = c + b$ where $b := (b_A, 0, 0)^T$, $b_A := U_{AB} v_B + U_{AE} g$. Then $r b = r U c - r c = a c$, while $V_B v_B = v_B$ gives $a V c = a_B V_B v_B = a_B v_B = a c$ and $q_A V_A = q_A$ gives $r V b = q_A V_A b_A = q_A b_A = r b$. Therefore
+\[
+  r(U V - V U)c \;=\; (r + a) V c - r V(c + b) \;=\; r V c + a c - r V c - r b \;=\; 0.
+\]
+Since $[U, V] \ge 0$ entrywise, this vanishes on all of $(A \oplus E) \times (E \oplus B)$. Because $V_{AB} = A \oplus E \oplus B$ is block upper triangular (no path leaves a component and returns upstream), the lower-triangular blocks $(E, A)$, $(B, A)$, and $(B, E)$ of $[U, V]$ vanish identically; on $(A, A)$ and $(B, B)$ exactness already holds by Lemma~\ref{lem:dichotomy}. Hence $[U, V] = 0$ on all of $V_{AB}$, forcing all six nonnegative carry defects to vanish identically on $V_{AB}$.
+\end{proof}
+
+\begin{lemma}[Harmonic Mean Slopes on an Exact Corridor]\label{lem:harmonic}
+On any exact corridor $V_{AB} = A \oplus E \oplus B$ as in Lemma~\ref{lem:corridor}, define $g := (I - U_E)^{-1} U_{EB} v_B$, $\ell := q_A U_{AE} (I - U_E)^{-1}$, $d_S := S_{AB} v_B + S_{AE} g$, and $h_S(A, B) := q_A d_S$ for $S \in \{P, Q\}$. Then:
+\begin{enumerate}
+  \item $(g, v_B)^T$ is stationary for both $P$ and $Q$ on $E \oplus B$ (so $(S^m)_{EB} v_B \le g$), $(q_A, \ell)$ is stationary for both $P$ and $Q$ on $A \oplus E$ (so $q_A (S^m)_{AE} \le \ell$), and $h_S(A, B) = (q_A S_{AB} + \ell S_{EB}) v_B \ge 0$ with $h_U(A, B) := (1-\theta) h_P(A, B) + \theta h_Q(A, B) > 0$.
+  \item Coordinatewise on $A$, with constants independent of $m$,
+  \[
+    (P^m)_{AB} v_B \;=\; m\, h_P(A, B)\, v_A + O(1), \qquad (Q^m)_{AB} v_B \;=\; m\, h_Q(A, B)\, v_A + O(1).
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+On $E \oplus B$, $(g, v_B)^T$ is the unique $U$-stationary extension of $v_B$ since $\rho(U_E) < 1$; exact commutation $US = SU$ on $V_{AB}$ (Lemma~\ref{lem:corridor}) and $S_B v_B = v_B$ force $S(g, v_B)^T = (g, v_B)^T$ for $S \in \{P, Q\}$, hence $(S^m)_{EB} v_B \le g$ by nonnegativity. Dually, $(q_A, \ell)$ is the unique $U$-stationary extension of $q_A$ on $A \oplus E$, hence $S$-stationary too, giving $q_A (S^m)_{AE} \le \ell$, $(S^m)_{AE} g = O(1)$, and $q_A S_{AE} g = \ell(I - S_E) g = \ell S_{EB} v_B$, so $h_S(A, B) = (q_A S_{AB} + \ell S_{EB}) v_B$. Since $q_A, v_B, \ell, g > 0$ and $A$ reaches $B$, $h_U(A, B) = q_A U_{AB} v_B + \ell U_{EB} v_B > 0$.
+
+Put $u := (0, g, v_B)^T$ on $A \oplus E \oplus B$; then $S u = u + (d_S, 0, 0)^T$. Commutation $PQ = QP$ gives $(I - Q_A) d_P = (I - P_A) d_Q$, so $\Pi_{P_A} d_P$ is fixed by both $P_A$ and $Q_A$, hence by irreducible $U_A$, forcing $\Pi_{P_A} d_P = (q_A d_P) v_A = h_P(A, B) v_A$. Because $P_A$ is power-bounded (Corollary~\ref{cor:scc-bounded}), eigenvalue~$1$ is semisimple and $\sum_{k<m} P_A^k (I - \Pi_{P_A}) d_P = O(1)$ (even in the presence of peripheral eigenvalues $|\mu| = 1, \mu \ne 1$). Thus $P^m u = m h_P(A, B) (v_A, 0, 0)^T + O(1)$, and subtracting $(P^m)_{AE} g = O(1)$ gives $(P^m)_{AB} v_B = m h_P(A, B) v_A + O(1)$. The identical argument with $P, Q$ swapped yields $(Q^m)_{AB} v_B = m h_Q(A, B) v_A + O(1)$.
+\end{proof}
+
+\begin{lemma}[Eventual Periodicity of Polylogarithmic Simultaneously $2$- and $3$-Regular Real Sequences]\label{lem:regular}
+Let $(a(x))_{x \ge 0}$ be a real-valued sequence that is both $(\mathbb{R}, 2)$-regular and $(\mathbb{R}, 3)$-regular (its $2$-kernel $\{a(2^k x + r) : k \ge 0,\; 0 \le r < 2^k\}$ and $3$-kernel $\{a(3^k x + r) : k \ge 0,\; 0 \le r < 3^k\}$ each span a finite-dimensional real vector space) and satisfies $|a(x)| = O((\log(2 + x))^D)$ for some $D \ge 0$. Then $(a(x))_{x \ge 0}$ is eventually periodic.
+\end{lemma}
+
+\begin{proof}
+Because $2$ and $3$ are multiplicatively independent, Bell~\cite[Theorem~1.4, p.~3]{Bel06} (which holds over any commutative ring, in particular $\mathbb{R}$) implies that $F(z) = \sum_{x \ge 0} a(x) z^x$ is a rational function over $\mathbb{R}$. By partial fractions, there exist $E \ge 0$, distinct nonzero $\lambda_1, \dots, \lambda_M \in \mathbb{C}$, and nonzero polynomials $P_1, \dots, P_M \in \mathbb{C}[x]$ such that $a(x) = \sum_{s=1}^M P_s(x) \lambda_s^x$ for all $x \ge E$. Every arithmetic subsequence $a(m y + r)$ ($m = 2^k$) lies in the finite-dimensional $2$-kernel span, so its reciprocal poles belong to a single finite set $\Lambda \subset \mathbb{C}^\times$ (the union of reciprocal poles of a finite basis of the $2$-kernel).
+
+Fix any $\lambda \in \{\lambda_1, \dots, \lambda_M\}$ and any $m = 2^k$. Group all $\lambda_s$ sharing the same value $\mu := \lambda^m$, and among those in this group let $d_{\max}$ be the maximal degree of $P_s$, with leading coefficients $c_s \ne 0$. In $a(m y + r) = \sum_s P_s(m y + r) \lambda_s^r (\lambda_s^m)^y$, the coefficient of $y^{d_{\max}} \mu^y$ is $m^{d_{\max}} \sum_{\lambda_s^m = \mu,\, \deg P_s = d_{\max}} c_s \lambda_s^r$. Because $z^m = \mu$ has at most $m$ distinct solutions, the participating $\lambda_s$ are at most $m$ distinct nonzero complex numbers; since the Vandermonde matrix $(\lambda_s^r)_{s;\, 0 \le r < m}$ of the at most $m$ distinct $\lambda_s$ has full rank, this sum is nonzero for at least one residue $r \in \{0, \dots, m-1\}$. Hence $\mu = \lambda^{2^k} \in \Lambda$ for every $k \ge 0$. Since $\Lambda$ is finite, $\lambda^{2^{k_1}} = \lambda^{2^{k_2}}$ for some $k_1 < k_2$, so every $\lambda_s$ is a root of unity. Choosing a common period $K_0 \ge 1$ with $\lambda_s^{K_0} = 1$ for all $s$, each residue subsequence $y \mapsto a(K_0 y + r)$ ($y$ large) is a polynomial in $y$. Polylogarithmic growth $|a(x)| = O((\log(2+x))^D)$ forces every such polynomial to have degree~$0$, so $a(x)$ is eventually periodic with period $K_0$.
+\end{proof}
+
+\section{Left-Boundary Common-Prefix \texorpdfstring{$\log_2 3$}{log2 3} Inequality}\label{sec:left}
+
+\begin{lemma}[Exact Covering Rewrite]\label{lem:covering}
+Let $\pi \in \{2, 3\}^r$ be a mixed radix pattern with $a$ binary and $b$ ternary places, $D = 2^a 3^b$, and let $n \ge 1$, $k = \lfloor n \log_2 3 \rfloor \ge a$. Then for every integer $N \in [D 3^n, 2 D 2^k)$, the unique mixed word with pattern $\pi$ followed by $n$ trits representing $N$ forward-rewrites (via middle and $L$-rules only) to the unique mixed word with pattern $\pi$ followed by $k$ bits representing $N$.
+\end{lemma}
+
+\begin{proof}
+Start from $L w_{\mathrm{src}}$ (pattern $\pi$ followed by $n$ trits, value $N$). Forward-sort all $b + n$ trits left of the $a$ bits. The leftmost $n$ trits now hold $\lfloor N / D \rfloor \in [3^n, 2^{k+1}-1] \subset [2^k, 2^{k+1})$, so converting precisely those leftmost $n$ trits at $L$ (carrying each trit left across preceding bits and firing the matching $L$-rule, leaving the remaining $b$ trits and $a$ bits untouched) replaces them by $k$ bits while preserving the value $N$. The pattern is now $k$ bits, $b$ trits, $a$ bits. Each of the $b$ retained trits currently has $k$ bits before it, whereas its target position in $\pi$ has at most $a \le k$ bits before it (nondecreasing across the $b$ trits). Moving the $b$ trits in order left across the required number of bits (using only forward middle rules, never crossing trits) yields pattern $\pi$ followed by $k$ bits with the exact same value $N$; uniqueness of representation identifies the target word.
+\end{proof}
+
+\begin{proposition}[First-Layer Inequality with Common Positive Weights]\label{prop:left-layer}
+Let $B \subseteq S_u$ be a critical SCC such that every proper critical ancestor $A$ of $B$ in $S_u$ has no critical ancestor of its own in $S_u$ (i.e., $B$ is a second critical SCC). For each such $A$, let $h_P(A, B), h_Q(A, B)$ be the harmonic corridor mean rates of Lemma~\ref{lem:harmonic}, and let $\alpha_A(\lambda) := \lim_{s \to \infty} (\lambda U^s)|_A v_A > 0$. Then
+\[
+  \sum_A \alpha_A(\lambda)\, h_Q(A, B) \;\ge\; (\log_2 3) \sum_A \alpha_A(\lambda)\, h_P(A, B).
+\]
+\end{proposition}
+
+\begin{proof}
+Restrict to the path-closed subgraph of ancestors of $B$ in $S_u$ (preserving all paths from $\supp(\lambda)$ to $B$ and to every $A$). Let $v$ be the vector supported on $B$ with $v|_B = v_B$. Partition the vertices into: (i)~noncritical states not reachable from any $A$; (ii)~the first critical SCCs $A$; (iii)~noncritical strict successors of at least one $A$ (each lying inside some exact corridor $A \oplus E_{AB} \oplus B$ by Lemma~\ref{lem:corridor}); and (iv)~$B$.
+
+Set $r = \lceil (\ln(n+2))^2 \rceil$, $k = \lfloor n \log_2 3 \rfloor$, and $\varepsilon_n := 3^n/2^k - 1 \ge 0$; choose an unbounded sequence of $n$ with $\varepsilon_n \to 0$ (by irrationality of $\log_2 3$). Eventually $r \le k$. For each pattern $\pi \in \{2, 3\}^r$ (product $D$), averaging the covering inequality of Lemma~\ref{lem:covering} over $N \in [D 3^n, 2 D 2^k)$, enlarging the left sum to all $D 3^n$ source words by nonnegativity, and averaging over $\pi$ with independent trit probability $\theta$ gives
+\[
+  (1 + \varepsilon_n)\, \lambda U^r Q^n v \;\ge\; \lambda U^r P^k v - L_n,
+\]
+where $L_n$ is the contribution of the omitted target words $[D 2^k, D 3^n)$: for each $\pi$, the sum of their scores divided by the number $D 2^k$ of all target words of that pattern, then averaged over $\pi$ (not a conditional mean). Let $\ell := \min(\lfloor \log_3(1/\varepsilon_n) \rfloor, \lfloor r/2 \rfloor) \to \infty$. Because the first $\ell$ target digits have radix product $\le 3^\ell \le 1/\varepsilon_n$, every omitted target word begins with $\ell$ zero digits ($f$ or $0$). Conditional on $\pi$, the probability of this all-zero prefix is $\le 2^{-\ell}$, and by Proposition~\ref{prop:poly} its matrix norm is $\le K(1+\ell)^{3N-1}$. By independence of the remaining $r - \ell$ places,
+\[
+  0 \;\le\; L_n \;\le\; K' (1 + \ell)^{3N-1} 2^{-\ell} \|U^{r-\ell} P^k v\|.
+\]
+
+Now evaluate $\lambda U^s S^m v$ for $S \in \{P, Q\}$ and $s \in [r/2, r]$, $m \in \{n, k\}$:
+\begin{itemize}
+  \item States in (i) have $\rho(U_{(\mathrm{i})}) < 1$, so their contribution is $O(\eta^s (1+m)^{3N-1}) = o(1)$ for a fixed $\eta < 1$ (since $s \ge r/2$, $\eta^s$ decays faster than every power of $n$).
+  \item On each $A$, the incoming mass $(\lambda U^s)|_A v_A$ increases only via the geometrically decaying flow from (i) and persists inside $A$ (since $U_A v_A = v_A$), converging to a strictly positive limit $\alpha_A(\lambda) > 0$ independent of $B$; and by Lemma~\ref{lem:harmonic}(2), $(S^m)_{AB} v_B = m h_S(A, B) v_A + O(1)$.
+  \item On (iii), $\lambda U^s$ is uniformly bounded (geometric sum around at most one critical SCC $A$), and $(S^m)_{(\mathrm{iii}), B} v_B$ is uniformly bounded by the harmonic continuation $g_{AB}$ on each corridor $A \oplus E_{AB} \oplus B$.
+  \item On (iv) ($B$), $(\lambda U^s)|_B = O(1 + s)$ (at most two critical SCCs on any path) and $S_B^m v_B = v_B$.
+\end{itemize}
+The four upper bounds use no positivity of the incoming mass, so they hold with $\lambda$ replaced by any coordinate row $e_x^T$ of the ancestor subgraph: $O(\eta^s (1+m)^{3N-1})$ on~(i), $O(1+m)$ on~(ii), $O(1)$ on~(iii), and $O(1+s)$ on~(iv). Taking the maximum over the finitely many $x$ gives $\|U^{s} P^k v\| = O(1 + k + s)$ for every $s \in [r/2, r]$, in particular for $s = r - \ell$. Combining all four regions yields $\lambda U^r S^m v = m \sum_A \alpha_A(\lambda) h_S(A, B) + o(m)$ and $\|U^{r-\ell} P^k v\| = O(k + r) = O(n)$, so $L_n = o(n)$ since $\ell \to \infty$. Dividing $(1+\varepsilon_n)\lambda U^r Q^n v \ge \lambda U^r P^k v - L_n$ by $n$ and letting $n \to \infty$ along the subsequence ($\varepsilon_n \to 0$, $k/n \to \log_2 3$) yields the proposition.
+\end{proof}
+
+\section{Downstream Extinction, Right Readout, and Interval Slopes}\label{sec:right}
+
+Fix a globally last critical SCC $B \subseteq S_u$ (having no proper critical descendant in $S_u$), and let $D \subseteq S_u$ be the set of strict descendants of $B$ in $S_u$. Every full-digit SCC $G \subseteq D$ is blend-subcritical ($\rho(U_G) < 1$ by Lemma~\ref{lem:dichotomy}). Write $\Pi_B := \Pi_{T_B} \Pi_{C_B}$ for the commuting product of the Ces\`aro projectors of $T_B, C_B$ on $B$ (exactness on $B$ gives $T_B C_B = C_B T_B$ and boundedness gives power-boundedness).
+
+\begin{lemma}[Elementary Dichotomy on $D$ and Uniform Binary Bound on $B \cup D$]\label{lem:bin-bd}
+\leavevmode
+\begin{enumerate}
+  \item Every SCC $G \subseteq D$ satisfies either $\rho(Q_G) < 1$ or $\|M_w|_G\|_1 \le K_G \eta_G^{|w|}$ ($\eta_G < 1$) for all binary words $w \in \{f, t\}^*$.
+  \item Every binary word $w \in \{f, t\}^*$ has uniformly bounded block $\|M_w|_{B \cup D}\|_1 \le K_{\mathrm{bin}}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) If $U_G = 0$, then $\rho(Q_G) = 0 < 1$. Otherwise Lemma~\ref{lem:harmonic-bootstrap}(1) gives exact carries and positive common Perron vectors $q_G, v_G > 0$ ($q_G v_G = 1$) with $\rho(P_G), \rho(Q_G) \le 1$. If $\rho(Q_G) = 1$, then $\rho(U_G) < 1$ forces $\lambda_G := \rho(P_G) < 1$. By Corollary~\ref{cor:scc-bounded}, $M_V|_G v_G \le K v_G$ for every ternary word $V$. Fix any $n$-bit word $w$ of offset $x$; prefixing every $k$-trit word of offset $l \in [0, 3^k)$ and reverse-sorting to bit-first gives sorted $n$-bit prefix offset $\lfloor (2^n l + x)/3^k \rfloor$, so each $n$-bit word arises at most $3^k/2^n + 1$ times. Hence
+\[
+  q_G (M_w|_G) v_G \;=\; q_G Q_G^k (M_w|_G) v_G \;\le\; K \bigl(1 + 2^n / 3^k\bigr) q_G P_G^n v_G \;=\; K \bigl(1 + 2^n / 3^k\bigr) \lambda_G^n.
+\]
+Letting $k \to \infty$ at fixed $n$ and using $q_G, v_G > 0$ yields $\|M_w|_G\|_1 = O(\lambda_G^n)$.
+
+(2) Induct on SCCs $G \subseteq D$ in topological order to bound $q_B (M_w)_{BG}$ uniformly over $w \in \{f, t\}^*$:
+\begin{itemize}
+  \item If binary products on $G$ decay exponentially, decompose at first entry into $G$ and sum the geometric tail against the bounded upstream rows.
+  \item Otherwise $\rho(Q_G) < 1$; choose $k$ so the maximum column sum $\sigma$ of $Q_G^k$ is $< 1$. Let $m_h := \max_{|w|=h} \|q_B (M_w)_{BG}\|_\infty$, attained at $(w, p)$. Prefix $w$ by all $k$-trit words $u$, average, and reverse-sort $u w$ to $w(u) u'$. Staying in $B$ during $u$ gives $q_B (M_w)_{BG} = q_B Q_B^k (M_w)_{BG} \le (q_B Q^k M_w)_G$; on the reverse-sorted upper side, $[u'] = (2^h [u] + [w]) \bmod 3^k$ permutes $\{0, 1, 2\}^k$. Paths entering $G$ during the final $k$ trits are uniformly bounded by induction and fixed $k$, while paths already in $G$ contribute at column $p$ at most $m_h \sigma$. Thus $m_h \le C_0 + \sigma m_h \implies m_h \le C_0/(1-\sigma)$.
+\end{itemize}
+For any $s \in B \cup D$, fix a mixed word $X$ with $q_B M_X \ge c_s e_s^T$ ($c_s > 0$). Reverse-sorting $X w$ to binary-first leaves a fixed number of trits, so boundedness of $q_B (M_{w'})_{B, B \cup D}$ bounds every row of $M_w|_{B \cup D}$ uniformly.
+\end{proof}
+
+\begin{remark*}
+The proof of Lemma~\ref{lem:bin-bd} uses only that $B$ is a critical SCC, that $B \cup D \subseteq S_u$ is path-convex in the digit graph with no path from $D$ to $B$, that every SCC of $D$ is blend-subcritical, and the six middle carries with Lemma~\ref{lem:harmonic-bootstrap}(1), Corollary~\ref{cor:scc-bounded}, and Lemma~\ref{lem:dichotomy}. It uses neither the global lastness of $B$ nor any $L$- or $R$-rule, so the lemma holds for every such pair $(B, D)$.
+\end{remark*}
+
+\begin{lemma}[Downstream Exponential Extinction and Ternary Readout $J$]\label{lem:extinction}
+\leavevmode
+\begin{enumerate}
+  \item There exist $K < \infty$ and $\eta < 1$ such that every digit word $w \in \Sigma_D^*$ with $r$ trits satisfies $\|M_w|_D\|_1 \le K \eta^r$. Consequently, all mixed products on $B \cup D$ are uniformly bounded.
+  \item Define $h := \Pi_B C_{BD}(I - C_D)^{-1}$ and $J := (\Pi_B, h)$ on $B \cup D$ (extended by $0$ outside $B \cup D$). For any integer $M \ge 1$ with $3 \nmid M$ and any integer $j \ge 1$ with $3^j > M - 1$, write $V_j(x)$ ($x = M - 1$) for the $j$-trit word complementary to the padded base-$3$ spelling of $x$ (each digit $d \mapsto 2 - d$, so $V_j(x)$ is nonempty and ends in $1$ or $2$). Then $g(M) := J M_{V_j(M-1)} z$ is independent of $j \ge 1$ (for $3^j > M - 1$), satisfies
+  \begin{align*}
+    g(2M) &\;\ge\; g(M) && (\text{all units } M \ge 1), \\
+    g(2M - 1) &\;\ge\; g(3M - 2) && (\text{all } M \ge 1 \text{ with } 3 \nmid (2M-1),\; \text{including } 3 \mid M),
+  \end{align*}
+  and for every $s \ge 1$, beyond a cutoff depending on $s$, $g(M)$ lies within $K' \eta^s$ (entrywise) of a periodic function modulo $K_0 3^s$ on units, with $K_0$ and $K'$ independent of $s$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) First prove exponential decay of $x_r := C^r z$ on $D$ by reverse topological induction on SCCs $G \subseteq D$. For $r \le 1$ the bound is absorbed into $K$; let $r \ge 2$ and write $r = k + s$ with $s = \lfloor r/2 \rfloor \ge 1$.
+\begin{itemize}
+  \item If $\rho(Q_G) < 1$: for each $k$-trit block $V$ of offset $u$, since $2$ generates $(\mathbb{Z}/3^r\mathbb{Z})^\times$, choose $m \ge 1$ (depending on $V$) with $-2^m \equiv 3^s u + 3^s - 1 \pmod{3^r}$. Reverse-sorting $C^r F^m$ to binary-first yields $C^r z \le C^r F^m z \le M_{w_m} M_V C^s z$ (both ends end in a unit trit, keeping the comparison on $B \cup D$). Here $w_m$ depends on $V$, so we first apply the uniform entrywise bound $\|M_{w_m}|_{B \cup D}\|_1 \le K_{\mathrm{bin}}$ of Lemma~\ref{lem:bin-bd}(2) before averaging over $V$; then Proposition~\ref{prop:poly} (applicable because $x_s = C^{s-1} M_2 z$ with $s \ge 1$ ends in a unit trit, so every contributing path lies in $S_u$) bounds $\|(Q^k)_{G, \desc(G)}\|_1 = O(\mathrm{poly}(k))$ and $\|(x_s)_G\|_1 = O(\mathrm{poly}(s))$, so averaging over $V$ bounds $(x_r)_G$ by $O(\|Q_G^k (x_s)_G\| + \mathrm{poly}(k)\|(x_s)_{\desc(G)}\|)$, both exponentially small in $r$.
+  \item If binary products decay exponentially on $G$: $TC \ge CT$ and $Tz \ge Cz$ imply $C^r z \le T^k C^s z$, giving the same decay via $T_G^k$, using Proposition~\ref{prop:poly} for $\|(x_s)_G\|_1 = O(\mathrm{poly}(s))$ and Lemma~\ref{lem:bin-bd}(2) for $(T^k)_{G, \desc(G)}$.
+\end{itemize}
+Now for any mixed word $W$ with $b$ bits, $r \ge 1$ trits, and unit offset $a$ ($3 \nmid a$), pick $m$ with $a 2^m \equiv -1 \pmod{3^r}$; reverse-sorting $W F^m$ yields $M_W z \le M_{w_m} C^r z$ (here $w_m$ has $b + m$ bits, and its offset $(a 2^m - (3^r - 1))/3^r$ is a nonnegative integer because $a 2^m \equiv -1 \pmod{3^r}$ and $a 2^m \ge 1$). For each live $\beta \in D$, fix a unit-ending witness $V_\beta$ with $(M_{V_\beta} z)_\beta > 0$; applying this to $W = w V_\beta$ bounds every $(\alpha, \beta)$ entry of $M_w|_D$ by $K \eta^r$ ($r$ being the number of trits in $w$). On $B \cup D$, any pure ternary word either stays in $B$ (bounded by Corollary~\ref{cor:scc-bounded}) or exits $B$ for the first time with $s \ge 0$ trits remaining and contributes $O(\eta^s)$ by the bound on $D$; summing over all exit positions bounds every pure ternary product on $B \cup D$ uniformly, and reverse-sorting any mixed word to binary-first then combines with Lemma~\ref{lem:bin-bd}(2) to bound all mixed products on $B \cup D$ uniformly (the reverse-sorting inequalities hold in the full model and restrict to $B \cup D$ because $B \cup D$ is path-convex: $S_u$ is path-convex and $B \cup D$ is forward-closed in $S_u$).
+
+(2) Since $C_D^r \to 0$ exponentially, $I - C_D$ is invertible and $J C = J$ on $B \cup D$, while $J C \ge 0 = J$ outside $B \cup D$, so $J C \ge J$ globally. Put $w := J T$; then $w C = J T C \ge J C T \ge J T = w$. Every coordinate in $\supp(w)$ is accessible from $B$, so paths contributing to $(w C^m)|_{B \cup D}$ stay in $B \cup D$, where $w_B = \Pi_B$ and $C_D^m \to 0$ give $(w C^m)|_{B \cup D} \to J$; monotonicity forces $J T \le J$ on $B \cup D$.
+
+For any unit $M \ge 1$ ($x = M - 1$) and any integer $j \ge 1$ with $3^j > x$, $V_j(x)$ is nonempty and ends in $1$ or $2$, so $\supp(M_{V_j(x)} z)$ is unit-coaccessible, while $\supp(JC)$ and $\supp(JT)$ are accessible from $B$; their intersection lies in $B \cup D$. Hence $(JC) M_{V_j(x)} z = J M_{V_j(x)} z$ (padding invariance of $g(M)$ for all $j \ge 1$ with $3^j > M - 1$, including $g(1) = J C z$) and $(JT) M_{V_j(x)} z \le J M_{V_j(x)} z$. For any $M \ge 1$ with $x = M - 1$ and $j \ge 1$ large enough ($3^j > 2x + 1$), the middle rules give the forward rewrites $T V_j(2x+1) \to^* V_j(x) F$ and $T V_j(2x) \to^* V_j(x) T$, hence the entrywise inequalities $T M_{V_j(2x+1)} \ge M_{V_j(x)} F$ and $T M_{V_j(2x)} \ge M_{V_j(x)} T$ (exactness is not used here). When $M$ is a unit (so $2M$ is a unit), $M_{V_j(2x+1)} z$ ends in a unit trit, and $F z \ge z$ with $J T \le J$ gives $g(2M) = J M_{V_j(2x+1)} z \ge J T M_{V_j(2x+1)} z \ge J M_{V_j(x)} F z \ge J M_{V_j(x)} z = g(M)$. Likewise, for all $M \ge 1$ with $2M - 1$ a unit (including $3 \mid M$, noting that $3M - 2 \equiv 1 \pmod 3$ is always a unit), the first upper column $M_{V_j(2x)} z$ ends in a unit trit and the last column $M_{V_j(x)} C z = M_{V_{j+1}(3x)} z$ ends in $2$ (even if $V_j(x)$ itself ends in $0$), so $T z \ge C z$ and $J T \le J$ give
+\[
+  g(2M - 1) \;=\; J M_{V_j(2x)} z \;\ge\; J T M_{V_j(2x)} z \;\ge\; J M_{V_j(x)} T z \;\ge\; J M_{V_j(x)} C z \;=\; g(3M - 2).
+\]
+
+On $B$, let $U_\iota(x)$ and $V_j(x)$ be the $\iota$-bit and $j$-trit complemented spellings of $x < \min(2^\iota, 3^j)$ (representing $-1-x$ from head $-1$). By exact carries on $B$, $C_B^j U_\iota(x) = T_B^\iota V_j(x)$; left-multiplying by $\Pi_B$ yields a well-defined bounded matrix sequence $G(x) := \Pi_B U_\iota(x) = \Pi_B V_j(x)$ satisfying $G(2x) = G(x) T_B$, $G(2x+1) = G(x) F_B$, and $G(3x+d) = G(x) (M_{2-d})_B$ ($d \in \{0, 1, 2\}$). Every entry of $G(x)$ is bounded and simultaneously $(\mathbb{R}, 2)$- and $(\mathbb{R}, 3)$-regular, hence eventually periodic with a common period $K_0$ by Lemma~\ref{lem:regular}. Splitting $V_j(M-1)$ at its last $s$ trits leaves $D$-error $O(\eta^s)$ (by part~(1)) and $B$-term $G(\lfloor (M-1)/3^s \rfloor)$ times the $B$-part of the last $s$-trit column, proving the claimed $K' \eta^s$-periodic approximation modulo $K_0 3^s$.
+\end{proof}
+
+\begin{lemma}[Unit Trajectory Convergence]\label{lem:trajectory}
+For the ternary readout $g(M)$ of Lemma~\ref{lem:extinction}(2), there exists a single limiting vector $h_*$ such that $g(M) \to h_*$ along all positive units $M \to \infty$ ($3 \nmid M$).
+\end{lemma}
+
+\begin{proof}
+Define $S(n) = n/2$ (even $n$) and $S(n) = (3n-1)/2$ (odd $n$) on positive units; Lemma~\ref{lem:extinction}(2) says $g(n) \ge g(S(n))$. We show that for any modulus $q_0 = 2^a 3^b c$ ($b \ge 1$, $\gcd(c, 6) = 1$), any two unit residue classes modulo $q_0$ are joined in both directions by an actual finite $S$-trajectory whose every integer is arbitrarily large:
+\begin{enumerate}
+  \item The initial $a$ parities are forced by the starting class modulo $2^a$.
+  \item Modulo $c$, the affine maps $E(x) = x/2$ and $O(x) = (3x-1)/2$ are permutations: $E^{-1} \circ O(x) = 3x - 1$ and $O \circ E^{-1}(x) = 3x - \tfrac{1}{2}$, whose quotient $(O \circ E^{-1}) \circ (E^{-1} \circ O)^{-1}(x) = x + \tfrac{1}{2}$ is a transitive translation modulo $c$ (transitive because $\tfrac{1}{2}$ is a unit modulo $c$; inverses on a finite set are positive powers).
+  \item Reserve a final segment $O^b$ followed by $e$ halvings $E^e$: $O(1) = 1$ and $O(x) - 1 = \tfrac{3}{2}(x - 1)$, so $O^b$ resets every integer to $1 \pmod{3^b}$, and choosing $e \in \{0, \dots, 2 \cdot 3^{b-1}-1\}$ steers $2^{-e} \bmod 3^b$ to any target unit class modulo $3^b$.
+  \item Choose the middle parity word to steer the mod-$c$ coordinate to the preimage of the target under the reserved final segment.
+  \item The full parity word of length $L$ determines a unique start modulo $2^L$ (agreeing with the start modulo $2^a$), and shifting the start by $2^L t$ shifts the endpoint by $3^{\text{\#odd}} t$, so choosing $t \bmod 2^a$ hits the target modulo $2^a$. Combining with the odd-part congruences by the Chinese remainder theorem gives an infinite progression of arbitrarily large starting integers whose entire finite trajectory stays arbitrarily large and consists of units.
+\end{enumerate}
+Comparing any two unit classes modulo $K_0 3^s$ in both directions along such arbitrarily large trajectories shows that the $K' \eta^s$-periodic approximation to $g$ oscillates by at most $2 K' \eta^s$, so $g$ oscillates by at most $4 K' \eta^s$ on a tail. Letting $s \to \infty$ gives $g(M) \to h_*$ for a single limiting vector $h_*$ along all units $M \to \infty$.
+\end{proof}
+
+\begin{proposition}[Right Readout Identification and Terminal Averages]\label{prop:readout}
+Let
+\[
+  v_C \;:=\; \lim_{n \to \infty} \frac{1}{n}\sum_{r=1}^n (C^r z)_B.
+\]
+Then $\Pi_B v_C = \gamma_B\, \Pi_B v_B$ with $\gamma_B := q_B \Pi_B v_C > 0$. Moreover, the unit-ending averaged columns
+\[
+  y_j \;:=\; \frac{1}{j^2}\sum_{a=0}^{j-1}\sum_{r=j}^{2j-1} T^a C^r z
+\]
+satisfy $T y_j \ge C y_j$, converge to $\gamma_B \Pi_B v_B$ on $B$, decay exponentially in $j$ on $D$, and grow at most polynomially on all remaining coordinates of $S_u$.
+\end{proposition}
+
+\begin{proof}
+By power-boundedness on $B \cup D$ (Lemma~\ref{lem:extinction}(1)) applied to the unit-ending column $C z$ (averaging in $r - 1$), the Ces\`aro limit $v_C = \lim_{n\to\infty}\frac{1}{n}\sum_{r=n}^{2n-1}(C^r z)_B$ exists. Let $h_*$ be the unit limit of Lemma~\ref{lem:trajectory}. For any $x \ge 1$, appending $s$ maximal digits $2$ to $V_j(x)$ ($j \ge 1$, $3^j > x$) reads $g(3^s x + 1) \to h_*$; the $D$-contribution vanishes as $s \to \infty$ and the $B$-row is $G(x)$, so averaging in $s$ yields $G(x) v_C = h_*$ for all $x \ge 1$, while $x = 0$ (using $V_s(0) = C^s$, $s \ge 1$) gives $\Pi_B v_C = g(1) \le \lim_{k\to\infty} g(2^k) = h_*$. For fixed $k, m \ge 0$, $G(2^k 3^m x) = G(x) T_B^k C_B^m$ gives $G(x) T_B^k C_B^m v_C = h_*$ for all $x \ge 1$. Averaging $G(x)$ over $0 \le x < 2^\iota 3^j$ equals $\Pi_B P_B^\iota Q_B^j$ (exact carries on $B$), and $x = 0$ changes the average by $O(2^{-\iota} 3^{-j})$. Double Ces\`aro averaging in $\iota, j$ uses $\Pi_{P_B}\Pi_{Q_B} = v_B q_B$ (Lemma~\ref{lem:dichotomy}) to give $h_* = (q_B T_B^k C_B^m v_C) \Pi_B v_B$, and averaging in $k, m$ yields $h_* = (q_B \Pi_B v_C) \Pi_B v_B$. Since $q_B \Pi_B v_B = 1$ (Lemma~\ref{lem:dichotomy}), $q_B > 0$ and $\Pi_B v_C \le h_*$ force $\Pi_B v_C = h_* = (q_B \Pi_B v_C) \Pi_B v_B$.
+
+For strict positivity $\gamma_B = q_B \Pi_B v_C > 0$: since $B \subseteq S_u$, fix a unit-ending witness $W$ with $\kappa := q_B (M_W z)_B > 0$. Averaging $l$-trit prefixes $u W$ gives reading $\ge q_B Q_B^l (M_W z)_B = \kappa$, while every $u W$ has $r = l + |W|_{\mathrm{trit}}$ trits and obeys $M_{uW} z \le M_{w_m} C^r z$ (Lemma~\ref{lem:extinction}(1)). Boundedness of $M_{w_m}$ on $B \cup D$ and decay of $(C^r z)_D$ keep $\|(C^r z)_B\|_1 \ge c_0 > 0$ uniformly for all sufficiently large $r$, so $v_C \ne 0$. Since $T^k C^r z \ge C^{k+r} z$ and $T^k$ is bounded on $B \cup D$, averaging in $r$ gives $T_B^k v_C \ge v_C$ (and $C_B v_C = v_C$), hence $\Pi_B v_C \ge v_C \ne 0$ and $\gamma_B = q_B \Pi_B v_C > 0$.
+
+Finally, $y_j$ satisfies $T y_j \ge C y_j$ (from $TC \ge CT$ and $Tz \ge Cz$), decays exponentially on $D$ uniformly in $a$ (by Lemma~\ref{lem:bin-bd}(2) and Lemma~\ref{lem:extinction}(1)), converges to $\Pi_B v_C = \gamma_B \Pi_B v_B$ on $B$ (by uniform binary boundedness on $B \cup D$), and grows polynomially on all remaining coordinates of $S_u$ (Proposition~\ref{prop:poly}).
+\end{proof}
+
+\begin{proposition}[Maximal-Run Corridor Slopes and Aggregate Right Inequality]\label{prop:right-layer}
+\leavevmode
+\begin{enumerate}
+  \item On any exact corridor $A \oplus E \oplus B$ as in Lemma~\ref{lem:corridor}, with $h_P(A, B), h_Q(A, B)$ from Lemma~\ref{lem:harmonic}, coordinatewise on $A$:
+  \[
+    (T^m)_{AB} \Pi_B v_B \;=\; m\, h_P(A, B)\, \Pi_A v_A + O(1), \qquad
+    (C^m)_{AB} \Pi_B v_B \;=\; m\, h_Q(A, B)\, \Pi_A v_A + O(1).
+  \]
+  \item Let $A \subseteq S_u$ be a critical SCC whose every proper critical descendant $B \subseteq S_u$ is globally last in $S_u$ (no intermediate critical SCC between $A$ and $B$). Then
+  \[
+    \sum_B \gamma_B\, h_P(A, B) \;\ge\; \sum_B \gamma_B\, h_Q(A, B).
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) \emph{Pure-word bound on $A \oplus E$.} Write $S_2 := P$ and $S_3 := Q$. Fix either tracked radix $b \in \{2, 3\}$ and opposite radix $c$. Induct on SCCs $G \subseteq E$ in topological order to bound $q_A (M_w)_{AG}$ uniformly over $b$-words $w$: if $\rho(S_{c, G}) < 1$, choose $j$ with max column sum of $S_{c, G}^j$ below $1$, prefix a maximizing $b$-word by all $j$-digit $c$-words, use exact sorting (opposite-radix offset permutes modulo $c^j$), and absorb; if $\rho(S_{c, G}) = 1$, then $\rho(S_{b, G}) < 1$ and the offset-counting argument of Lemma~\ref{lem:bin-bd}(1) gives exponential $b$-decay on $G$ (both sorting directions are exact on $A \oplus E$). Positivity of $q_A$ bounds $\|(M_w)_{AE}\|_1 = O(1)$ uniformly for all pure binary and all pure ternary words $w$.
+
+\emph{Maximal-run slopes.} On $A \oplus E \oplus B$, let $e = e_1(T) e_1(C)$ be the product of the spectral projectors onto the generalized $1$-eigenspaces of the commuting matrices $T, C$ (polynomials in $T, C$, hence block upper triangular with diagonal restrictions $e_A = \Pi_A, e_B = \Pi_B$). On $\im(e)$, $T_e$ and $C_e$ are unipotent, hence invertible with polynomial positive and negative powers. For the complemented spellings $U_\iota(x), V_j(x)$ of Lemma~\ref{lem:extinction}(2) ($x < \min(2^\iota, 3^j)$), exact carries on $A \oplus E \oplus B$ give $C^j U_\iota(x) = T^\iota V_j(x)$, so $H(x) := T_e^{-\iota} e U_\iota(x) = C_e^{-j} e V_j(x)$ is independent of padding, satisfies $H(2x+b) = T_e^{-1} H(x) M_{\bar b}$ and $H(3x+d) = C_e^{-1} H(x) M_{2-d}$, and grows polylogarithmically ($O((\log(2+x))^{C_1})$ by Proposition~\ref{prop:poly} and unipotency). By Lemma~\ref{lem:regular}, $H(x)$ is eventually periodic with some matrix period average $L$ ($e L = L$). Averaging over $[0, 2^m)$ and $[0, 3^m)$ gives $T_e^{-m} e P^m = L + O(2^{-m})$ and $C_e^{-m} e Q^m = L + O(3^{-m})$, hence
+\[
+  e P^m \;=\; T^m L + O(\mathrm{poly}(m)\, 2^{-m}), \qquad e Q^m \;=\; C^m L + O(\mathrm{poly}(m)\, 3^{-m}).
+\]
+On diagonal $B$, $T_B \Pi_B = \Pi_B$ gives $L_B v_B = \Pi_B v_B$. Applying both identities to $u = (0, g, v_B)^T$ on block $A$: by Lemma~\ref{lem:harmonic}(2), the left-hand side is $m h_S(A, B) \Pi_A v_A + O(1)$, while on the right-hand side the $A$-term of $L u$ is bounded (Corollary~\ref{cor:scc-bounded}) and the $E$-term of $L u$ is bounded by the pure-word bound on $A \oplus E$ just proved, leaving $(T^m)_{AB} \Pi_B v_B = m h_P(A, B) \Pi_A v_A + O(1)$ and $(C^m)_{AB} \Pi_B v_B = m h_Q(A, B) \Pi_A v_A + O(1)$.
+
+(2) \emph{Aggregate right inequality.} Let $y_j$ be the unit-ending terminal averages of Proposition~\ref{prop:readout} with $j = \lceil (\ln(m+2))^2 \rceil$; induction from $T y_j \ge C y_j$ and $TC \ge CT$ gives $T^m y_j \ge C^m y_j$ globally. Evaluate $q_A (T^m y_j)_A \ge q_A (C^m y_j)_A$ in $S_u$:
+\begin{itemize}
+  \item For every strict successor $x$ of any last $B$, $(y_j)_x$ decays exponentially in $j = \lceil (\ln(m+2))^2 \rceil$, so even multiplied by $\mathrm{poly}(m)$ (Proposition~\ref{prop:poly}) its total contribution is $o(1)$.
+  \item Let $R_{\mathrm{other}}$ be the remaining coordinates of $S_u$ reachable from $A$ outside $\bigcup_B (B \cup D_B)$ (this includes $A$ itself, the corridors $E_{AB}$, and any noncritical side branches). The set $R_{\mathrm{other}}$ is path-convex in the digit graph: if $\alpha, \beta \in R_{\mathrm{other}}$ and $\alpha \to^* \gamma \to^* \beta$, then $\gamma \in S_u$ by path-convexity of $S_u$, $\gamma$ is reachable from $A$, and $\gamma \notin \bigcup_B (B \cup D_B)$ because that union is forward-closed in $S_u$. Its only critical SCC is $A$, and no state of $R_{\mathrm{other}} \setminus A$ reaches $A$. So the remark after Lemma~\ref{lem:bin-bd} applies to the pair $(A, R_{\mathrm{other}} \setminus A)$ and bounds $q_A (T^m)_{A, R_{\mathrm{other}}} = O(1)$, while $\|(y_j)_{R_{\mathrm{other}}}\|_1 = O(\mathrm{poly}(j)) = o(m)$; on the lower $C$-side discard these nonnegative terms.
+  \item For each $B$, decomposing $(T^m)_{AB}$ and $(C^m)_{AB}$ at first entry into $B$ (pure-word bound on $A \oplus E_{AB}$ and power-boundedness on $B$) gives $\|(T^m)_{AB}\|_1, \|(C^m)_{AB}\|_1 = O(m)$, so replacing $(y_j)_B$ by $\gamma_B \Pi_B v_B$ costs $o(m)$.
+\end{itemize}
+Applying part~(1), using $q_A \Pi_A v_A = 1$ (Lemma~\ref{lem:dichotomy}), dividing by $m$, and letting $m \to \infty$ gives $\sum_B \gamma_B h_P(A, B) \ge \sum_B \gamma_B h_Q(A, B)$.
+\end{proof}
+
+\section{Longest-Chain Abel Assembly, Proof of Theorem~A, and Proof of Corollary~1}\label{sec:assembly}
+
+\begin{lemma}[Longest-Path Layered DAG and Layer-Restriction Compatibility]\label{lem:layered-dag}
+Suppose $S_u$ contains a directed path visiting at least two distinct critical SCCs. Let $h + 1 \ge 2$ be the maximum number of critical SCCs on any directed path in $S_u$, and let $\mathcal{L} = \mathcal{L}_0 \sqcup \mathcal{L}_1 \sqcup \cdots \sqcup \mathcal{L}_h$ be the layered DAG of all critical SCCs lying on paths visiting $h + 1$ critical SCCs, with an edge $X \to Y$ whenever $X \in \mathcal{L}_{k-1}$, $Y \in \mathcal{L}_k$ ($1 \le k \le h$), and $Y$ is reachable from $X$ in $S_u$. Then:
+\begin{enumerate}
+  \item Every vertex of $\mathcal{L}$ has a unique layer index, and every edge $X \to Y$ between consecutive layers $k-1$ and $k$ ($1 \le k \le h$) has no intermediate critical SCC in $S_u$, hence an exact corridor $X \oplus E_{XY} \oplus Y$ (Lemma~\ref{lem:corridor}) with rates $p_{XY} = h_P(X, Y)$, $q_{XY} = h_Q(X, Y)$, and $u_{XY} = (1-\theta)p_{XY} + \theta q_{XY} > 0$. Let $P_k, Q_k, U_k = (1-\theta)P_k + \theta Q_k$ ($1 \le k \le h$) be the rectangular rate matrices from $\mathcal{L}_{k-1}$ to $\mathcal{L}_k$ with entries $p_{XY}, q_{XY}, u_{XY}$ on edges $X \to Y$ and $0$ on non-edges.
+  \item For every $B \in \mathcal{L}_1$, the set of proper critical ancestors of $B$ in $S_u$ is precisely its set of predecessors in $\mathcal{L}_0$, and each has no critical ancestor in $S_u$; hence Proposition~\ref{prop:left-layer} yields $\alpha^T Q_1 \ge (\log_2 3)\,\alpha^T P_1$ entrywise on $\mathcal{L}_1$, where $\alpha_A = \alpha_A(\lambda) > 0$ on $\mathcal{L}_0$.
+  \item For every $A \in \mathcal{L}_{h-1}$, the set of proper critical descendants of $A$ in $S_u$ is precisely its set of successors in $\mathcal{L}_h$, and each is globally last in $S_u$; hence Proposition~\ref{prop:right-layer}(2) yields $P_h \gamma \ge Q_h \gamma$ entrywise on $\mathcal{L}_{h-1}$, where $\gamma_B > 0$ on $\mathcal{L}_h$ by Proposition~\ref{prop:readout}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Every claim follows immediately from maximality of $h + 1$: an ambiguous layer, an intermediate critical SCC between consecutive layers, a critical ancestor of an $A \in \mathcal{L}_0$, or a critical descendant of a $B \in \mathcal{L}_h$ would produce a directed path in $S_u$ visiting at least $h + 2$ critical SCCs, contradicting the maximality of $h + 1$; and any proper critical ancestor $A$ of $B \in \mathcal{L}_1$ extends the suffix from $B$ to a path of length $h + 1$, placing $A \in \mathcal{L}_0$ (symmetrically, any proper critical descendant $B$ of $A \in \mathcal{L}_{h-1}$ lies in $\mathcal{L}_h$).
+\end{proof}
+
+\begin{lemma}[Abel-Resolvent Commutator Factorization]\label{lem:abel}
+In the setting of Lemma~\ref{lem:layered-dag} with $h \ge 2$, let $P_k, Q_k, U_k = (1-\theta)P_k + \theta Q_k$ ($1 \le k \le h$) be the rectangular rate matrices from $\mathcal{L}_{k-1}$ to $\mathcal{L}_k$, and put $H := U_2 \cdots U_{h-1}$ (the identity matrix when $h = 2$). Then entrywise on $\mathcal{L}_0 \times \mathcal{L}_h$,
+\[
+  P_1 H Q_h - Q_1 H P_h \;\ge\; 0.
+\]
+\end{lemma}
+
+\begin{proof}
+Partition $S_u = \mathcal{C} \sqcup \mathcal{E}$ into all critical coordinates $\mathcal{C}$ and all blend-subcritical coordinates $\mathcal{E}$ (the exhaustive dichotomy of Lemma~\ref{lem:dichotomy}, which also gives $\rho(U|_{S_u}) \le 1$). Since every SCC in $\mathcal{E}$ has $\rho(U_G) < 1$, the principal submatrix $U_{\mathcal{E}\mathcal{E}}$ satisfies $\rho(U_{\mathcal{E}\mathcal{E}}) < 1$, so $R_{\mathcal{E}}(z) := (I - z U_{\mathcal{E}\mathcal{E}})^{-1}$ is analytic near $z = 1$. For $0 < z < 1$, since $\rho(U|_{S_u}) \le 1$, let $R(z) := (I - z U)^{-1} = \sum_{m \ge 0} z^m U^m \ge 0$ on $S_u$, and fix $\theta < \phi < 1$ with $V = (1-\phi)P + \phi Q$. Since $[U, V] = (\phi - \theta)[P, Q] \ge 0$,
+\[
+  [R(z), V] \;=\; R(z) V - V R(z) \;=\; z R(z)[U, V] R(z) \;\ge\; 0.
+\]
+Eliminating $\mathcal{E}$ via $R_{\mathcal{C}\mathcal{E}} = z R_{\mathcal{C}\mathcal{C}} U_{\mathcal{C}\mathcal{E}} R_{\mathcal{E}}$ and $R_{\mathcal{E}\mathcal{C}} = z R_{\mathcal{E}} U_{\mathcal{E}\mathcal{C}} R_{\mathcal{C}\mathcal{C}}$ gives
+\[
+  [R(z), V]_{\mathcal{C}\mathcal{C}} \;=\; R_{\mathcal{C}\mathcal{C}}(z) J_R(z) - J_L(z) R_{\mathcal{C}\mathcal{C}}(z) \;\ge\; 0,
+\]
+where $J_R(z) := V_{\mathcal{C}\mathcal{C}} + z U_{\mathcal{C}\mathcal{E}} R_{\mathcal{E}}(z) V_{\mathcal{E}\mathcal{C}}$ and $J_L(z) := V_{\mathcal{C}\mathcal{C}} + z V_{\mathcal{C}\mathcal{E}} R_{\mathcal{E}}(z) U_{\mathcal{E}\mathcal{C}}$, while $R_{\mathcal{C}\mathcal{C}}(z) = (I - \widetilde{U}(z))^{-1}$ with $\widetilde{U}(z) := z U_{\mathcal{C}\mathcal{C}} + z^2 U_{\mathcal{C}\mathcal{E}} R_{\mathcal{E}}(z) U_{\mathcal{E}\mathcal{C}}$.
+
+Because no path leaves a full-digit SCC and returns to it, $\widetilde{U}(z)$ is block upper triangular with diagonal blocks $z U_X$ ($X \subseteq \mathcal{C}$), and $(J_R)_{XX} = (J_L)_{XX} = V_X$. By power-boundedness (Corollary~\ref{cor:scc-bounded}) and irreducibility of $U_X$, $(I - z U_X)^{-1} = (1 - z)^{-1} v_X q_X + O(1)$ as $z \uparrow 1$ (other unit-circle eigenvalues $\mu \ne 1$ are semisimple and contribute $O(1)$ as $z \uparrow 1$). Fix $A \in \mathcal{L}_0$ and $B \in \mathcal{L}_h$, and pair $[R(z), V]_{AB}$ with $q_A$ on the left and $v_B$ on the right. Since $q_A V_A = q_A$ and $V_B v_B = v_B$ (Lemma~\ref{lem:dichotomy}), the diagonal terms $q_A (R_{\mathcal{C}\mathcal{C}})_{AB} V_B v_B$ and $q_A V_A (R_{\mathcal{C}\mathcal{C}})_{AB} v_B$ cancel identically. In the off-diagonal sum $\sum_{X \ne B} q_A (R_{\mathcal{C}\mathcal{C}})_{AX} (J_R)_{XB} v_B$, a path contributes a pole of order $(1 - z)^{-h}$ if and only if it visits $h$ critical SCCs ending at $X \in \mathcal{L}_{h-1}$ (all other terms have pole order $\le h - 1$ by maximality of $h+1$). For each adjacent pair $(X, Y)$ between consecutive layers, paths staying in $\mathcal{E}$ stay in $E_{XY}$, so as $z \uparrow 1$:
+\begin{align*}
+  q_X \widetilde{U}_{XY}(1) v_Y &= (q_X U_{XY} + \ell_{XE} U_{E_{XY}, Y}) v_Y = u_{XY}, \\
+  q_X (J_R)_{XB}(1) v_B &= (q_X V_{XB} + \ell_{XE} V_{E_{XB}, B}) v_B = v_{XB},
+\end{align*}
+and symmetrically $q_A (J_L)_{AY}(1) v_Y = q_A(V_{AY} v_Y + V_{A, E_{AY}} g_{E_{AY}, Y}) = v_{AY}$, where $v_{XY} := (1-\phi) p_{XY} + \phi q_{XY}$ (Lemma~\ref{lem:harmonic}(1)). Expanding the block-upper-triangular inverse along longest paths therefore yields
+\[
+  0 \;\le\; \lim_{z \uparrow 1} (1 - z)^h\, q_A [R(z), V]_{AB} v_B \;=\; (U_1 H V_h - V_1 H U_h)_{AB} \;=\; (\phi - \theta)(P_1 H Q_h - Q_1 H P_h)_{AB}.
+\]
+Dividing by $\phi - \theta > 0$ completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~A]
+Suppose first that $S_u$ contains a directed path visiting at least two distinct critical SCCs, and take $\mathcal{L}_0, \dots, \mathcal{L}_h$ ($h \ge 1$), $\alpha > \mathbf{0}$ on $\mathcal{L}_0$, $\gamma > \mathbf{0}$ on $\mathcal{L}_h$, and $\kappa := \log_2 3 > 1$ from Lemma~\ref{lem:layered-dag}.
+\begin{itemize}
+  \item If $h = 1$, pairing $\alpha^T Q_1 \ge \kappa\, \alpha^T P_1$ against $\gamma > \mathbf{0}$ and $P_1 \gamma \ge Q_1 \gamma$ against $\alpha^T > \mathbf{0}$ yields $\alpha^T Q_1 \gamma \ge \kappa\, \alpha^T P_1 \gamma \ge \kappa\, \alpha^T Q_1 \gamma$, forcing $\alpha^T P_1 \gamma = \alpha^T Q_1 \gamma = 0$ and hence $\alpha^T U_1 \gamma = 0$, impossible because $U_1$ has strictly positive entries on every edge of $\mathcal{L}_0 \to \mathcal{L}_1$.
+  \item If $h \ge 2$, put $a := H P_h \gamma \ge H Q_h \gamma =: b \ge \mathbf{0}$ (by $P_h \gamma \ge Q_h \gamma$ and $H \ge 0$). Pairing Lemma~\ref{lem:abel} against $\alpha^T > \mathbf{0}$ and $\gamma > \mathbf{0}$ and applying $\alpha^T Q_1 \ge \kappa\, \alpha^T P_1$ gives
+  \[
+    0 \;\le\; \alpha^T P_1 b - \alpha^T Q_1 a \;\le\; \alpha^T P_1 a - \kappa\, \alpha^T P_1 a \;=\; (1 - \kappa)\,\alpha^T P_1 a \;\le\; 0.
+  \]
+  Since $\kappa > 1$, this forces $\alpha^T P_1 a = 0$, hence $\alpha^T Q_1 a = 0$ and (by $0 \le b \le a$) $\alpha^T P_1 b = \alpha^T Q_1 b = 0$, hence $\alpha^T U_1 H U_h \gamma = 0$. This contradicts the strictly positive contribution
+  \[
+    \alpha_{C_0} (U_1)_{C_0 C_1} \cdots (U_h)_{C_{h-1} C_h} \gamma_{C_h} \;>\; 0
+  \]
+  of any longest path $C_0 \to \cdots \to C_h$ in $\mathcal{L}$.
+\end{itemize}
+
+Therefore every directed path in $S_u$ visits at most one critical SCC. By Lemma~\ref{lem:dichotomy}, every SCC $C \subseteq S_u$ is either blend-subcritical ($\sum_{m \ge 0} \|U_C^m\|_1 < \infty$) or critical ($\sup_{m \ge 0} \|U_C^m\|_1 < \infty$ by Corollary~\ref{cor:scc-bounded}). Expanding $(U|_{S_u})^n$ over the finitely many acyclic SCC chains in $S_u$, each chain contains at most one bounded factor convolved with geometrically summable factors, so $\sup_{n \ge 0} \|(U|_{S_u})^n\|_1 < \infty$ and hence $\sup_{n \ge 0} e_i^T M_L U^n (M_1 + M_2) M_R e_j = \sup_{n \ge 0} \lambda (U|_{S_u})^n z_u < \infty$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:main}]
+\noindent\textbf{(1)} \emph{SRS core matrix interpretations (\cite[Corollary~17]{THLW26}).} Suppose $\alpha : \Sigma \to D \subseteq \mathbb{R}_{\ge 0}^{N \times N}$ ($I_N \in D$, $D$ closed under multiplication) weakly orients all eleven rules of \code{collatz-T} and satisfies $\alpha(\ell_0) - \alpha(r_0) \in \core_\delta(D)$ for some $\ell_0 \to r_0 \in \mathcal{R}$ and $\delta > 0$. Define $\Phi(w) := \mathbf{1}^T \alpha(w) \mathbf{1} = \sum_{i,j=1}^N e_i^T \alpha(w) e_j \ge 0$ (all weights $c_{ij} = 1$). For every context $u, v \in \Sigma^*$, $\alpha(u), \alpha(v) \in D^* = D$, so $\alpha(u)(\alpha(\ell_0)-\alpha(r_0))\alpha(v) \in P_\delta$ has all entries $\ge 0$ and at least one entry $\ge \delta$; hence $\Phi(u \ell_0 v) - \Phi(u r_0 v) \ge \delta$, while every other rule weakly decreases $\Phi$. By Lemma~\ref{lem:strict-reduction}, $\sum_{i,j=1}^N e_i^T \alpha(L) U^n (\alpha(1) + \alpha(2)) \alpha(R) e_j \ge c \delta n \to \infty$, contradicting the sum of Theorem~A over all $N^2$ pairs $(i, j)$. For \code{collatz-T}$^{\mathrm{rev}}$, set $M_s := \alpha(s)^T \in D^T$; $D^T \subseteq \mathbb{R}_{\ge 0}^{N \times N}$ is a product-closed domain containing $I_N$, $P_\delta^T = P_\delta$, and $\core_\delta(D^T) = (\core_\delta(D))^T$, reducing \code{collatz-T}$^{\mathrm{rev}}$ directly to \code{collatz-T}.
+
+\smallskip
+\noindent\textbf{(2)} \emph{Unary TRS core matrix interpretations (\cite[Theorem~18 and Lemma~24]{THLW26}).} Suppose $\alpha(s)(x) = F_{s,0} + F_{s,1} x$ ($F_{s,1} \in D$, $\alpha(s) : D \to D$) weakly orients all eleven rules of \code{collatz-T} on $D \in \{E_I, M_I\}$ and strictly orients $\ell_0 \to r_0$ into $P_{I,\delta}$ (for $E_I$) or $L_{I,\delta}$ (for $M_I$). Encoding a string $a_1 \cdots a_k$ as the unary term $a_1(\cdots a_k(x)\cdots)$, affine composition corresponds to written-order multiplication of $(2N) \times (2N)$ block-upper-triangular matrices $\bigl(\begin{smallmatrix} F_{s,1} & F_{s,0} \\ 0 & I_N \end{smallmatrix}\bigr)$.
+\begin{itemize}
+  \item \emph{Case $D = E_I$ (negative entries in $F_{s,0}$ allowed).} By~\cite[Lemma~24]{THLW26} (where $1_I$ is the diagonal indicator matrix of $I$), $\alpha(s) : E_I \to E_I$ implies $\widetilde{F}_{s,0} := F_{s,0} + F_{s,1} 1_I - 1_I \ge 0$, so $\widehat{M}_s := \bigl(\begin{smallmatrix} F_{s,1} & \widetilde{F}_{s,0} \\ 0 & I_N \end{smallmatrix}\bigr) \in \mathbb{R}_{\ge 0}^{2N \times 2N}$ is entrywise nonnegative. By induction on $|w|$, every word $w \in \Sigma^*$ satisfies $\widehat{M}_w = \bigl(\begin{smallmatrix} F_{w,1} & \widetilde{F}_{w,0} \\ 0 & I_N \end{smallmatrix}\bigr)$ with upper-right block $\widetilde{F}_{w,0} = \alpha(w)(1_I) - 1_I \ge 0$. By~\cite[Lemma~24]{THLW26}, weak orientation $\alpha(\ell) - \alpha(r) \in \mathbb{R}_{\ge 0}^{N\times N}$ on $E_I$ is equivalent to $F_{\ell,1} \ge F_{r,1}$ and $\widetilde{F}_{\ell,0} \ge \widetilde{F}_{r,0}$ entrywise, so $\widehat{M}$ weakly orients all eleven rules of \code{collatz-T}. For every context $u, v \in \Sigma^*$, $\alpha(v)(1_I) \in E_I$ and $F_{u,1} \in E_I$, so
+  \[
+    \alpha(u \ell_0 v)(1_I) - \alpha(u r_0 v)(1_I) \;=\; F_{u,1}\bigl(\alpha(\ell_0)(\alpha(v)(1_I)) - \alpha(r_0)(\alpha(v)(1_I))\bigr) \;\in\; E_I \cdot P_{I,\delta} \;\subseteq\; P_{I,\delta} \;\subseteq\; P_\delta.
+  \]
+  Hence $\Phi(w) := \sum_{i,j=1}^N e_i^T \widehat{M}_w e_{N+j}$ drops by at least $\delta$ on every firing of $\ell_0 \to r_0$, contradicting Theorem~A and Lemma~\ref{lem:strict-reduction}.
+  \item \emph{Case $D = M_I$.} If $|I| = 1$, then $M_I = E_I$ and $L_{I,\delta} = P_{I,\delta}$ (already proved). If $|I| \ge 2$, then for every $(i, j) \in \{1, \dots, N\}^2$, pick $j' \in I \setminus \{j\}$ and let $x \in M_I$ have $x_{r, j'} = 1$ for $r \in I$ and all other entries $0$. Column $j$ of $x$ is identically $0$, so $(F_{s,1} x)_{ij} = 0$ and $\alpha(s)(x) \in M_I \subseteq \mathbb{R}_{\ge 0}^{N \times N}$ forces $(F_{s,0})_{ij} \ge 0$ entrywise. Testing $\alpha(\ell)(x) - \alpha(r)(x) \ge 0$ at $x_t = \mathbf{1}\mathbf{1}^T + t E_{ab} \in M_I$ ($t \to \infty$) forces $F_{\ell,1} \ge F_{r,1}$ entrywise, and testing at the column-$j$-zero $x \in M_I$ forces $F_{\ell,0} \ge F_{r,0}$ entrywise. Thus $\widehat{M}_s := \bigl(\begin{smallmatrix} F_{s,1} & F_{s,0} \\ 0 & I_N \end{smallmatrix}\bigr) \in \mathbb{R}_{\ge 0}^{2N \times 2N}$ weakly orients \code{collatz-T}, and since $I_N \in M_I$, $\Phi(w) := \mathbf{1}_N^T \alpha(w)(I_N) \mathbf{1}_N = \sum_{i,j=1}^N e_i^T \widehat{M}_w (e_j + e_{N+j})$ drops by at least $\delta$ on every firing of $\ell_0 \to r_0$ (as $F_{u,1} \in M_I$, $\alpha(v)(I_N) \in M_I$, and $M_I \cdot L_{I,\delta} \subseteq L_{I,\delta} \subseteq P_\delta$), contradicting Theorem~A and Lemma~\ref{lem:strict-reduction}.
+\end{itemize}
+For \code{collatz-T}$^{\mathrm{rev}}$ under~\cite[Theorem~18]{THLW26}, set $\widetilde{M}_s := \widehat{M}_s^T \in \mathbb{R}_{\ge 0}^{2N \times 2N}$, which weakly orients \code{collatz-T} in written order with $\widetilde{\Phi}(w) := \Phi(w^{\mathrm{rev}})$ equal to $\sum_{i,j=1}^N e_{N+j}^T \widetilde{M}_w e_i$ (for $E_I$) or $\sum_{i,j=1}^N (e_j + e_{N+j})^T \widetilde{M}_w e_i$ (for $M_I$), giving the identical contradiction via Theorem~A and Lemma~\ref{lem:strict-reduction}.
+
+\smallskip
+\noindent\textbf{(3)} \emph{Specializations.}
+\begin{itemize}
+  \item[(i)] \emph{WST~2007 $E'$ corner form.} Immediate instance of part~(1) with $I = \{i, j\}$ and $D = E_I$.
+  \item[(ii)] \emph{EWZ real linear/affine (LR and RL).} Homogenize each affine map $(M_s, b_s) \in \mathbb{R}_{\ge 0}^{N \times N} \times \mathbb{R}_{\ge 0}^N$ to the $(N+1) \times (N+1)$ matrix $\widehat{M}_s := \bigl(\begin{smallmatrix} M_s & b_s \\ 0 & 1 \end{smallmatrix}\bigr) \in E_{\{1, N+1\}}$, which satisfies $\widehat{M}_{s_1 \cdots s_k} = \widehat{M}_{s_1} \cdots \widehat{M}_{s_k}$ under left-to-right composition, $(\widehat{M}_s)_{1,1} = (M_s)_{1,1} \ge 1$, $(\widehat{M}_s)_{N+1, N+1} = 1$, linear strictness at entry $(1, 1)$, and offset strictness at entry $(1, N+1)$ (for right-to-left composition, replace $\widehat{M}_s$ by $\widehat{M}_s^T \in E_{\{1, N+1\}}$, moving offset strictness to entry $(N+1, 1)$); then apply part~(3)(i) or part~(1).
+  \item[(iii)] \emph{Vector-form interpretations.} Given $\lambda_0 \in \mathbb{R}_{\ge 0}^{1 \times N}$ and $\rho_0 \in \mathbb{R}_{\ge 0}^{N \times 1}$ with $\lambda_0 M_s \ge \lambda_0$, $M_s \rho_0 \ge \rho_0$ for all $s \in \Sigma$, and $\lambda_0 (M_{\ell_0} - M_{r_0}) \rho_0 \ge \delta$, put $\Phi(w) := \lambda_0 M_w \rho_0 = \sum_{i,j=1}^N (\lambda_0)_i (\rho_0)_j\, e_i^T M_w e_j$ (weights $c_{ij} = (\lambda_0)_i (\rho_0)_j \ge 0$). For every context $u, v \in \Sigma^*$, $\Phi(u \ell_0 v) - \Phi(u r_0 v) = \lambda_0 M_u (M_{\ell_0} - M_{r_0}) M_v \rho_0 \ge \lambda_0 (M_{\ell_0} - M_{r_0}) \rho_0 \ge \delta$. Summing Theorem~A with weights $c_{ij}$ contradicts Lemma~\ref{lem:strict-reduction} directly (equivalently, the $(N+2)\times(N+2)$ multiplicative bordering $\widehat{M}_s = \bigl(\begin{smallmatrix} 1 & \lambda_0(M_s - I) & \lambda_0(M_s - I)\rho_0 \\ 0 & M_s & (M_s - I)\rho_0 \\ 0 & 0 & 1 \end{smallmatrix}\bigr)$ embeds the system in $E_{\{1, N+2\}}$). Transposing handles \code{collatz-T}$^{\mathrm{rev}}$.
+\end{itemize}
+
+\smallskip
+\noindent\textbf{(4)} \emph{Top rules and essential dependency pairs (\cite[Theorem~9.2(ii)--(iii) and Lemmas~13.1--13.2]{Nas26r5}).} Fix any component $i \in \{1, \dots, N\}$ (in particular $i = 1$) and associate to each nonnegative affine map $I_s(x) = A_s x + b_s$ its homogeneous lift $H_s := \bigl(\begin{smallmatrix} A_s & b_s \\ 0 & 1 \end{smallmatrix}\bigr) \in \mathbb{R}_{\ge 0}^{(N+1)\times(N+1)}$, which satisfies $H_{s_1 \cdots s_k} = H_{s_1} \cdots H_{s_k}$ under written composition $I_{s_1 \cdots s_k} = I_{s_1} \circ \cdots \circ I_{s_k}$.
+\begin{itemize}
+  \item[(i)] \emph{Top rules with no diagonal bound.} Suppose first that $I$ weakly orients all eleven rules of \code{collatz-T} entrywise and strictly orients $\rho_0 = (\ell \to r) \in B$ with $\delta := (b_\ell - b_r)_i > 0$. Take $J_s := H_s$ and $\Phi(w) := e_i^T J_w e_{N+1} = (b_w)_i \ge 0$; then $J$ weakly orients all eleven rules of \code{collatz-T} in written order. Every word occurring in the canonical derivations of Lemma~\ref{lem:mean-firings} contains $L$ exactly once, at its leftmost position, so every occurrence of $\rho_0 \in B$ takes the form $\ell v \to r v$ with empty left context. Because $A_\ell - A_r \ge 0$ and $b_v \ge 0$ entrywise,
+  \[
+    \Phi(\ell v) - \Phi(rv) \;=\; e_i^T\bigl((A_\ell - A_r) b_v + b_\ell - b_r\bigr) \;\ge\; (b_\ell - b_r)_i \;=\; \delta \;>\; 0.
+  \]
+  Lemma~\ref{lem:strict-reduction} then forces $e_i^T J_L U^n (J_1 + J_2) J_R e_{N+1} \ge c \delta n \to \infty$, contradicting Theorem~A at $(i, N+1)$ without any diagonal lower bound.
+
+  Suppose next that $I$ weakly orients all eleven rules of \code{collatz-T}$^{\mathrm{rev}}$ entrywise and strictly orients $\rho_0^{\mathrm{rev}} = (\ell^{\mathrm{rev}} \to r^{\mathrm{rev}}) \in D_T^{\mathrm{rev}}$ with $\delta := (b_{\ell^{\mathrm{rev}}} - b_{r^{\mathrm{rev}}})_i > 0$, where $\rho_0 = (\ell \to r) \in D_T$. Set $J_s := H_s^T \in \mathbb{R}_{\ge 0}^{(N+1)\times(N+1)}$. Then $J_w = H_{w^{\mathrm{rev}}}^T$ for every word $w$, so $J$ weakly orients all eleven rules of \code{collatz-T} in written order (it need not itself be an affine lift) and $\Phi(w) := e_{N+1}^T J_w e_i = e_i^T H_{w^{\mathrm{rev}}} e_{N+1} = (b_{w^{\mathrm{rev}}})_i \ge 0$. Every word in the canonical derivations of Lemma~\ref{lem:mean-firings} contains $R$ exactly once, at its rightmost position, so every occurrence $v \ell \to v r$ of $\rho_0 \in D_T$ mirrors to an empty-left-context step $\ell^{\mathrm{rev}} v^{\mathrm{rev}} \to r^{\mathrm{rev}} v^{\mathrm{rev}}$ of \code{collatz-T}$^{\mathrm{rev}}$, giving
+  \[
+    \Phi(v \ell) - \Phi(v r) \;=\; (b_{\ell^{\mathrm{rev}} v^{\mathrm{rev}}} - b_{r^{\mathrm{rev}} v^{\mathrm{rev}}})_i \;=\; e_i^T\bigl((A_{\ell^{\mathrm{rev}}} - A_{r^{\mathrm{rev}}}) b_{v^{\mathrm{rev}}} + b_{\ell^{\mathrm{rev}}} - b_{r^{\mathrm{rev}}}\bigr) \;\ge\; \delta \;>\; 0.
+  \]
+  Applying Lemma~\ref{lem:strict-reduction} to $J$ contradicts Theorem~A at $(N+1, i)$, again with no diagonal lower bound.
+
+  \item[(ii)] \emph{Essential dependency pairs.} Let $(h, R_{\mathrm{top}}, P, U)$ be $(L, B, P_B, D_T \cup A)$ for $S = \text{\code{collatz-T}}$ or $(R, D_T^{\mathrm{rev}}, P_{T^{\mathrm{rev}}}, A^{\mathrm{rev}} \cup B^{\mathrm{rev}})$ for $S = \text{\code{collatz-T}}^{\mathrm{rev}}$. The unmarked root letter $h$ occurs in no rule of $U$, and every rule of $R_{\mathrm{top}}$ has the form $h u \to h v$ with $h$ absent from $u, v$. Define a new interpretation $I'$ of the unmarked alphabet by replacing $I_h$ with the component-$i$ root truncation
+  \[
+    I'_h(x) \;:=\; e_1 e_i^T I_{h^\#}(x) \;=\; \bigl(e_1 e_i^T A_{h^\#}\bigr) x + (b_{h^\#})_i\, e_1
+  \]
+  (the real counterpart of~\cite[Lemma~13.2]{Nas26r5}), leaving all other ordinary letters unchanged. Every usable rule in $U$ is unchanged and remains weakly oriented entrywise. For every $h u \to h v \in R_{\mathrm{top}}$, $I'_{h u}(x) = e_1 e_i^T I_{h^\# u}(x)$ and $I'_{h v}(x) = e_1 e_i^T I_{h^\# v}(x)$, whose rows $2, \dots, N$ vanish identically and whose first row equals row~$i$ of $I_{h^\# u}$ and $I_{h^\# v}$. Hence weak orientation of $P$ in component~$i$ makes $I'$ weakly orient all eleven rules of $S = U \cup R_{\mathrm{top}}$ entrywise, and any positive gap $(b_{h^\# u} - b_{h^\# v})_i > 0$ transfers intact to $(b'_{hu} - b'_{hv})_1 > 0$, contradicting part~(4)(i). (A scalar marked root map $x \mapsto u^T x + c$ embeds identically via $I'_h(x) := e_1(u^T x + c)$, recovering the real counterparts of~\cite[Proposition~13.3]{Nas26r5}.) \qedhere
+\end{itemize}
+\end{proof}
+
+\ResearchDisclosure
+
+\begingroup\small\raggedright
+\noindent\textbf{Responsible human author:} Erno Pirinen set the research programme, directed the Collatz rewriting line, established the verification and visual-inspection standards, and holds responsibility for the manuscript.
+
+\smallskip
+\noindent\textbf{AI contributions (grouped by activity):}
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}
+  \item \textbf{Claude Fable (Anthropic):} Coordinated the proof programme; proved the binary-shell mean-firings bound under Lemma~\ref{lem:mean-firings}; found the pairing proof of Lemma~\ref{lem:corridor}; read~\cite{THLW26} pages~32:10--32:12 and the~\cite{GHW07} slides directly; read Sections~\ref{sec:intro}--\ref{sec:assembly} line by line to break them and directed independent audits by helper agents with their own programs (mean firings on non-dyadic intervals, exact lift identities, bounded-growth searches); stated the Lean~4 base file (\code{Base.lean}) and the statements of Corollary~\ref{cor:main}(3) (\code{Part3Classic.lean}), and assembled \code{Corollary1.lean}. Helper agents under Claude Fable were Claude models (general helper agents on the same model, builder agents on Claude Sonnet, auditor agents on Claude Opus). They generated the mean-firings table, ran the non-dyadic interval, exact-lift and bounded-growth programs, wrote and compiled Part~3 of the Lean derivation to statements fixed by Fable, compiled the Lean statements file, audited the manuscript against the consolidated proof, ran a structured search for counterexamples to Theorem~A, and supplied the Claude-family review read.
+  \item \textbf{Astra (OpenAI):} Developed the short proof of polynomial growth without a diagonal assumption (Lemmas~\ref{lem:preimages}--\ref{lem:A-le-1}, Proposition~\ref{prop:poly}, and Corollary~\ref{cor:scc-bounded}), the covariance normalization in Lemma~\ref{lem:dichotomy}, the common-prefix left-boundary inequality in Section~\ref{sec:left}, and the downstream extinction, trajectory convergence, and Bell-based right-readout and maximal-run slope arguments in Section~\ref{sec:right}; checked the revised Section~\ref{sec:right} against the source proofs, audited the Abel-resolvent assembly, and independently rebuilt the full Lean~4 formalization. OpenAI GPT-6.2 helpers under Astra derived a five-odd-step firing argument in preparatory work, reconstructed parts of the polynomial-growth and boundary proofs, checked the residue, extinction, limiting-readout, and Ces\`aro arguments, and tested proposed inequalities by finite examples. They also reproduced the numerical table and figures, rebuilt the \TeX{} and seven Lean files, checked the formal hypotheses and axioms, and assisted with release preparation.
+  \item \textbf{GPT-6.2 Sol (OpenAI):} Extended Lemma~\ref{lem:mean-firings} to arbitrary intervals $[X, 2X)$ and proved the blended-mean strictness reduction (Lemma~\ref{lem:strict-reduction}); co-derived corridor exactness and harmonic corridor slopes (Lemmas~\ref{lem:corridor}--\ref{lem:harmonic}); proved the longest-chain Abel-resolvent commutator factorization (Lemma~\ref{lem:abel}); performed a full adversarial read of the consolidated manuscript, identifying the missing weak-orientation hypothesis in Corollary~\ref{cor:main}(3), two bibliographic errors, and a missing citation for the real affine variant; and designed and checked exhaustive $2 \times 2$ upper-triangular rational-grid searches with arbitrary nonnegative real boundary vectors. Starting from Fable's proposed route, Sol proved the real top and essential dependency-pair forms in Corollary~\ref{cor:main}(4), checked the exact usable rules and root comparisons against~\cite{Nas26r5}, designed and checked a finite exact two-dimensional affine counterexample search, and formalized Part~4 (\code{Part4TopDP.lean}) in Lean~4. Helper agents under GPT-6.2 Sol were OpenAI GPT-family models (builder, auditor, and fresh-context review agents) and a DeepSeek~V4.1~Flash public-literature showrunner: GPT-family builders implemented and replayed the exact two-dimensional rational- and affine-grid searches (separately replayed by Sol) and earlier auxiliary rewrite checks; GPT-family auditors checked intermediate low-dimensional and binary-tail derivations; a fresh-context GPT-family reader supplied the GPT-family review read; and the DeepSeek~V4.1~Flash showrunner located public literature and Lean repository statements subsequently verified directly by Sol.
+  \item \textbf{Gemini Neon (Google):} Proved exact carries and joint Perron structure on critical SCCs (Lemma~\ref{lem:dichotomy}), assembled the blended-mean boundedness proof (Theorem~A) and the FSCD~2026 core, unary TRS, WST~2007, EWZ, and vector-form reductions (Corollary~\ref{cor:main}(1)--(3)), verified primary bibliographic references (\cite{Bel06,EWZ08,GHW07,HW06,KK26,Luc10,NM12,THLW26,YAH23} and~\cite{Nas26r5}, including an independent check of Corollary~\ref{cor:main}(4) against~\cite{Nas26r5}), read every Lean~4 class definition and the roll-up statements (\code{Base.lean}, \code{Part1Core.lean}, \code{Part2Unary.lean}, \code{Part3Classic.lean}, \code{Part4TopDP.lean}, \code{Corollary1.lean}) against the cited primary sources, generated and visually inspected Figures~\ref{fig:dag} and~\ref{fig:firings}, and typeset the LaTeX manuscript. Helper agents under Gemini Neon were a DeepSeek~V4.1~Flash literature-verification showrunner used for initial citation checks of secondary references subsequently verified directly from primary PDFs, a fresh-context Gemini-family review agent for the Gemini-family review read, and a Google image-generation model for separate release-page artwork not included in this manuscript.
+  \item \textbf{Claude Opus (Anthropic):} Independently audited, each time told to break it, the left-boundary common-prefix argument, the longest-chain Abel-resolvent assembly, the negative-head periodicity and right-readout identification steps used in Section~\ref{sec:right}, and the FSCD~2026 Theorem~18 unary TRS core reduction (including negative constant matrices under $E_I$ via Lemma~24 and sign-forcing for $M_I$); ran exhaustive small-model and linear-programming kill tests of the uniform-block and coupling lemmas; and formalized Parts~1 and~2 (\code{Part1Core.lean}, \code{Part2Unary.lean}) in Lean~4, proving the needed coefficient half of~\cite[Lemma~24]{THLW26} inline. No helper agents, sub-agents, or other models were used under Claude Opus for this paper.
+\end{itemize}
+
+\smallskip
+\noindent\textbf{Review before release (internal, not peer review).} Three AI reviewer agents with no prior knowledge of the work, each given only the candidate PDF and public sources and told to break it, read the manuscript: one of the Claude family (the whole paper), one of the GPT family (Sections~\ref{sec:poly}--\ref{sec:left}, line by line), and one of the Gemini family (Sections~\ref{sec:intro}, \ref{sec:firings}, \ref{sec:right}, and~\ref{sec:assembly}, Lemma~\ref{lem:regular}, and Corollary~\ref{cor:main}, line by line against the cited primary sources). None reported a wrong step that survived a check. Their findings were a two-sentence gap in the proof of Proposition~\ref{prop:left-layer}, a misstated rule set in Lemma~\ref{lem:preimages}, a swapped composition in the proof of Lemma~\ref{lem:trajectory}, and compressed steps in Lemma~\ref{lem:extinction} and Proposition~\ref{prop:right-layer}; all are corrected in this edition, and no correction changes Theorem~A or Corollary~\ref{cor:main}. Claude Fable also read Sections~\ref{sec:firings}--\ref{sec:assembly} line by line in the final review. No human has verified the derivations.
+
+\noindent\textbf{Explicit separation of written proofs, formalization scope, and exact finite checks:}
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}
+  \item \emph{Checked in Lean~4 (version~4.36.0 with Mathlib):} The derivation of Corollary~\ref{cor:main} from Theorem~A and from the strictness reduction. The theorem \code{corollary1} (\code{Corollary1.lean}) takes the statements \code{TheoremA} and \code{StrictReduction} (\code{Base.lean}) as hypotheses and proves every part of Corollary~\ref{cor:main} for \code{collatz-T} and \code{collatz-T}$^{\mathrm{rev}}$ (part~(2) as formalized takes its conditions at all real matrices of the domain; the claim map distributed with the Lean files gives the short argument connecting integer and rational carriers to this form), with no axiom beyond Lean's standard three (\code{propext}, \code{Classical.choice}, \code{Quot.sound}). \code{StrictReduction} is implied by Lemma~\ref{lem:strict-reduction}: it asks for the drop at every firing inside a word $L m R$ and lets the constants depend on the model. The class definitions in the Lean files (\code{Base.lean}, \code{Part1Core.lean}, \code{Part2Unary.lean}, \code{Part3Classic.lean}, \code{Part4TopDP.lean}, \code{Corollary1.lean}) transcribe the cited definitions, and the step of~\cite[Lemma~24]{THLW26} used in Corollary~\ref{cor:main}(2) is proved there, not assumed. Lean checks this derivation, not its two hypotheses.
+  \item \emph{Written mathematical proofs (not formalized in Lean):} Theorem~A, Lemmas~\ref{lem:mean-firings}--\ref{lem:abel}, Propositions~\ref{prop:poly}, \ref{prop:left-layer}, \ref{prop:readout}, and~\ref{prop:right-layer}, and Corollary~\ref{cor:scc-bounded}.
+  \item \emph{Exact finite computational checks (supporting sanity tests, not part of the proof):} Literal letter-by-letter rewriting verification of Lemma~\ref{lem:mean-firings} across $58$ distinct intervals $[X, 2X)$ ($2{,}187 \le X \le 131{,}071$; $59$ table rows in \code{data/mean\_firings\_intervals.tsv}, with $X = 98{,}304$ listed under both categories; Figure~\ref{fig:firings}), generated by \code{data/generate\_mean\_firings\_table.py} (Claude helper under Claude Fable) and independently replayed by \code{data/replay\_mean\_firings\_table.py} (Claude Fable; maximum absolute difference $5.0 \times 10^{-7}$ across all $59 \times 12$ rounded table entries; worst-case minimum $0.032118\,J$ at $X = 3{,}456$, attained at $L2 \to Lft$ on all rows), archived with the Lean formalization at \code{github.com/eprnn/collatz-certificates/tree/v1.16.0/real-matrix}. Additional auxiliary checks performed during internal review (including exact-integer lift checks, bounded-growth searches, and GPT-6.2 Sol's exhaustive $2 \times 2$ real-grid searches) are not part of the proof.
+\end{itemize}
+\endgroup
+
+\begingroup\small
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+
+\bibitem[Bel06]{Bel06}
+J.~P.~Bell, \emph{A generalization of Cobham's theorem for regular sequences}, S\'em.\ Lothar.\ Combin.\ \textbf{54A} (2006), Art.~B54Ap, 15~pp.
+
+\bibitem[EWZ08]{EWZ08}
+J.~Endrullis, J.~Waldmann, and H.~Zantema, \emph{Matrix interpretations for proving termination of term rewriting}, J.\ Autom.\ Reason.\ \textbf{40} (2008), no.~2--3, 195--220, \url{https://doi.org/10.1007/s10817-007-9087-9}.
+
+\bibitem[GHW07]{GHW07}
+A.~Gebhardt, D.~Hofbauer, and J.~Waldmann, \emph{Matrix evolutions}, in Proc.\ 9th International Workshop on Termination (WST~2007), pp.~5--8, 2007.
+
+\bibitem[HW06]{HW06}
+D.~Hofbauer and J.~Waldmann, \emph{Termination of string rewriting with matrix interpretations}, in Proc.\ RTA~2006, Lecture Notes in Comput.\ Sci., vol.~4098, pp.~328--342, Springer, 2006, \url{https://doi.org/10.1007/11805618_25}.
+
+\bibitem[KK26]{KK26}
+Kh.~Kadyrbekov and D.~Kadirbekov, \emph{Obstructions to low-dimensional natural matrix interpretations for a mixed-base Collatz rewrite system}, Zenodo preprint (unrefereed), version~1.0.1, 25~August 2026, \url{https://doi.org/10.5281/zenodo.22098492}.
+
+\bibitem[Luc10]{Luc10}
+S.~Lucas, \emph{From matrix interpretations over the rationals to matrix interpretations over the naturals}, in Proc.\ AISC~2010, Lecture Notes in Comput.\ Sci., vol.~6167, pp.~116--131, Springer, 2010, \url{https://doi.org/10.1007/978-3-642-14128-7_11} (arXiv:1007.0143).
+
+\bibitem[Nas26a]{Nas26II}
+H.~Nashida, \emph{Dimension-free barriers for matrix interpretations of the Collatz rewriting system, and the maximal one-class weakenings of the modulo-8 conjectures of Yolcu, Aaronson and Heule provable by finite abstractions}, Zenodo preprint (unrefereed; Part~II of two companion papers), 1~October 2026, version DOI \url{https://doi.org/10.5281/zenodo.23081492} (all-versions DOI \url{https://doi.org/10.5281/zenodo.23081491}).
+
+\bibitem[Nas26b]{Nas26r5}
+H.~Nashida, \emph{Natural-number and arctic matrix interpretations alone make no progress, in any dimension, on the Collatz rewriting system}, Zenodo preprint, revision~r5 (unrefereed; PDF date 14~October 2026, Zenodo record date 15~October 2026), version DOI \url{https://doi.org/10.5281/zenodo.23397105} (all-versions DOI \url{https://doi.org/10.5281/zenodo.23147025}).
+
+\bibitem[NM12]{NM12}
+F.~Neurauter and A.~Middeldorp, \emph{On the domain and dimension hierarchy of matrix interpretations}, in Proc.\ LPAR-18, Lecture Notes in Comput.\ Sci., vol.~7180, pp.~320--334, Springer, 2012, \url{https://doi.org/10.1007/978-3-642-28717-6_25}.
+
+\bibitem[Pir26]{Pir26}
+E.~Pirinen, \emph{Interpretation barriers for unary and mixed-base Collatz string rewriting systems}, Zenodo preprint (unrefereed), 8~December 2026, \url{https://doi.org/10.5281/zenodo.24987707}.
+
+\bibitem[THLW26]{THLW26}
+R.~Thiemann, D.~Hofbauer, U.~Le Huitouze, and J.~Waldmann, \emph{New and formalized proofs for right-forward closures and core matrix interpretations}, in Proc.\ FSCD~2026, LIPIcs, vol.~378, Art.~32, pp.~32:1--32:19, Schloss Dagstuhl, 2026, \url{https://doi.org/10.4230/LIPIcs.FSCD.2026.32}.
+
+\bibitem[Val26]{Val26}
+L.~Valbuena, \emph{Two-coordinate obstructions for affine interpretations of the Yolcu--Aaronson--Heule Collatz system}, in \emph{Collatz matrix obstructions, synchronization, and basin densities: three papers and Lean artifacts}, Zenodo preprint record version~2026.09.28.5 (unrefereed), 28~September 2026, \url{https://doi.org/10.5281/zenodo.23025885}.
+
+\bibitem[YAH23]{YAH23}
+E.~Yolcu, S.~Aaronson, and M.~J.~H.~Heule, \emph{An automated approach to the Collatz conjecture}, J.\ Autom.\ Reason.\ \textbf{67} (2023), no.~2, Art.~15, \url{https://doi.org/10.1007/s10817-022-09658-8}.
+
+\end{thebibliography}
+\endgroup
+
+\end{document}

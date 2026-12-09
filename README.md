@@ -1,5 +1,9 @@
 # Lean certificates for Collatz rewriting and wave primes
 
+## Real Matrix Interpretations Remove No Rule of collatz-T
+
+[Paper PDF](real-matrix/paper.pdf) · [Source and build instructions](real-matrix/README.md)
+
 ## Power-Saving Sparsity, Cofinite Components, and Finite-Window Limits in the Collatz Size-Gap Graph
 
 [Paper PDF](gap-order/paper.pdf) · [LaTeX source and build instructions](gap-order/README.md) · [Edition v1.15.0](https://github.com/eprnn/collatz-certificates/releases/tag/v1.15.0) · [Zenodo](https://doi.org/10.5281/zenodo.24987742)
