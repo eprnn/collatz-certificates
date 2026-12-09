@@ -1,0 +1,18 @@
+This control uses the Leb(2,4)->Orb5(1,4) coupling.
+The normalized coupling leaves the scalar readout unspecified. This exact coupling uses row e0 and an all-ones column:
+{'f': ('0', '0', '0', '0'), 't': ('0', '0', '0', '0'), '0': ('1/4', '1/4', '0', '1/4'), '1': ('0', '0', '1/4', '0'), '2': ('0', '0', '0', '0')}
+Six-state null model: g(empty)=0, g(ff)=4, g(0)=0, min g(wff)=0, shifted=1. 1021 identical differences.
+  Observed failing rules and first examples: {}
+Orbit exit 139: g(empty)=1, g(ff)=0, g(0)=1, min g(wff)=0, shifted=1. 1021 identical differences.
+  Observed failing rules and first examples: {'ffR': ('ff', '0', 0, 1), 'tttR': ('ttt', '22', 0, 1)}
+Leb-to-Orbit(5): g(empty)=1, g(ff)=4, g(0)=19/4, min g(wff)=4, shifted=5. 1021 identical differences.
+  Observed failing rules and first examples: {'ffR': ('ff', '0', Fraction(4, 1), Fraction(19, 4)), 'tttR': ('ttt', '22', Fraction(8, 1), Fraction(16, 1))}
+Anchored indicator: g(empty)=0, g(ff)=1, g(0)=1, min g(wff)=1, shifted=2. 1021 identical differences.
+  Observed failing rules and first examples: {}
+
+Control                         min g(wff)   min shifted
+Six-state null model                   0             1
+Orbit exit 139                         0             1
+Leb-to-Orbit(5)                        4             5
+Anchored indicator                     1             2
+Anchor V=N with V(empty)=1; every legal right source has score 1. Carries and left preserve V; right targets have score <=1.

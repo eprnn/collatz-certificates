@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: To cite the signed real rational-series paper accompanying this release,
+  use the preferred citation below.
+title: Collatz certificates
+authors:
+- family-names: Pirinen
+  given-names: Erno
+  orcid: https://orcid.org/0009-0006-7538-4661
+type: software
+repository-code: https://github.com/eprnn/collatz-certificates
+version: v1.18.0
+preferred-citation:
+  type: generic
+  title: "Structural Barriers and Counter-Models for Signed Real Rational-Series Interpretations of the Rewriting System collatz-T-5or7mod8"
+  authors:
+  - family-names: Pirinen
+    given-names: Erno
+    orcid: https://orcid.org/0009-0006-7538-4661
+  year: 2026
+  url: https://github.com/eprnn/collatz-certificates/releases/tag/v1.18.0

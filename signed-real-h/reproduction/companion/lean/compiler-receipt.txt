@@ -1,0 +1,91 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+$ lean --trust=0 -DwarningAsError=true -o DigitQuotientCycles.olean DigitQuotientCycles.lean
+'DigitQuotientCycles.allTenPairsAllElevenOriginalLabels' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ lean --trust=0 -DwarningAsError=true -o DigitQuotientCycleSoundness.olean DigitQuotientCycleSoundness.lean
+'DigitQuotientCycles.certificateEquality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitQuotientCycles.framedCertificateEquality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitQuotientCycles.checkedCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitQuotientCycles.allEnumeratedFramedRulesHaveEquality' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ lean --trust=0 -DwarningAsError=true -o MacroSuffixTransport.olean MacroSuffixTransport.lean
+'MacroSuffixTransport.transport' does not depend on any axioms
+
+$ lean --trust=0 -DwarningAsError=true Verify.lean
+DigitQuotientCycles.allTenPairsAllElevenOriginalLabels : (DigitQuotientCycles.coverage &&
+    decide (DigitQuotientCycles.allCyclesValid = true)) =
+  true
+'DigitQuotientCycles.allTenPairsAllElevenOriginalLabels' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DigitQuotientCycles.certificateEquality : ∀ {α : Type} [inst : LE α],
+  (∀ (a : α), a ≤ a) →
+    (∀ {a b c : α}, a ≤ b → b ≤ c → a ≤ c) →
+      (∀ {a b : α}, a ≤ b → b ≤ a → a = b) →
+        ∀ (score : DigitQuotientCycles.Word → α) (pair : DigitQuotientCycles.Pair),
+          (∀ (pre post : DigitQuotientCycles.Word) (id : Nat) (lhs rhs : String),
+              DigitQuotientCycles.originalRules[id]? = some (lhs, rhs) →
+                score (pre ++ List.map (DigitQuotientCycles.quotientDigit pair) rhs.toList ++ post) ≤
+                  score (pre ++ List.map (DigitQuotientCycles.quotientDigit pair) lhs.toList ++ post)) →
+            ∀ (cert : DigitQuotientCycles.Certificate) (marked : Nat),
+              DigitQuotientCycles.check pair marked cert = true →
+                ∃ pre post lhs rhs,
+                  DigitQuotientCycles.originalRules[marked]? = some (lhs, rhs) ∧
+                    score (pre ++ List.map (DigitQuotientCycles.quotientDigit pair) lhs.toList ++ post) =
+                      score (pre ++ List.map (DigitQuotientCycles.quotientDigit pair) rhs.toList ++ post)
+'DigitQuotientCycles.certificateEquality' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DigitQuotientCycles.framedCertificateEquality : ∀ {α : Type} [inst : LE α],
+  (∀ (a : α), a ≤ a) →
+    (∀ {a b c : α}, a ≤ b → b ≤ c → a ≤ c) →
+      (∀ {a b : α}, a ≤ b → b ≤ a → a = b) →
+        ∀ (score : DigitQuotientCycles.Word → α) (pair : DigitQuotientCycles.Pair),
+          DigitQuotientCycles.digits.contains pair.fst = true →
+            DigitQuotientCycles.digits.contains pair.snd = true →
+              (∀ (w : DigitQuotientCycles.Word),
+                  DigitQuotientCycles.framed w = true →
+                    score (List.map (DigitQuotientCycles.quotientDigit pair) w) = score w) →
+                (∀ (pre post : DigitQuotientCycles.Word) (id : Nat) (lhs rhs : String),
+                    DigitQuotientCycles.originalRules[id]? = some (lhs, rhs) →
+                      DigitQuotientCycles.framed (pre ++ lhs.toList ++ post) = true →
+                        DigitQuotientCycles.framed (pre ++ rhs.toList ++ post) = true →
+                          score (pre ++ rhs.toList ++ post) ≤ score (pre ++ lhs.toList ++ post)) →
+                  ∀ (cert : DigitQuotientCycles.Certificate) (marked : Nat),
+                    DigitQuotientCycles.check pair marked cert = true →
+                      ∃ pre post lhs rhs,
+                        DigitQuotientCycles.originalRules[marked]? = some (lhs, rhs) ∧
+                          DigitQuotientCycles.framed (pre ++ lhs.toList ++ post) = true ∧
+                            DigitQuotientCycles.framed (pre ++ rhs.toList ++ post) = true ∧
+                              score (pre ++ lhs.toList ++ post) = score (pre ++ rhs.toList ++ post)
+'DigitQuotientCycles.framedCertificateEquality' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DigitQuotientCycles.checkedCase : ∀ {pair : DigitQuotientCycles.Pair},
+  pair ∈ DigitQuotientCycles.unorderedPairs →
+    ∀ {marked : Nat},
+      marked < DigitQuotientCycles.originalRules.length → ∃ cert, DigitQuotientCycles.check pair marked cert = true
+'DigitQuotientCycles.checkedCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DigitQuotientCycles.allEnumeratedFramedRulesHaveEquality : ∀ {α : Type} [inst : LE α],
+  (∀ (a : α), a ≤ a) →
+    (∀ {a b c : α}, a ≤ b → b ≤ c → a ≤ c) →
+      (∀ {a b : α}, a ≤ b → b ≤ a → a = b) →
+        ∀ (score : DigitQuotientCycles.Word → α) (pair : DigitQuotientCycles.Pair),
+          pair ∈ DigitQuotientCycles.unorderedPairs →
+            (∀ (w : DigitQuotientCycles.Word),
+                DigitQuotientCycles.framed w = true →
+                  score (List.map (DigitQuotientCycles.quotientDigit pair) w) = score w) →
+              (∀ (pre post : DigitQuotientCycles.Word) (id : Nat) (lhs rhs : String),
+                  DigitQuotientCycles.originalRules[id]? = some (lhs, rhs) →
+                    DigitQuotientCycles.framed (pre ++ lhs.toList ++ post) = true →
+                      DigitQuotientCycles.framed (pre ++ rhs.toList ++ post) = true →
+                        score (pre ++ rhs.toList ++ post) ≤ score (pre ++ lhs.toList ++ post)) →
+                ∀ (marked : Nat),
+                  marked < DigitQuotientCycles.originalRules.length →
+                    ∃ pre post lhs rhs,
+                      DigitQuotientCycles.originalRules[marked]? = some (lhs, rhs) ∧
+                        DigitQuotientCycles.framed (pre ++ lhs.toList ++ post) = true ∧
+                          DigitQuotientCycles.framed (pre ++ rhs.toList ++ post) = true ∧
+                            score (pre ++ lhs.toList ++ post) = score (pre ++ rhs.toList ++ post)
+'DigitQuotientCycles.allEnumeratedFramedRulesHaveEquality' depends on axioms: [propext, Classical.choice, Quot.sound]
+MacroSuffixTransport.transport : ∀ (pre tail : MacroSuffixTransport.Word),
+  MacroSuffixTransport.Steps (pre ++ MacroSuffixTransport.Letter.B :: tail)
+    (pre ++ MacroSuffixTransport.Letter.P :: tail) 1 (List.length tail)
+'MacroSuffixTransport.transport' does not depend on any axioms
+
+All three modules and all six exported theorem checks passed.

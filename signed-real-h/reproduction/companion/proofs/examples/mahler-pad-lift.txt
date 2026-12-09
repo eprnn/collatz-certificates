@@ -1,0 +1,6 @@
+q=3: D=139, num=868, k0=34, period=138, M=966, B-width=1518
+S2 widths (0,1932) reverse to B S1 widths (1518,966) in 552 legal inverse steps.
+3-adic congruence certified at all 138 reverse block boundaries, depth falling from 1932 to 966.
+Both head 0 offsets and head 1 represented values checked.
+Offset c2+9: one inverse b succeeds; next requires 8 mod 9 and gets 7.
+Offset 0: first inverse b requires 8 mod 9 and gets 0; full real inverse offset is strictly negative.

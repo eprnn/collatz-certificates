@@ -1,0 +1,12 @@
+1022 macro schedules through suffix length 8, including nonempty prefix.
+Every schedule restores its suffix and uses exactly |V| swaps and one base gadget.
+S2 equals P S1 exactly. Literal swap counts: {'f0': 244398, 'f1': 244398, 'f2': 244398, 't0': 244398, 't1': 244398, 't2': 244398}.
+Literal base, with prefix tf0 preserved: ff=138, ttt=414, carries=2197995.
+This control uses the Leb(2,4)->Orb5(1,4) coupling.
+The normalized coupling leaves the scalar readout unspecified. This exact coupling uses row e0 and an all-ones column:
+{'f': ('0', '0', '0', '0'), 't': ('0', '0', '0', '0'), '0': ('1/4', '1/4', '0', '1/4'), '1': ('0', '0', '1/4', '0'), '2': ('0', '0', '0', '0')}
+Six-state null model: LfffR -> Lf0R scores 0 -> 0; no positive uniform ff gap.
+Orbit exit 139: LffR -> L0R scores 0 -> 1; no positive uniform ff gap.
+Leb-to-Orbit(5) selected readout: LffR -> L0R scores 4 -> 19/4; no positive uniform ff gap.
+All literal firings: a=2198547, b=1466388, exact expected difference at n=8: 29323620.
+ffR only: a=138, b=0, exact expected difference at n=8: 552.

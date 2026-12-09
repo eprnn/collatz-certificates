@@ -1,0 +1,8 @@
+f0: requested 0f00, phase=1/55, grid=20x20, firings before/marked/after=58/1/341; outside phase=54/55 misses request.
+f1: requested 0tf10, phase=1/5, grid=4x4, firings before/marked/after=8/1/7; outside phase=4/5 misses request.
+f2: requested 0f2f0, phase=2/17, grid=8x16, firings before/marked/after=21/1/106; outside phase=1/17 misses request.
+t0: requested 01t00, phase=5/29, grid=28x28, firings before/marked/after=110/1/673; outside phase=1/29 misses request.
+t1: requested 0t120, phase=5/19, grid=18x18, firings before/marked/after=69/1/254; outside phase=1/19 misses request.
+t2: requested 0ft210, phase=7/47, grid=23x23, firings before/marked/after=86/1/442; outside phase=1/47 misses request.
+Signed reset score: 1021 short rule occurrences checked; f1 -> 0t drops 9 -> 8.
+M0 is a nonzero outer product, hence rank exactly 1; g(f^n01)=16*2^n.

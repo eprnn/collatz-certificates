@@ -1,0 +1,843 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{booktabs,microtype,graphicx,needspace,array,tabularx,placeins}
+\usepackage{research-paper}
+
+\newcommand{\code}[1]{{\normalfont\texttt{#1}}}
+\newcommand{\bin}{\operatorname{bin}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\core}{\operatorname{core}}
+\newcommand{\JSR}{\operatorname{JSR}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Leb}{\operatorname{Leb}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\cone}{\operatorname{cone}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\intr}{\operatorname{int}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spanop}{\operatorname{span}}
+\newcommand{\tr}{\operatorname{tr}}
+
+\hypersetup{
+  pdftitle={Structural Barriers and Counter-Models for Signed Real Rational-Series Interpretations of the Rewriting System collatz-T-5or7mod8},
+  pdfauthor={Erno Pirinen},
+  pdfsubject={Structural barriers, universal binary JSR collapse, exact-carry quotient pointedness, extensions of Nashida's binary value-level exclusions, explicit counter-models, and two open problems for signed real rational-series interpretations of the rewriting system collatz-T-5or7mod8 (H)},
+  bookmarksopen=true,
+  bookmarksopenlevel=1
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{problem}{Open Problem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\begin{document}
+
+\ResearchTitle{Structural Barriers and Counter-Models for Signed Real Rational-Series Interpretations of the Rewriting System \texttt{collatz-T-5or7mod8}}{Irreducible, Exact-Carry, Universal Binary JSR, and Quotient-Pointedness Barriers, Extensions of Nashida's Binary Value-Level Exclusions, and Two Open Problems}{Erno Pirinen}{9 December 2026 \textperiodcentered\ Preprint, not peer reviewed}
+
+\begin{abstract}
+Our earlier unrefereed preprint~\cite{Pir26c} proved no entrywise nonnegative real matrix interpretation removes any rule of $H$ (\code{collatz-T-5or7mod8}). We study finite-dimensional signed real rational-series interpretations (unrestricted signs, scalar weakness); whether any uniformly drops a rule of $H$ remains open. We prove four signed-series barriers: (1)~linearly irreducible nonnegative signed series force framed equalities for all rules, and single-cone irreducible $H$-interpretations exclude uniform drops and force per-rule equalities; (2)~exact-carry signed series force literal equalities and, when nonnegative, uniform bounds on the actual pads; (3)~in a minimal realization, every nonzero nonnegative carry- and left-weak series has binary joint spectral radius equal to its binary-mean spectral radius; (4)~modulo the maximal exact-carry subspace, the projected reachable cone is proper, and for minimal nonnegative deep-pad series an Auerbach--AM-GM bound excludes low-rate inexact quotients above a pad-index threshold linear in dimension. Section~7 extends Nashida's binary value-level exclusions to residue-conditioned window-additive potentials with arbitrary bounded remainders on the core and nonprimitive strongly connected nonnegative binary realizations, with Farkas certificates for $27$ families. Nine models mark hypothesis boundaries, isolating two open routes and two open problems. Five proofs are sketched (full proofs in companion archive); Lean~4 checks two combinatorial companions.
+\end{abstract}
+
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+% ============================================================================
+
+Yolcu, Aaronson, and Heule~\cite{YAH23} encoded the Collatz conjecture as termination of the eleven-rule mixed binary--ternary string-rewriting system \code{collatz-T} ($T$)~\cite[Theorem~3.17, arXiv~v3 numbering]{YAH23}, and stated the weaker conjecture that every nonconvergent Collatz trajectory meets $5$ or $7 \bmod 8$~\cite[Conjecture~4.14, arXiv~v3 numbering]{YAH23}, equivalently that the partial map $H(n) = 3n/4$ ($n \equiv 0 \bmod 4$), $H(n) = (9n+1)/8$ ($n \equiv 7 \bmod 8$), undefined otherwise, is convergent~\cite[(10) and Proposition~4.15, arXiv~v3 numbering]{YAH23}. The corresponding problem \code{collatz-T-5or7mod8} ($H$) of the Termination Problem Database~\cite{TPDB} replaces the two right rules of $T$ by two rules that apply $H$; its eleven rules over the alphabet $\Sigma = \{L, R\} \cup \Sigma_D$ ($\Sigma_D = \{f, t, 0, 1, 2\}$) are
+\begin{equation}\label{eq:H-rules}
+H \;=\; \left\{
+\begin{aligned}
+&\text{Carries } A: && f0 \to 0f,\quad f1 \to 0t,\quad f2 \to 1f,\quad t0 \to 1t,\quad t1 \to 2f,\quad t2 \to 2t,\\
+&\text{Left } B_H: && L0 \to Lt,\quad L1 \to Lff,\quad L2 \to Lft,\\
+&\text{Right } R_H^{\mathrm{bd}}: && ffR \to 0R,\quad tttR \to 22R.
+\end{aligned}
+\right.
+\end{equation}
+For $n \ge 8$ with $n \equiv 0 \bmod 4$ or $n \equiv 7 \bmod 8$, the framed word $L \bin(n) R$ rewrites in $H$ to $L \bin(H(n)) R$~\cite[Lemma~2.3(ii)]{Nas26r5}, so termination of $H$ implies convergence of the map $H$ (the orbits through $4$ and $7$ stop after at most two steps) and hence~\cite[Conjecture~4.14, arXiv~v3 numbering]{YAH23}, by~\cite[Proposition~4.15, arXiv~v3 numbering]{YAH23}; this conjecture follows from the Collatz conjecture but is not known to imply it. Every single-rule deletion $H \setminus \{r\}$ terminates on all words~\cite{Pir26c}; for $T$, all eleven deletions were proved terminating in~\cite[Section~4.3]{YAH23}. Consequently, removing even a single rule of $H$ by a well-founded interpretation would prove termination of $H$, and with it~\cite[Conjecture~4.14, arXiv~v3 numbering]{YAH23}.
+
+A line of recent barrier theorems has ruled out progressively larger classes of matrix and weighted-automaton interpretations (in the sense of~\cite{HW06,Wal07,EWZ08,Wal15}; joint spectral radius techniques~\cite{MMNWZ11}; core classes~\cite{THLW26}) for $T$ and $H$: two-coordinate obstructions for nonnegative real affine interpretations on $T$ (with an all-dimension auxiliary-rule result under contraction of $f$, as summarized in~\cite[p.~2]{Nas26II})~\cite{Val26}; nonnegative real affine interpretations of any dimension of $T$, $T^{\mathrm{rev}}$, and a twelve-rule system $R_H$ simulating $H$ (for $R_H$, among the blocks relevant for the residue classes of the entangled component of $H^{(3)}$ (in the notation of~\cite{Nas26II})) whose relevant block of maximal growth satisfies a primitivity condition~(P), forcing growth rate at most~$0$~\cite[Theorem~4.1, Proposition~6.1]{Nas26II}, resting on a value-level barrier for digit automata covering $H$ itself~\cite[Theorem~8.1(ii), Corollary~8.4]{Nas26I}; arctic interpretations over the natural numbers, of any dimension, with finite top-left entries, removing no rule of $T$, $H$ or their reversals and no used rule of $R_H$~\cite[Theorem~3.1]{Nas26r5} (see also~\cite{FW26a} for the cases $\{1\}, \{5\}, \{7\}, \{5, 7\} \bmod 8$); monotone natural-number interpretations of $T$ and $T^{\mathrm{rev}}$~\cite[Theorem~9.2]{Nas26r5}, the case of $H$ being left open there~\cite[Q5(a)]{Nas26r5} and treated, except for argument filters and dependency pairs of $R_H$, in~\cite{LWFW26}; nonnegative real sum-product readers whose recurrent growth rate $\Gamma_{\mathrm{lo}}$ is positive~\cite{FW26}; and, in our own unrefereed preprints, \emph{arbitrary finite-dimensional entrywise nonnegative real matrix interpretations} ($\{M_s\} \subset \mathbb{R}_{\ge 0}^{d \times d}$, arbitrary reducible support, no diagonal or growth bound) on both $T$~\cite{Pir26b} and $H$~\cite{Pir26c}.
+
+\paragraph{The signed real rational-series frontier.}
+Entrywise nonnegativity is a coordinate-basis restriction rather than an intrinsic property of a scalar scoring function $g : \Sigma_D^* \to \mathbb{R}_{\ge 0}$ (cf.\ polyhedral-cone interpretations~\cite{Wal15}). For every minimal nonnegative rational series, the digit matrices automatically preserve its proper reachable cone $K_{\min}$ (Definition~\ref{def:series}); the genuine structural boundary beyond entrywise $\mathbb{R}_{\ge 0}^{d \times d}$ lies between \emph{cone-monotone rule differences} (every matrix difference $M_{\ell_r} - M_{r_r}$ preserves a single proper cone $K$) and \emph{scalar weakness} (decrease holds only after pairing with $\ell$ and $z$):
+\[
+  \underbrace{\text{entrywise-ordered } \mathbb{R}_{\ge 0}^{d \times d}}_{\text{rule diffs.\ } \ge 0 \text{ entrywise \cite{Pir26c}}}
+  \;\subsetneq\;
+  \underbrace{\text{cone-monotone rule diffs.\ on } K}_{\text{irred.\ on } H \text{ in Prop.~\ref{prop:cone-irred}, Cor.~\ref{cor:cone-equality}}}
+  \;\subsetneq\;
+  \underbrace{\text{signed series } g(w) = \ell M_w z\,.}_{\text{unrestricted } M_s \in \mathbb{R}^{d \times d},\;\text{scalar-weak on } H}
+\]
+Throughout this paper, \emph{signed} means that the digit matrices $M_s \in \mathbb{R}^{d \times d}$ (and boundary vectors $\ell, z$) have unrestricted real entry signs; we state $g \ge 0$ explicitly wherever nonnegativity of the scalar series is assumed (Theorem~\ref{thm:mahler}(1) and the core constant in Theorem~\ref{thm:mahler}(3) do not require $g \ge 0$). In the scalar-weak class, we ask only that $g(w) = \ell M_w z$ be a finite-dimensional real rational series (cf.~\cite{BR11}) decreasing weakly in scalar evaluation on every legal framed rewrite of $H$ ($g(u \ell_r v) \ge g(u r_r v)$ for $r \in A$; $g(d v) \ge g(\alpha v)$ for $L d \to L \alpha \in B_H$; $g(u ff) \ge g(u 0)$ and $g(u ttt) \ge g(u 22)$). A rule $r \in H$ is \emph{uniformly strictly oriented} (with margin $\delta > 0$) if every legal framed firing of $r$ drops $g$ by at least $\delta$; more weakly, $r$ is \emph{everywhere strictly oriented} if every legal framed firing of $r$ has strict decrease (no equality occurrence).
+
+Allowing arbitrary matrix signs removes the main technical pillars of~\cite{Pir26c}: individual matrix entries can cancel, internal carry differences $M_{ed} - M_{d'e'}$ need not preserve a common cone, irreducible components of the support graph no longer exist, and nonnegative scalar-weak series can exhibit negative mixed differences. Indeed, the unrestricted signed barrier---whether \emph{any} finite-dimensional signed real rational series $g \ge 0$ can uniformly drop a rule of $H$---remains open.
+
+\paragraph{Main contributions and organization.}
+This paper establishes four structural barriers for signed real rational-series interpretations of $H$, extends Nashida's binary value-level exclusions in two directions, gathers necessary conditions that any putative witness must satisfy, maps nine explicit models showing why naive extensions of~\cite{Pir26c} fail, and isolates two self-contained open problems:
+\begin{enumerate}\setlength{\itemsep}{2pt}
+  \item \textbf{Theorem~\ref{thm:irred} (Irreducible signed barrier, Section~\ref{sec:irred}):} If the five real digit matrices have no nonzero proper common invariant real subspace and $g \ge 0$ is nonzero and full-$H$-weak, then either a pure binary or pure ternary word has zero matrix, or $\dim V = 1$ and $M_s = I$ for all $s \in \Sigma_D$. In either case every rule of $H$ has a framed equality occurrence. Companion results close the $K$-irreducible single-proper-cone class on $H$ without linear irreducibility (Proposition~\ref{prop:cone-irred} for uniform drops on $H$; Corollary~\ref{cor:cone-equality} for literal per-rule equalities on $H$).
+  \item \textbf{Theorem~\ref{thm:mahler} (Exact-carry signed barrier, Section~\ref{sec:mahler}):} If a finite-dimensional real series $g$ (arbitrary signs, arbitrary dimension, no irreducibility) is full-$H$-weak and \emph{exact} on all six contextual carries, then every rule of $H$ has a literal framed equality occurrence (without assuming $g \ge 0$), and when $g \ge 0$, the periodic pads $S_j^{(q)}$ of~\cite{Pir26c} are uniformly bounded over \emph{all} digit prefixes $W$ for any fixed $q \ge 3$ and $j \ge j_0$. Further results in Section~\ref{sec:mahler} for minimal nonnegative $g$ establish all-eleven equality barriers whenever a literal separator has rank $\le 1$ or compact normalized invertible returns (Proposition~\ref{prop:returns}), plus, for a minimal carry-exact $h \ge 0$ with a ternary pad $\Pi$ ($|\Pi| = p$) and a binary pad $B$ satisfying $B \Pi \to_A^* \Pi B$, $h(w \Pi) = r h(w)$, and $h(w B) \ge r h(w)$, the pad-rate lower bound $r \ge \rho(Q)^p$, more precisely $\rho(Q) \le \JSR_3(h) = r^{1/p}$ (Lemma~\ref{lem:exact-tail}).
+  \item \textbf{Theorem~\ref{thm:jsr} (Universal binary JSR collapse, Section~\ref{sec:jsr}):} In its minimal realization, for \emph{every} nonzero signed real rational series $h \ge 0$ (arbitrary reducible dimension, inexact carries, no cone or right-rule assumptions) weakly orienting the six carries $A$ and three left rules $B_H$, the binary joint spectral radius collapses unconditionally to the binary mean:
+  \[
+    \JSR(M_f, M_t) \;=\; \rho(P) \;=\; A_h.
+  \]
+  This closes the upper-bound half of the deep-pad setting (Corollary~\ref{cor:jsr-pad}).
+  \item \textbf{Theorem~\ref{thm:auerbach} (Automatic quotient pointedness and low-rate $q$-after-$d_h$ closure, Section~\ref{sec:auerbach}):} For the $Q$-stationary extraction $\Psi_Q$ of any minimal nonzero nonnegative carry-weak series with $B_h > 0$, the closed projected reachable cone modulo the maximal exact-carry subspace $W_{\mathrm{exact}}$ is \emph{automatically proper}, with no cone or polyhedral hypothesis (Lemma~\ref{lem:pointed}). Pairing this with a universal $k$-letter Auerbach--AM-GM periodic-word ceiling at exact integer window $L_{\mathrm{inj}} = \lceil \log_k D \rceil$ shows that any minimal nonzero nonnegative $d_h$-dimensional deep-pad series $h \ge 0$ weakly orienting $A$ and $B_H$ with low-rate quotient $\rho(\check{Q}|_{W_{\mathrm{inex}}}) \le \frac{1}{3} r_q^{1/|\Pi_q|}$ obeys $d_2 \ge \ord_{D_q}(3)$ whenever $\check{y}^* \notin W_{\mathrm{exact}}$, forcing exact carries on $\Psi_Q$ and $B_h \le 1$ once $q \ge \max(3, \lceil d_h/2 \rceil + 1)$.
+\end{enumerate}
+
+Section~\ref{sec:prelim} fixes notation, periodic pads, and the direct mixed-power left wall (Lemma~\ref{lem:leftwall}). Section~\ref{sec:tritfree} restates Nashida's canonical-string binary reduction~\cite[Lemma~2.3(ii)]{Nas26r5} for signed weak scores (Lemma~\ref{lem:reduction}), extends~\cite[Theorem~5.5]{Nas26r5}, \cite[Theorem~7.1]{Nas26II}, and~\cite[Theorem~8.1(ii), Corollary~8.4]{Nas26I} to residue-conditioned window-additive potentials with arbitrary bounded remainders agreeing on $\core_s$ alone, with the margin on either branch, and to nonprimitive strongly connected nonnegative binary realizations (Proposition~\ref{prop:tritfree}(a)--(b)), and records exact rational Farkas certificates for $27$ linear $2$-regular families (Remark~\ref{rem:farkas}). Section~\ref{sec:necessary} collects necessary conditions that any putative witness must satisfy. Section~\ref{sec:controls} tabulates nine explicit models and what each rules out. Section~\ref{sec:open} states Open Problems~\ref{prob:signed} and~\ref{prob:tritfree} in self-contained form.
+
+\paragraph{Proof distribution, formalization scope, and companion archive.}
+Lemma~\ref{lem:leftwall}, Theorem~\ref{thm:irred}, Corollary~\ref{cor:cone-equality} (exact-carry part; the equality part invokes Theorem~\ref{thm:mahler}(1)), Theorem~\ref{thm:jsr}, Corollary~\ref{cor:jsr-pad}, Lemmas~\ref{lem:psiQ}--\ref{lem:pointed}, Theorem~\ref{thm:auerbach}(1), Lemma~\ref{lem:reduction}, Proposition~\ref{prop:tritfree}(a)--(b), Proposition~\ref{prop:odd-twist}, and Proposition~\ref{prop:pole} are proved in full in this paper; Lemma~\ref{lem:exact-tail} and Theorem~\ref{thm:auerbach}(2) are proved in full here given Steps~1--2 of Theorem~\ref{thm:mahler}, whose proof is sketched here (Step~1 also invokes~\cite{SS19}) and written in full in the companion archive. Five analytic results---Proposition~\ref{prop:cone-irred}, Theorem~\ref{thm:mahler} (Steps~1--4), Proposition~\ref{prop:returns}, Proposition~\ref{prop:macro}, and Proposition~\ref{prop:sensitivity}---are presented here in proof-sketch form; their full written proofs are indexed in \code{companion/proofs/README.md} of the accompanying edition~\code{v1.18.0} companion release~\cite{Pir26d}. Lean~4 verification covers strictly two finite combinatorial companions in~\cite{Pir26d}: the $110$ labeled digit-quotient cycles and framed-equality implication (\code{DigitQuotientCycles.lean} and \code{DigitQuotientCycleSoundness.lean}), and the abstract macro-suffix move-count recursion---one base move and $|V|$ carry swaps (\code{MacroSuffixTransport.lean}). Two steps connecting the Lean~4 companions to Section~\ref{sec:necessary} are written arguments outside Lean: one-position edit invariance implies global symbol-replacement invariance, and a literal framed equality occurrence of a rule excludes a uniform positive drop on it (likewise, drop accounting from move counts in Proposition~\ref{prop:macro} is a written argument). All code and data---the Lean~4 files, the $27$ exact rational Farkas certificates and independent checker of Remark~\ref{rem:farkas}, exact verification scripts for Models~1--9, and the reproducible figure generator \code{make\_paper\_figures.py}---are distributed in~\cite{Pir26d}. External theorems invoked are Rudolph's positive-entropy $(\times 2, \times 3)$ rigidity theorem~\cite{Rud90}, the Sch\"afke--Singer consistent Mahler gauge theorem~\cite[Theorem~13, case~2M, and item~3 of the Remark after it (arXiv~v2 numbering, p.~23)]{SS19}, the Berger--Wang joint spectral radius formula~\cite{BW92}, extremal contractive norms~\cite{RS60,Bar88}, Auerbach's lemma~\cite{Tay47}, and finite-dimensional cone Perron--Frobenius theory~\cite{ST}. Based on our review of the Collatz rewriting barrier literature~\cite{YAH23,Val26,Nas26I,Nas26II,Nas26r5,FW26a,FW26b,LWFW26,FW26,Pir26b,Pir26c} as of 9~December 2026, we know of no earlier barrier for interpretations of $H$ by real matrices of unrestricted sign (Sections~\ref{sec:irred}--\ref{sec:auerbach} and~\ref{sec:necessary}). Section~\ref{sec:tritfree} builds on Nashida's value-level reduction through canonical strings~\cite[Section~2]{Nas26II}, \cite[Lemmas~2.3 and~5.2]{Nas26r5} and extends his exclusions of window-additive~\cite[Theorem~7.1]{Nas26II}, max-plus-automaton~\cite[Theorems~3.6 and~5.5]{Nas26r5}, and primitive nonnegative digit-automaton~\cite[Theorem~8.1(ii), Corollary~8.4]{Nas26I} ranking functions; Open Problem~\ref{prob:tritfree} is related to his questions~\cite[Q3]{Nas26I}, \cite[Q1]{Nas26II}; and Models~1 and~5 are variants of his residue-mask examples~\cite[Example~4.7, Proposition~9.5]{Nas26r5}.
+
+% ============================================================================
+\section{Preliminaries, Periodic Pads, and the Direct Mixed-Power Left Wall}
+\label{sec:prelim}
+% ============================================================================
+
+Let $\Sigma_D = \{f, t, 0, 1, 2\}$ denote the digit alphabet, partitioned into binary digits $\{f, t\}$ (values $0, 1$) and ternary digits $\{0, 1, 2\}$ (values $0, 1, 2$). For a word $w \in \Sigma_D^*$, write $|w|_2$ and $|w|_3$ for its bit and trit counts, $M(w) := 2^{|w|_2} 3^{|w|_3}$ for its mixed radix, $o(w) \in \{0, \dots, M(w) - 1\}$ for its mixed-radix offset initialized at $0$ ($o(\varepsilon) = 0$, $o(wf) = 2o(w)$, $o(wt) = 2o(w)+1$, $o(wd) = 3o(w)+d$), and $N(Lw) := M(w) + o(w)$ for its integer value initialized at $N(L) = 1$~\cite[(8), arXiv~v3 numbering]{YAH23}. Every positive integer $N \ge 1$ has a unique binary word $\bin(N) \in \{f, t\}^*$ (the binary digits of $N$ after its leading $1$) satisfying $N(L\bin(N)) = N$.
+
+\begin{definition}[Framed real rational series and minimal realization]
+\label{def:series}
+A \emph{framed real rational series} on $\Sigma_D^*$ (cf.~\cite{BR11}) is a function $g : \Sigma_D^* \to \mathbb{R}$ of the form $g(w) = \ell M_w z$, where $M_s \in \mathbb{R}^{d_0 \times d_0}$ ($s \in \Sigma_D$), $\ell \in \mathbb{R}^{1 \times d_0}$, $z \in \mathbb{R}^{d_0 \times 1}$, $M_\varepsilon = I_{d_0}$, and products $M_{s_1 \cdots s_m} = M_{s_1} \cdots M_{s_m}$ are taken in written order (the boundary delimiters $L, R$ being absorbed into $\ell, z$). Passing to the reachable-observable Hankel quotient yields a \emph{minimal realization} of dimension $d \le d_0$ in which $\spanop\{\ell M_u : u \in \Sigma_D^*\} = (\mathbb{R}^d)^*$ and $\spanop\{M_v z : v \in \Sigma_D^*\} = \mathbb{R}^d$. Whenever $g \ge 0$ on $\Sigma_D^*$ and the realization is minimal, the closed conic hull $K_{\min} := \operatorname{cl}(\cone\{M_v z : v \in \Sigma_D^*\})$ and dual observable cone $K_{\max} := \{x \in \mathbb{R}^d : \ell M_u x \ge 0\;\forall u \in \Sigma_D^*\}$ are proper (closed, convex, solid, and pointed) cones preserved by all five $M_s$, with $K_{\min} \subseteq K_{\max}$.
+\end{definition}
+
+We write $P := \frac{1}{2}(M_f + M_t)$, $Q := \frac{1}{3}(M_0 + M_1 + M_2)$, and $U_\theta := (1-\theta) P + \theta Q$ for $\theta \in (0, 1)$, and set $A_g := \rho(P)$, $B_g := \rho(Q)$, $\JSR_2(g) := \JSR(M_f, M_t)$, and $\JSR_3(g) := \JSR(M_0, M_1, M_2)$ on a minimal realization. We say $g$ is \emph{carry-weak} ($A$) if $g(u\, ed\, v) \ge g(u\, d'e'\, v)$ for all $u, v \in \Sigma_D^*$ and $(ed \to d'e') \in A$; \emph{left-weak} ($B_H$) if $g(0v) \ge g(tv)$, $g(1v) \ge g(ffv)$, and $g(2v) \ge g(ftv)$ for all $v \in \Sigma_D^*$; and \emph{full-$H$-weak} if it satisfies $A$, $B_H$, and both right inequalities $g(u ff) \ge g(u 0)$ and $g(u ttt) \ge g(u 22)$ for all $u \in \Sigma_D^*$.
+
+\paragraph{Periodic pads and the deep-pad terminal.}
+For each integer $q \ge 3$, consider the Collatz branch composition $b^q \circ a$ of the two guarded branches $a(x) := 3x/4$ and $b(x) := (9x + 1)/8$ of $H$~\cite[(10), arXiv~v3 numbering]{YAH23} (see also~\cite[Section~2]{Pir26c}). Its unique rational fixed point is $-\mathrm{num}_q / D_q$, where $\mathrm{num}_q := 4(9^q - 8^q)$ and
+\[
+  D_q \;:=\; 3^{2q+1} - 2^{3q+2} \;=\; 3(9^q - 8^q) - 8^q \;>\; 3^{2q-2}, \qquad \gcd(D_q, 6) = 1.
+\]
+The fraction $-\mathrm{num}_q / D_q$ is always reduced: since $3(9^q - 8^q) - D_q = 8^q$ is a power of~$2$ and $D_q$ is odd, $\gcd(\mathrm{num}_q, D_q) = \gcd(4(9^q - 8^q), D_q) = 1$. Hence the fractional part $\beta_q := (\mathrm{num}_q \bmod D_q)/D_q = \{\mathrm{num}_q / D_q\} \in (0, 1)$ of $+\mathrm{num}_q / D_q$ has reduced denominator \emph{exactly} $D_q$. Setting $r_q^{\mathrm{per}} := \ord_{D_q}(2^{3q+2})$, the binary repetend $B_q \in \{f, t\}^{r_q^{\mathrm{per}}(3q+2)}$ and ternary repetend $\Pi_q \in \{0, 1, 2\}^{r_q^{\mathrm{per}}(2q+1)}$ of $\beta_q$ (each repeating the primitive period of $\beta_q$ in its base, with offsets $o(B_q) = \beta_q(2^{|B_q|} - 1)$ and $o(\Pi_q) = \beta_q(3^{|\Pi_q|} - 1)$), together with the \emph{actual terminal pads} $S_j^{(q)} \in \{0, 1, 2\}^{j |\Pi_q|}$ ($j \ge 1$, defined by $o(S_j^{(q)}) := \beta_q 3^{j |\Pi_q|} - \mathrm{num}_q / D_q$, ending in $22$), satisfy the literal $H$-derivations~\cite[Lemma~2.1]{Pir26c}
+\begin{equation}\label{eq:pad-derivations}
+  B_q \Pi_q \to_A^* \Pi_q B_q, \qquad L W B_q^k S_j^{(q)} R \to_H^* L W S_{j+k}^{(q)} R \qquad (\forall W \in \Sigma_D^*,\; j, k \ge 1),
+\end{equation}
+with length ratio $|B_q| / |\Pi_q| = (3q + 2)/(2q + 1) \le 11/7 < \log_2 3 \approx 1.58496$. Passing to a top-rate terminal eigenvector along $S_j^{(q)}$ motivates the \emph{deep-pad terminal setting}: a nonzero minimal real rational series $h(w) = \tilde{\ell} \tilde{M}_w \tilde{y}^* \ge 0$ (of minimal dimension $d_h \ge 1$) weakly orienting $A$ and $B_H$ and satisfying
+\begin{equation}\label{eq:deep-pad}
+  h(w \Pi_q) \;=\; r_q\, h(w), \qquad h(w B_q) \;\ge\; r_q\, h(w) \qquad (\forall w \in \Sigma_D^*)
+\end{equation}
+for a constant $r_q > 0$ (as distinct from an \emph{actual terminal} $S_j^{(q)}$, a concrete finite ternary suffix). This paper does not prove that a uniform drop of an original full-$H$-weak series passes to such a terminal series $h$ (nor that $h$'s spectral rates match those of the original series); Section~\ref{sec:auerbach} concerns series satisfying~\eqref{eq:deep-pad} directly. Notice that $|B_q| \log_3 2 < |\Pi_q|$: hence any simultaneous upper bound $r_q \le B_h^{|B_q| \log_3 2}$ and lower bound $r_q \ge B_h^{|\Pi_q|}$ force $B_h \le 1$.
+
+We begin with a direct mixed-power left wall that links $P$ and $Q$ under $A$ and $B_H$ alone, without any Abel limit, bulk decomposition, or cone hypothesis.
+
+\begin{lemma}[Direct mixed-power left wall]
+\label{lem:leftwall}
+Let $h(w) = \ell M_w y \ge 0$ be a real rational series in a minimal realization, weakly orienting the six carries $A$ in all digit contexts and the three left rules $B_H$ at the left boundary with every right context. Write $m(p) := \max\{m \ge 0 : 3^m \le 2^p\}$ for $p \ge 0$. For any chosen matrix norm $\|\cdot\|$, there is a constant $C > 0$ such that for every word $X$ in the two mean operators $P$ and $Q$ containing $p$ copies of $P$ and $j$ copies of $Q$,
+\[
+  \|X\| \;\le\; C\, \|Q^{j + m(p)}\|.
+\]
+In particular, writing $A_h := \rho(P)$ and $B_h := \rho(Q)$, we have $A_h^{\log_2 3} \le B_h$; if $A_h = B_h^{\log_3 2} > 0$, the maximal peripheral Jordan block size of $P$ is at most that of $Q$; if $Q^s = 0$, then $X = 0$ whenever $j + m(p) \ge s$; and for $B_h > 0$ and $\theta \in (0, 1)$,
+\[
+  \|U_\theta^n\| \;\le\; C' (n + 1)^{d_Q - 1} \bigl((1-\theta) B_h^{\log_3 2} + \theta B_h\bigr)^n,
+\]
+where $d_Q$ is the maximal peripheral Jordan block size of $Q$.
+\end{lemma}
+
+\begin{proof}
+Fix $b \ge 0$ and $m = m(b)$. For every $w \in \{f, t\}^b$, the integer $N(Lw) = 2^b + o(w) \in [2^b, 2^{b+1}) \subset [3^m, 6 \cdot 3^m)$ writes uniquely as $N(Lw) = a \cdot 3^m + r$ with $a \in \{1, 2, 3, 4, 5\}$ and $0 \le r < 3^m$. Let $c_a \in \{\varepsilon, f, t, ff, ft\}$ be the unique binary head with $N(L c_a) = a$, and let $v \in \{0, 1, 2\}^m$ be the length-$m$ ternary encoding of $r$ (leading zeros allowed). The map $w \mapsto (c_a, v)$ is injective, and $L c_a v \to_{A \cup B_H}^* L w$ by repeatedly carrying the leftmost remaining trit past preceding bits and consuming it at $L$. Averaging over $w \in \{f, t\}^b$ and filling omitted terms by nonnegativity yields, for every nonnegative suffix combination $z$,
+\[
+  h(P^b z) \;\le\; \frac{3^m}{2^b} \sum_{c \in \{\varepsilon, f, t, ff, ft\}} h(c Q^m z) \;\le\; \sum_{c \in \{\varepsilon, f, t, ff, ft\}} h(c Q^m z).
+\]
+By minimality, pick finite word bases $\{\ell M_u\}$ and $\{M_v y\}$. For any $u$ with $a$ bits and $c$ trits, $M_u \le 2^a 3^c P^a Q^c$ after sorting $QP \le PQ$ in scalar evaluation (since $6(PQ - QP) = \sum_{(ed \to d'e') \in A}(M_{ed} - M_{d'e'}) \ge 0$ in every context). Sorting the averaged prefix and $X$ together gives $h(u X v) \le 2^a 3^c h(P^{p+a} Q^{j+c} v)$, and applying the first display bounds every such observation by a finite sum of pairings against $Q^{j + c + m(p+a)}$. Since $0 \le c + m(p+a) - m(p) \le c + a$ independently of $p$, finite-basis norm equivalence yields $\|X\| \le C \|Q^{j + m(p)}\|$. Taking $X = P^p$ and $p$-th roots gives $A_h \le B_h^{\log_3 2}$; at equality $B_h^{m(p) - p \log_3 2}$ stays bounded above and below, forcing $d_P \le d_Q$; expanding $U_\theta^n$ over all $\binom{n}{p}$ schedules and summing by the binomial theorem yields the final estimate.
+\end{proof}
+
+% ============================================================================
+\section{Irreducible Signed Rational Series and Any-Proper-Cone Closure}
+\label{sec:irred}
+% ============================================================================
+
+Our first main theorem settles the real-linearly irreducible signed case.
+
+\begin{theorem}[Irreducible signed real rational-series barrier]
+\label{thm:irred}
+Let $V$ be a nonzero finite-dimensional real vector space, and let $g(w) = \ell M_w z$ be a nonzero framed real rational series with $g(w) \ge 0$ for every $w \in \Sigma_D^*$ that weakly orients all eleven rules of $H$ in every permitted framed context. Entries of $M_s, \ell, z$ may have arbitrary signs. Assume that the five real digit matrices $\{M_s\}_{s \in \Sigma_D}$ have no nonzero proper common invariant real subspace. Then either:
+\begin{enumerate}\setlength{\itemsep}{1pt}
+  \item some pure binary or pure ternary word $u$ satisfies $M_u = 0$; or
+  \item $\dim V = 1$ and $M_s = I$ for every $s \in \Sigma_D$.
+\end{enumerate}
+In either case, every one of the eleven rules of $H$ has a literal framed occurrence with equal scores on both sides (excluding even pointwise strict orientation without a uniform gap). Under the six carry inequalities $A$ alone, the same dichotomy holds with two positive scalar multipliers $(a, b)$---one for each radix---in alternative~(2).
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: From scalar carry inequalities to exact operator carries.}
+Let $K := \operatorname{cl}(\cone\{M_y z : y \in \Sigma_D^*\})$ and $K_{\max} := \{v' \in V : \ell M_x v' \ge 0\;\forall x \in \Sigma_D^*\}$. By real-linear irreducibility, the orbits of $z \ne 0$ and $\ell \ne 0$ span $V$ and $V^*$ respectively; hence $K$ is solid, $K_{\max}$ is pointed, $K \subseteq K_{\max}$ by $g \ge 0$, and both are proper cones preserved by every $M_s$. Every carry difference $D = M_{ed} - M_{d'e'}$ maps $K$ into $K_{\max}$.
+
+Set $S := P + Q$. Because every digit appears in $S$ with positive weight, any $S$-invariant face of $K$ is invariant under all five digits, and its linear span is a common invariant real subspace; hence $S$ is $K$-irreducible (and $S^T$ is $K_{\max}^*$-irreducible). If $S = 0$, every digit vanishes on $K$ by pointedness, giving~(1). Otherwise, cone Perron--Frobenius theory~\cite{ST} yields a simple eigenvalue $\rho > 0$ with $S v = \rho v$, $\pi S = \rho \pi$, $v \in \intr K$, $\pi \in \intr K_{\max}^*$, and $\pi v = 1$. Summing all six carry differences gives $\sum D = 6(PQ - QP) = 6(PS - SP)$, so $\sum \pi D v = 0$. Since each $D v \in K_{\max}$ and $\pi \in \intr K_{\max}^*$, every $D v = 0$. Because $v \in \intr K$, every direction $u' \in V$ satisfies $v \pm \varepsilon u' \in K$ for small $\varepsilon > 0$, whence $\pm \varepsilon D u' \in K_{\max}$; pointedness of $K_{\max}$ forces $D u' = 0$, so $D = 0$ identically.
+
+Exact carries imply that $P$ and $Q$ commute with $S$. Simplicity of $\rho$ yields $P v = a v$, $Q v = b v$, $\pi P = a \pi$, $\pi Q = b \pi$ with $a, b \ge 0$ and $a + b = \rho$. If $a = 0$ or $b = 0$, all digits of that radix annihilate the interior point $v$ and hence vanish on $V$, giving~(1). Assume henceforth $a, b > 0$.
+
+\emph{Step 2: Jointly ergodic $(\times 2, \times 3)$-invariant measure.}
+Normalize $A_e := M_e / (2a)$ ($e \in \{f, t\}$) and $A_d := M_d / (3b)$ ($d \in \{0, 1, 2\}$). Exact carries imply that the nonnegative mass $\pi A_w v$ of a word $w$ with $i$ bits and $j$ trits depends only on its mixed-radix grid cell $k \in \{0, \dots, 2^i 3^j - 1\}$, refines consistently because $(P/a) v = (Q/b) v = v$, and has empty mass $\pi v = 1$. Thus these masses define a probability measure $\tilde{\mu}$ on the compact inverse limit $\Omega = \varprojlim (\mathbb{Z}/2^i 3^j \mathbb{Z})$ under the digit-refinement bonding maps $\mathbb{Z}/2^{i+1} 3^j \mathbb{Z} \to \mathbb{Z}/2^i 3^j \mathbb{Z}$ ($k \mapsto \lfloor k/2 \rfloor$) and $\mathbb{Z}/2^i 3^{j+1} \mathbb{Z} \to \mathbb{Z}/2^i 3^j \mathbb{Z}$ ($k \mapsto \lfloor k/3 \rfloor$), invariant under the commuting shift maps $\sigma_2, \sigma_3$ (since $\pi(P/a) = \pi(Q/b) = \pi$) and projecting to a $(\times 2, \times 3)$-invariant Borel probability measure $\mu$ on $\mathbb{R}/\mathbb{Z}$. For cylinders $w$ (at level $(i, j)$) and $u$, and $r \ge i, s \ge j$, the correlation is $\pi A_w (P/a)^{r-i} (Q/b)^{s-j} A_u v$. Both $P/a$ and $Q/b$ preserve $K$ and fix the interior order unit $v$, so their powers are bounded and their commuting Ces\`aro projections exist; their product projects onto the common fixed subspace inside $\ker(S - \rho I) = \mathbb{R} v$ while fixing $\pi$, so it equals $v \pi$. Double Ces\`aro averaging therefore factorizes correlations on cylinder indicators, proving joint ergodicity of $\tilde{\mu}$ and hence of $\mu$.
+
+\emph{Step 3: Atomic vs.\ positive-entropy dichotomy.}
+If $\mu$ has an atom, the finite nonempty set of atoms of maximal mass is permuted by both $\times 2$ and $\times 3$, hence carries full mass by joint ergodicity. Picking a sufficiently fine closed dyadic cell avoiding this finite set and the seam at $0$ gives a binary word $u$ with $\pi M_u v = 0$; interiority of $\pi \in \intr K_{\max}^*$ and $v \in \intr K$ forces first $M_u v = 0$ and then $M_u = 0$, giving~(1).
+
+If $\mu$ is nonatomic, all grid endpoints are $\mu$-null, so cylinder masses agree with half-open interval masses. Compactness of $\{y \in K : \pi y = 1\}$ and $v \in \intr K$ supply $C \ge 1$ with $y \le_K C \pi(y) v$ for all $y \in K$, yielding the uniform submultiplicativity
+\[
+  \mu([uw]) \;=\; \pi A_u A_w v \;\le\; C (\pi A_u v)(\pi A_w v) \;=\; C \mu([u]) \mu([w])
+\]
+for all binary words $u, w$. By nonatomicity and compactness, choose $n$ so that $\mu_{\max} := \max_{|u| = n} \mu([u])$ obeys $C \mu_{\max} < 1$. Then every $kn$-cylinder has mass at most $\mu_{\max}(C\mu_{\max})^{k-1}$, giving binary Shannon entropy rate $h(\mu, \times 2) \ge \frac{1}{n} \log(1/(C\mu_{\max})) > 0$. By Rudolph's theorem~\cite{Rud90}, $\mu = \Leb$.
+
+\emph{Step 4: Operator recovery and boundary collapse.}
+Lebesgue measure gives $\pi M_w v = a^{|w|_2} b^{|w|_3}$ for all $w$. Writing $B_e := M_e / a$ and $B_d := M_d / b$, we obtain $\pi B_x (B_s - I) B_y v = 0$ for all $x, y, s$. By real-linear irreducibility, the orbits of $v$ and $\pi$ span $V$ and $V^*$, forcing $B_s = I$ for every $s \in \Sigma_D$. Scalar operators on an irreducible real module force $\dim V = 1$. Under carries alone this yields alternative~(2) with $(a, b)$. Under full $H$-weakness, $g(\varepsilon) = \ell z > 0$, and testing $L0 \to Lt$, $L1 \to Lff$, $ffR \to 0R$, $tttR \to 22R$ at empty context yields $b \ge a$, $b \ge a^2$, $a^2 \ge b$, $a^3 \ge b^2$, forcing $a = b = 1$. In branch~(1), placing a zero word on a free side of any rule yields equal zero scores on both sides.
+\end{proof}
+
+\begin{remark}[Scope controls for Theorem~\ref{thm:irred}]
+Both interiority steps in Step~1 are essential (boundary points of $K_{\max}^*$ or $K$ break $\pi Dv = 0 \implies Dv = 0$ or $Dv = 0 \implies D = 0$). Under carries alone, the finite $(\times 2, \times 3)$-orbits of $1/m \pmod 1$ for $m \in \{5, 7, 11, 13\}$ yield genuinely irreducible atomic realizations of dimensions $4, 6, 10, 12$ whose matrix algebras are full real matrix algebras (dimensions $16, 36, 100, 144$), with $M_{f^3} = 0$ ($m = 5, 7$) and $M_{f^4} = 0$ ($m = 11, 13$). Finally, taking $M_s = \operatorname{diag}(1, 1/2, 1/2)$ with $\ell = (1, 0, 0), z = (1, 0, 0)^T$ is cone-irreducible for the $3$-dimensional Lorentz cone (not the positive orthant), with constant score $1$ and invertible matrices in dimension~$3$, illustrating why real-linear irreducibility cannot be replaced by cone irreducibility alone without passing to a Hankel quotient.
+\end{remark}
+
+Restricting natural-number matrix interpretations to an invariant polyhedral domain (with Farkas certificates for invariance and compatibility) is the method of~\cite{Wal15}, which lists negative coefficients as an open extension~\cite[Extensions: Negative Coefficients, p.~331]{Wal15}; when all digit matrices (of arbitrary real signs) and rule differences of $H$ preserve a single proper cone $K \subset \mathbb{R}^d$ (for example a Lorentz or positive-semidefinite cone; admitting arbitrary proper cones includes the standard orthant as a choice), cone irreducibility alone closes $H$ without linear irreducibility:
+
+\begin{proposition}[Irreducible single-proper-cone barrier on $H$]
+\label{prop:cone-irred}
+Let $K \subset \mathbb{R}^d$ be a finite-dimensional proper cone, and suppose all digit matrices $\{M_s\}_{s \in \Sigma_D}$, a readout $\lambda \in K^*$ and terminal $z \in K$, and all eleven rule matrix differences of $H$ preserve $K$ (meaning $(M_{ed} - M_{d'e'})K \subseteq K$, $\lambda(M_d - M_\alpha) \in K^*$ for $L d \to L \alpha \in B_H$, and $(M_{ff} - M_0)z, (M_{ttt} - M_{22})z \in K$), and suppose the averaged digit operator $U = \frac{1}{2}(P + Q)$ is $K$-irreducible. Then for $q = \max(3, d)$ and the periodic pads $(B_q, S_j^{(q)})$, every framed pad score $\lambda U^n M_{B_q}^k M_{S_j^{(q)}} z$ is uniformly bounded over $n \ge 0$ and $k, j \ge 1$, and no rule of $H$ admits a uniform positive drop.
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+Cone Perron--Frobenius gives interior eigenvectors $(\pi, v)$ for $U$, forcing exact carries $D = 0$ (as in Corollary~\ref{cor:cone-equality} below) and $P v = a v, Q v = b v$ ($a, b > 0$, or zero-digit triviality); left rules yield $b \ge a^{\log_2 3}$. Normalizing $\hat{M}_e := M_e / a$ and $\hat{M}_d := M_d / b$, define the binary Feller Markov operator on the compact cone base $\{u \in K : \pi u = 1\}$ with transition weights $\pi \hat{M}_e u / 2$, and the normalized ternary profiles $g_n(y) := \pi \hat{M}_{\mathrm{trits}_n(y)}$ ($y \in \mathbb{Z}/3^n\mathbb{Z}$, where $\mathrm{trits}_n(y)$ is the $n$-trit representation of $y$). By Jensen's inequality and exact carries, every stationary measure forces harmonicity of $g_n$ on its support. Either every stationary support point has at most $d$ active (nonzero-image) binary words at every length---in which case Carath\'eodory's theorem and Rauzy-graph stabilization force all sufficiently long words into periodic binary orbits of period $\le d$ with rational phases of denominator $\le 2^d - 1 < D_q$, annihilating $M_{B_q} = 0$ and $M_{S_j^{(q)}} = 0$ ($j \ge 2$)---or some support point has $d + 1$ active binary words at some length, yielding uniform normalized matrix bounds in both radices and, via a subharmonic Ces\`aro lift to the whole base, finite-step ternary profile stabilization on the decreasing chain $D_r := \sum_{|w|=r} \spanop\{\pi \hat{M}_p - \pi\} \hat{M}_w$, giving $D_r = 0$ for some $r \le d$. In the stabilized branch, all pads $S_j^{(q)}$ ($j \ge 1$) share the same final $d$ trits (offset $-\mathrm{num}_q / D_q \bmod 3^d$), so $\pi \hat{M}_{S_j^{(q)}}$ is independent of $j$; putting $z_j := M_{S_j^{(q)}} z$, either all $z_j = 0$ or the literal pad inequality $M_{B_q}^k z_j \ge_K z_{j+k}$ forces $b \le a^{(3q+2)/(2q+1)}$, which for $a > 1$ is at most $a^{11/7} < a^{\log_2 3}$, contradicting $b \ge a^{\log_2 3}$ unless $a \le 1$ (which in turn forces $b \le 1$) and yielding uniform boundedness across $n \ge 0, k, j \ge 1$. The full written proof is archived in \code{companion/proofs/irreducible-proper-cone.md} (with supporting stationary-profile definitions in \code{companion/proofs/stationary-profile-identities.md}) of~\cite{Pir26d}.
+\end{proof}
+
+\begin{corollary}[Literal equalities on $H$ for $K$-irreducible single-cone interpretations]
+\label{cor:cone-equality}
+Let $K \subset \mathbb{R}^d$ be a proper (closed, convex, solid, pointed) cone, and suppose:
+\begin{enumerate}\setlength{\itemsep}{1pt}
+  \item[(i)] all five digit matrices $\{M_s\}_{s \in \Sigma_D}$ preserve $K$;
+  \item[(ii)] all six carry defects $D_i = M_{ed} - M_{d'e'}$ preserve $K$ ($D_i K \subseteq K$); and
+  \item[(iii)] the averaged operator $U := \frac{1}{2}(P + Q)$ is $K$-irreducible.
+\end{enumerate}
+Then all six carries hold as exact matrix identities ($D_i = 0$ on $\mathbb{R}^d$, with no minimality assumption required). If in addition
+\begin{enumerate}\setlength{\itemsep}{1pt}
+  \item[(iv)] a framed series $g(w) = \ell M_w z$ (arbitrary real vectors $\ell, z$) is weak for all eleven rules of $H$ in framed contexts,
+\end{enumerate}
+then every one of the eleven rules of $H$ has a literal framed equality occurrence. (The equality conclusion is stated for $H$ only, via Theorem~\ref{thm:mahler}(1).)
+\end{corollary}
+
+\begin{proof}
+By cone Perron--Frobenius theory~\cite{ST}, $K$-irreducibility of $U$ supplies interior eigenvectors $\eta \in \intr K^*$ and $v \in \intr K$ for $U$ (even if the Perron root of $U$ is zero, since $U = 0$ forces every $M_s = 0$ and $D_i = 0$ on solid $K$ by pointedness). Because the six carries permute the six bit--trit pairs bijectively onto the six trit--bit pairs, $\sum_{i=1}^6 D_i = 6(PQ - QP) = 12(PU - UP)$, so $\sum_{i=1}^6 \eta D_i v = 12\, \eta(PU - UP) v = 0$. Each summand $\eta D_i v \ge 0$ by~(ii), hence $\eta D_i v = 0$ for each~$i$. Strict positivity of $\eta \in \intr K^*$ on $K \setminus \{0\}$ forces $D_i v = 0$. Because $v \in \intr K$ is an order unit for $K$, every $x \in K$ obeys $0 \le_K x \le_K c v$ for some $c > 0$, whence $0 \le_K D_i x \le_K c D_i v = 0$ and pointedness forces $D_i x = 0$; solidity of $K$ yields $D_i = 0$ on $\mathbb{R}^d$. Under~(iv), Theorem~\ref{thm:mahler}(1) then gives a literal framed equality occurrence for each of the eleven rules of $H$. Without~(iii), the reducible carry-only example $M_f = M_t = P := \operatorname{diag}(1, 0)$, $M_0 = M_1 = M_2 = Q := E_{12}$ on $K = \mathbb{R}_{\ge 0}^2$ has every carry defect equal to the nonzero nonnegative matrix $E_{12}$ (breaking the exact-carry step without being a full-$H$-weak model).
+\end{proof}
+
+% ============================================================================
+\section{Exact-Carry Signed Barrier via Simultaneous Mahler Systems}
+\label{sec:mahler}
+% ============================================================================
+
+Our second main theorem removes irreducibility entirely, and removes nonnegativity for~(1) and for the core constant in~(3), under exact contextual carries, and provides the exact-tail spectral bridge used in Section~\ref{sec:auerbach}.
+
+\begin{theorem}[Exact-carry signed barrier]
+\label{thm:mahler}
+Let $g(w) = \ell M_w z$ be a finite-dimensional real rational series (arbitrary signs, arbitrary dimension, no invertibility, cone, or irreducibility assumption) that is weakly decreasing on every permitted framed rewrite of $H$ and \emph{exact} on all six carries in every framed digit context ($g(u\, ed\, v) = g(u\, d'e'\, v)$ for all $u, v \in \Sigma_D^*$, $(ed \to d'e') \in A$). Then:
+\begin{enumerate}\setlength{\itemsep}{2pt}
+  \item Each of the eleven rules of $H$ has a literal framed equality occurrence (without assuming $g \ge 0$).
+  \item If $g(w) \ge 0$ for all $w \in \Sigma_D^*$, then for each fixed $q \ge 3$ there exist $j_0 \ge 1$ and $C_{\mathrm{pad}} < \infty$ (depending on $g$ and $q$) such that $g(W S_j^{(q)}) \le C_{\mathrm{pad}}$ for \emph{every} digit prefix $W \in \Sigma_D^*$ and \emph{every} $j \ge j_0$.
+  \item More precisely, for a suitable integer period $M_{\mathrm{per}} \ge 1$ and thresholds $I_0, J_0$, if $g \ge 0$ then $g$ is uniformly bounded on every word with $|w|_2 \ge I_0$, $|w|_3 \ge J_0$, and residue $N(Lw) \bmod M_{\mathrm{per}}$ reachable from $-1$ under the guarded right branches $\tau_A(4u) = 3u$, $\tau_B(8u - 1) = 9u - 1$; on the strongly connected component $\mathcal{C}$ of $-1$, all such scores equal a single constant even without nonnegativity.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+\emph{Step 1 (Generating polynomials and semilinear Fitting split).}
+Pass to the minimal observable realization of dimension $d$ ($d = 0$ is immediate), where scalar-exact carries become matrix identities. Form the matrix polynomials $W_2(\zeta) := M_f + \zeta M_t$ and $W_3(\zeta) := M_0 + \zeta M_1 + \zeta^2 M_2$. The six carry identities read $W_2(\zeta^3) W_3(\zeta) = W_3(\zeta^2) W_2(\zeta)$, so for every count pair $c = (i, j)$ ($M = 2^i 3^j$), the generating polynomial $H_c(\zeta) := \sum_{0 \le k < M} M_{w(c, k)} \zeta^k$ is independent of the chosen radix interleaving, and $g(w)$ depends only on $(c, N(Lw))$.
+
+Work over the field $L := \bigcup_{n \ge 1} \mathbb{C}(\zeta^{1/n})$ with commuting automorphisms $\sigma_p(\zeta^a) = \zeta^{pa}$ ($p \in \{2, 3\}$). The commuting semilinear row operators $T_2(a) := \sigma_2(a) W_2(\zeta)$ and $T_3(a) := \sigma_3(a) W_3(\zeta)$ satisfy $\dim_L$-stabilization for $T_{23} := T_2 T_3$ by step $d$: $L^d = V_{\mathrm{inv}} \oplus V_{\mathrm{nil}}$ where $V_{\mathrm{inv}} := \im T_{23}^d$ and $V_{\mathrm{nil}} := \ker T_{23}^d$ are $T_2, T_3$-invariant, $T_2, T_3$ are bijective on $V_{\mathrm{inv}}$, and $T_2^i T_3^j|_{V_{\mathrm{nil}}} = 0$ for all $i, j \ge d$. In an adapted basis $E_0$, the $V_{\mathrm{inv}}$-blocks $G_2, G_3$ are invertible matrices over some finite subfield $\mathbb{C}(\zeta^{1/a})$ obeying $\sigma_3(G_2) G_3 = \sigma_2(G_3) G_2$, which is the consistency condition~\cite[Eq.~(38), arXiv~v2 numbering, p.~37]{SS19} for the multiplicatively independent Mahler bases $2$ and $3$. By the Sch\"afke--Singer consistent-system gauge theorem~\cite[Theorem~13, case~2M, and item~3 of the Remark after it (arXiv~v2 numbering, p.~23)]{SS19}, a further rational change of basis over some $\mathbb{C}(\zeta^{1/e})$ reduces the $V_{\mathrm{inv}}$-blocks to commuting constant invertible matrices $C_2, C_3$. Writing $\zeta = t^e$, let $E(t)$ be the combined basis matrix ($E(t^p) W_p(t^e) = \operatorname{diag}(C_p, D_p(t)) E(t)$ for $p \in \{2, 3\}$), $A(t)$ the $V_{\mathrm{inv}}$-columns of $E(t)^{-1}$, and $B(t)$ the $V_{\mathrm{inv}}$-rows of $E(t)$. Since the $V_{\mathrm{nil}}$-block vanishes for $i, j \ge d$, we obtain the exact identity
+\[
+  H_c(t^e) \;=\; A(t^M)\, C_2^i C_3^j\, B(t) \qquad (i, j \ge d),
+\]
+with $W_p(t^e) A(t) = A(t^p) C_p$ and $B(t^p) W_p(t^e) = C_p B(t)$.
+
+\emph{Step 2 (Exact piecewise-polynomial coefficients away from bounded strips).}
+Any finite nonzero pole of $A$ would force all its iterated square roots to be poles via $W_2(t^e) A(t) = A(t^2) C_2$ and invertibility of $C_2$, impossible for a rational matrix; hence $A(t) = \sum_l A_l t^l$ is a finite Laurent polynomial. Similarly, any nonzero finite pole $\alpha$ of $B$ forces poles at $\alpha^{2^m}$, so all nonzero finite poles of $B$ are roots of unity. By partial fractions, the formal Laurent coefficients $B_m := [t^m] B(t)$ vanish below a fixed integer and, above a fixed integer, agree with a matrix polynomial in $m$ on each residue class modulo a fixed period $M_{\mathrm{per}} \ge 1$. Extracting $[\zeta^k] H_c(\zeta) = \sum_l A_l C_2^i C_3^j B_{ek - lM}$ produces finitely many rational breakpoints $1 + l/e \in [1, 2]$ (adjoin $1, 2$), partitioning $[1, 2]$ into open intervals (\emph{chambers} $I$). Away from bounded-width strips $|ek - lM| \le B_0$, on each open chamber $I$ and residue $r = N \bmod M_{\mathrm{per}}$, simultaneous generalized eigenspace decomposition of $C_2, C_3$ yields the exact finite expansion
+\[
+  g(w) \;=\; \sum_v e^{v \cdot c}\, P_{v, I}\bigl(c;\, x, \theta(c), r\bigr), \qquad x = N/M \in I,
+\]
+where $P_{v, I}$ is polynomial in $c$ and $x$ of uniformly bounded degree with continuous compact-group phase $\theta(c)$ (absorbing $2$- and $3$-primary $M \bmod M_{\mathrm{per}}$ vanishing for large $i, j$).
+
+\emph{Step 3 (Exact common constant on core open chambers and proof of~(1)).}
+On the finite residue graph $\mathbb{Z}/M_{\mathrm{per}}\mathbb{Z}$ with edges $\tau_A(4u) = 3u$ and $\tau_B(8u-1) = 9u-1$, the strongly connected component $\mathcal{C}$ of $-1$ contains $0$ (with loops $\tau_A(0)=0$ and $\tau_B(-1)=-1$), and the reachable set $\mathcal{R}$ consists of all residues whose $3$-primary component lies in the forward orbit of $-1 \bmod 3^{v_3(M_{\mathrm{per}})}$, each reached by an explicit affine branch progression (on the prime-to-$6$ part, the commutator $\tau_A \tau_B \tau_A^{-1} \tau_B^{-1}$ translates by the invertible unit $\pm 1/32$, generating all residues by CRT).
+
+Restricting to $r \in \mathcal{C}$ and open chambers away from breakpoints, choose a generic positive count direction $y \in \mathbb{R}_{>0}^2$, the unique dominant exponential term (\emph{winning exponential}) $e^{v \cdot c}$ maximizing $v \cdot y$, and its highest homogeneous count-degree coefficient profile $\Phi(y; x, \theta, r) := \lim_{n \to \infty} n^{-\deg} P_{v, I}(ny; x, \theta, r)$. All phase limits $\theta$ and interior values $x$ are attainable along $c/n \to y$ realizing any prescribed right edge (placing the $2$ or $3$ guard bits last) or left step (placing a trit first). The limiting right transitions preserve $x$ and shift $c$ by $(-2, 1)$ and $(-3, 2)$; left steps rotate $\log_2 x$ by $\log_2 3 \pmod 1$ and emit $m \log_2 3 + O(1)$ bits over $m$ steps. Pulling a positive value of $\Phi$ back to (or pushing a negative value forward to) the loops $\tau_A(0)=0, \tau_B(-1)=-1$ and iterating an interior cut-avoiding left orbit forces the same sign for $v \cdot (-2, 1)$, $v \cdot (-3, 2)$, and $v \cdot (\log_2 3, -1)$. Because $3/2 < \log_2 3 < 2$, these three vectors positively span $\mathbb{R}^2$, forcing $v = 0$.
+
+For $v = 0$, integrating the right inequalities over Haar phase on $\mathcal{C}$ yields equality on every core edge; since $(-2, 1)$ and $(-3, 2)$ have determinant $-1$, their phase translations generate the full phase group, making the top profile independent of $\theta$ and $r \in \mathcal{C}$. Integrating the left inequality against $dx/(x \log 2)$ and using density of a cut-avoiding irrational rotation makes the highest homogeneous term a single polynomial $P_{m_0}(c)$ of degree $m_0$ independent of chamber, residue, phase, and $x$. If $m_0 \ge 1$, dividing the drops by $n^{m_0-1}$ and integrating against Haar phase times $dx/(x \log 2)$ yields $-\nabla P_{m_0}(y) \cdot \Delta \ge 0$ for all three shifts, forcing $\nabla P_{m_0} \equiv 0$, contradiction. Thus $m_0 = 0$ (a single constant); subtracting this constant and repeating the winning-exponential test eliminates all lower-order terms, establishing an exact common constant value $C_{\mathrm{core}}$ on all open-chamber words with $r \in \mathcal{C}$ and $i, j$ above threshold. Testing both right self-loops and all three left bins at cut-avoiding interiors gives literal equality occurrences for all five boundary rules, while all six carries are exact by hypothesis, proving~(1).
+
+\emph{Step 4 (Interpolation, seam rotation, and uniform pad bound~(2)--(3)).}
+Assuming $g \ge 0$, for any $r \in \mathcal{R}$ follow a fixed right-branch route from $-1$ to $r$ starting from core words of score $C_{\mathrm{core}}$. Sampling $D + 1$ uniformly separated interior points in each chamber (where $D$ bounds the $x$-degree) gives target values in $[0, C_{\mathrm{core}}]$; uniform Lagrange interpolation bounds every chamber polynomial uniformly on its closure. For words inside the bounded-width strips around the finite breakpoint set $E$ on the log circle, pick $m \ge 1$ so that $-m \log_2 3$ shifts $E$ disjointly from $E$. Rewriting bits-first prefixes via $m$ inverse left moves (exact carries permitting fresh spellings) lifts every word with $2m$ reserve bits to a safe chamber of the same residue and higher counts, bounding $g$ above (and for $r \in \mathcal{C}$ without nonnegativity, $m'$ forward left moves yield the matching lower bound equal to $C_{\mathrm{core}}$), proving~(3).
+
+Finally, for any fixed $q \ge 3$ and $S_j^{(q)}$ (width $j |\Pi_q|$, offset $\beta_q 3^{j |\Pi_q|} - \mathrm{num}_q/D_q$), any integer ending in $S_j^{(q)}$ for large $j$ reduces modulo $3^{v_3(M_{\mathrm{per}})}$ to the branch fixed point $-\mathrm{num}_q / D_q \in \mathcal{R}$. Choosing fixed $k$ with $k |B_q| \ge I_0$ and $j_1 \ge 1$ large enough that $j_1 |\Pi_q| \ge \max(J_0, v_3(M_{\mathrm{per}}))$, set $j_0 := k + j_1$; then for every $j' \ge j_0$, the literal derivation $L W B_q^k S_{j'-k}^{(q)} R \to_H^* L W S_{j'}^{(q)} R$ supplies a source in $\mathcal{R}$ with both counts above threshold for \emph{every} prefix $W \in \Sigma_D^*$. By~(3) and weakness, $g(W S_{j'}^{(q)}) \le g(W B_q^k S_{j'-k}^{(q)}) \le C_{\mathrm{pad}}$, proving~(2). The full written proof is archived in \code{companion/proofs/mahler-exact-carry-barrier-revised.txt} of~\cite{Pir26d}.
+\end{proof}
+
+Even when global carries are \emph{inexact}, exact carries can be forced inside the return semigroup of a single literal separator word $C$, yielding two further all-eleven barriers via the coefficient formula of Theorem~\ref{thm:mahler}:
+
+\begin{proposition}[Literal-separator return barriers]
+\label{prop:returns}
+Let $g(w) = \ell M_w z \ge 0$ be a minimal full-$H$-weak real rational series (inexact carries permitted). Then every one of the eleven rules of $H$ has a literal framed equality occurrence if either:
+\begin{enumerate}\setlength{\itemsep}{1pt}
+  \item \emph{(Rank-one word):} some digit word $C \in \Sigma_D^*$ satisfies $\rank(M_C) \le 1$; or
+  \item \emph{(Compact normalized returns):} some $C \in \Sigma_D^*$ has a rank factorization $M_C = S R$ of rank $k > 0$ such that every return $T(w) := R M_w S$ ($w \in \Sigma_D^*$, including $w = \varepsilon$) is invertible and the normalized family $\{T(w)/|\det T(w)|^{1/k} : w \in \Sigma_D^*\}$ has bounded condition numbers.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+(1) If a zero word exists, placing it on a free side yields equalities for all eleven rules. Otherwise write $M_C = x y^T$ and $t(w) := y^T M_w x > 0$, obeying $t(u C v) = t(u) t(v)$. If $t(u \ell_r v) > t(u r_r v)$ for any contextual carry, embedding the word $w_{\mathrm{sep}} := C u \ell_r v C$ inside two periodic mixed-radix commuting blocks $U, V$ (carrying $U$ past $V$) produces $a := t(u\ell_r v)/t(u r_r v) > 1$ amplified $n^2$ times in $0 \le g(p V^n U^n s) \le a^{-n^2} g(p U^n V^n s)$ for arbitrary prefix $p$ and suffix $s$, forcing $(M_V \otimes M_U)^n$ to have a rational generating series with super-exponential decay and hence $M_V^d M_U^d = 0$, contradicting positivity of $t$. Thus $t$ is carry-exact; applying the Mahler coefficient expansion of Theorem~\ref{thm:mahler} to $(w C)^n$ and multiplicativity of $t$ on finite unions of residue chambers forces a pure character $t(w) = a^{|wC|_2} b^{|wC|_3}$. Anchoring $C$ on the left and a CRT-prepared right extension $C \sigma_R$ on the right against one left-restoring derivation and two bracketing right-restoring derivations whose bit-to-trit ratios straddle $\log_2 3$ forces $a = b = 1$ (or zero endpoints), yielding literal equalities for all eleven rules.
+
+(2) Bounded condition numbers at determinant $\pm 1$ make the closure $G$ of $\{T(w)/\Delta(w)\}$ (where $\Delta(w) := |\det T(w)|^{1/k}$) a compact group preserving the proper cones $K_L = \operatorname{cl}(\cone\{\ell M_p S\})$ and $K_R = \operatorname{cl}(\cone\{R M_s z\})$. Haar averaging produces $G$-invariant interior points $\mu_L \in \intr K_L, \xi \in \intr K_R$ with $\mu_L T(w) = \Delta(w)\mu_L$ and $T(w) \xi = \Delta(w) \xi$, making $\Delta(w) = \mu_L R M_w S \xi / (\mu_L \xi)$ a positive rational separator function satisfying $\Delta(u C v) = \Delta(u) \Delta(v)$ and contextual carry weakness $\Delta(u\,ed\,v) \ge \Delta(u\,d'e'\,v)$ (from $\mu_L \in K_L, \xi \in K_R$). By the exact-carry amplification and character lemma of~(1), $\Delta$ is carry-exact and equals $a^{|wC|_2} b^{|wC|_3}$; the same anchored boundary derivations force $a = b = 1$, and interiority of $\mu_L, \xi$ transfers equality at $(\mu_L, \xi)$ to literal equality at every constituent rule. The full written proofs are archived in \code{companion/proofs/rank-one-word-barrier.txt} and \code{companion/proofs/compact-return-barrier.txt} of~\cite{Pir26d}.
+\end{proof}
+
+We also record the exact-carry pad-rate lower bound needed to link Theorem~\ref{thm:auerbach} to $B_h \le 1$:
+
+\begin{lemma}[Exact-carry pad-rate lower bound]
+\label{lem:exact-tail}
+Let $h(w) = \ell M_w z \ge 0$ have a nonzero minimal finite real realization, weakly orienting the six carries $A$. Let $\Pi \in \{0, 1, 2\}^p$ ($p \ge 1$) and $B \in \{f, t\}^*$ ($|B| \ge 1$) obey $B \Pi \to_A^* \Pi B$ (unnecessary if $k_0 = 0$) and $h(w \Pi) = r h(w)$, $h(w B) \ge r h(w)$ for all $w \in \Sigma_D^*$ and a fixed $r > 0$. If there exists $k_0 \ge 0$ such that $\varphi(w) := h(w B^{k_0})$ is exact on all six carries in every digit context, then
+\[
+  r \;\ge\; \rho(Q)^p, \qquad\text{more precisely}\qquad \rho(Q) \;\le\; \JSR_3(h) \;=\; r^{1/p}.
+\]
+\end{lemma}
+
+\begin{proof}
+Set $f(w) := \varphi(w) / r^{|w|_3 / p}$. Sorting $w B^{k_0} \Pi^k \to_A^* w \Pi^k B^{k_0}$ gives $r^{k+k_0} h(w) \le \varphi(w \Pi^k) \le r^k \varphi(w)$, so $0 \le f(w \Pi^k) \le f(w)$. By the coefficient expansion of Theorem~\ref{thm:mahler} (Steps~1--2, using only exact carries of $\varphi$), above bit and trit thresholds $f$ is a polynomial of bounded degree $D_0$ in $o/M$ on each open chamber and offset class mod $M_{\mathrm{per}} = M_3 M_0$ ($\gcd(M_0, 3) = 1$) away from bounded-width strips around finitely many rational cuts $\theta$. For fixed large bit count $i$ and each $j \bmod p$, appending $\Pi^k$ (offset $\alpha(3^{kp} - 1)$ with $\alpha = o(\Pi)/(3^p - 1)$) pins the $3$-primary residue to $-\alpha \bmod M_3$ while acting invertibly by $3^{kp}$ mod $M_0$; Lagrange interpolation across $D_0 + 1$ uniformly separated interior samples bounds $f$ uniformly throughout every chamber outside the strips. For any cut $\theta$ and target word $w$, set $L_\theta := o(w) + \alpha - \theta M(w)$: if $L_\theta \ne 0$, $|L_\theta|$ is bounded below by an inverse common denominator so a fixed depth $w \Pi^t$ clears every strip; if $L_\theta = 0$, the exact offset $o = \theta M - \alpha$ determines a unique descending chain of $\Pi$-extensions bounded by its minimal-depth member (by exact carries). Thus $h(w) \le C_i r^{|w|_3 / p}$ on every large $i$-bit slice; smaller $i$ reduce to large $i$ via $h(w) \le r^{-b} h(w B^b)$. By minimality and $h \ge 0$, every length-$n$ trit product obeys $\|M_y\| \le C r^{n/p}$, giving $\rho(Q) \le \JSR_3(h) \le r^{1/p}$; observability of $h(w \Pi) = r h(w)$ gives $M_\Pi z = r z$, supplying the reverse inequality.
+\end{proof}
+
+% ============================================================================
+\section{Universal Binary JSR Collapse}
+\label{sec:jsr}
+% ============================================================================
+
+We now drop irreducibility, cones, exact carries, and right rules altogether. (The joint spectral radius has been used to bound the derivational complexity of rewrite systems compatible with matrix interpretations~\cite{MMNWZ11}; Theorem~\ref{thm:jsr} is an identity forced by carries $A$ and left rules $B_H$ alone.) Under $A$ and $B_H$, the binary joint spectral radius of \emph{every} nonzero nonnegative signed real rational series in its minimal realization collapses to its binary mean spectral radius.
+
+\begin{theorem}[Universal binary JSR collapse]
+\label{thm:jsr}
+Let $h : \Sigma_D^* \to \mathbb{R}_{\ge 0}$ be any nonzero real rational series with minimal realization $(\ell, \{M_s\}_{s \in \Sigma_D}, y^*)$ of dimension $d_h \ge 1$ that weakly orients:
+\begin{enumerate}\setlength{\itemsep}{1pt}
+  \item all six carries $A$ in every context: $h(u\, ed\, v) \ge h(u\, d'e'\, v)$ for all $u, v \in \Sigma_D^*$; and
+  \item all three left-boundary rules $B_H$ at the left end: $h(0v) \ge h(tv)$, $h(1v) \ge h(ffv)$, $h(2v) \ge h(ftv)$ for all $v \in \Sigma_D^*$.
+\end{enumerate}
+No entrywise nonnegativity, cone, irreducibility, exact-carry, or right-rule hypothesis is assumed. Then
+\[
+  \JSR(M_f, M_t) \;=\; \rho(P) \;=\; A_h.
+\]
+\end{theorem}
+
+\begin{proof}
+Since $P^n = 2^{-n} \sum_{w \in \{f, t\}^n} M_w$, $\|P^n\|_{\mathrm{op}} \le \max_{|w|=n} \|M_w\|_{\mathrm{op}}$, so $A_h \le \JSR(M_f, M_t)$ is immediate. Suppose for contradiction that $\JSR(M_f, M_t) > A_h \ge 0$.
+
+\emph{Step 1: Periodic witness via Berger--Wang and minimal nonnegative bases.}
+By the Berger--Wang theorem~\cite{BW92} for $\{M_f, M_t\} \subset \mathbb{R}^{d_h \times d_h}$, there exists a binary word $w_0 \in \{f, t\}^p$ ($p \ge 1$) with $\lambda_0 := \rho(M_{w_0})^{1/p} > A_h \ge 0$ (in particular $\lambda_0 > 0$). By minimality, pick finite word bases $\{u_1, \dots, u_{d_h}\}$ and $\{v_1, \dots, v_{d_h}\}$ spanning $(\mathbb{R}^{d_h})^*$ and $\mathbb{R}^{d_h}$. By norm equivalence and $h \ge 0$, there exists $c_0 > 0$ such that
+\[
+  \sum_{i=1}^{d_h} \sum_{j=1}^{d_h} h(u_i w_0^m v_j) \;=\; \sum_{i, j} |\ell M_{u_i} M_{w_0}^m M_{v_j} y^*| \;\ge\; c_0 \|M_{w_0}^m\|_{\mathrm{op}} \;\ge\; c_0 \lambda_0^{mp} \qquad (\forall m \ge 1).
+\]
+By pigeonhole, there exist fixed words $u_0, v_0$, a constant $c := c_0/d_h^2 > 0$, and an infinite set $\mathcal{M} \subseteq \mathbb{N}$ such that
+\begin{equation}\label{eq:jsr-lower}
+  h(u_0 w_0^m v_0) \;\ge\; c \lambda_0^{mp} \qquad (\forall m \in \mathcal{M}).
+\end{equation}
+
+\emph{Step 2: Reverse $B_H$ and back-carry rotation propagation.}
+Let $a_0 := |u_0|_2$, $b_0 := |u_0|_3$, $N_0 := N(L u_0) \ge 1$, and $V_0 := o(w_0) \in \{0, \dots, 2^p - 1\}$. Then
+\[
+  N(L u_0 w_0^m) \;=\; Q_0 \cdot 2^{mp} - \epsilon_0, \qquad Q_0 := N_0 + \frac{V_0}{2^p - 1} \in [1, \infty),\quad \epsilon_0 := \frac{V_0}{2^p - 1} \in [0, 1].
+\]
+Reverse carries $A$ (weakly \emph{increasing} $h$) pull all $b_0$ trits of $u_0$ past $w_0^m$, producing $W_{0, m} \in \{f, t\}^{a_0 + mp}$ and $T_{0, m} \in \{0, 1, 2\}^{b_0}$ with $W_{0, m} T_{0, m} \to_A^* u_0 w_0^m$ and $N(L W_{0, m}) = \lfloor N(L u_0 w_0^m)/3^{b_0} \rfloor$. Inductively, whenever $|W_{k, m}| \ge 2$, its leading bits belong to $\{t*, ff*, ft*\}$, so one reverse left rule $B_H$ replaces the leading $1$ or $2$ bits by a leading trit $d_k$, which reverse carries push to the right end to yield $W_{k+1, m} d'_k \to_A^* d_k W'_{k, m}$ with $N(L W_{k+1, m}) = \lfloor N(L W_{k, m})/3 \rfloor$. Setting $T_{k+1, m} := d'_k T_{k, m} \in \{0, 1, 2\}^{b_0 + k + 1}$ gives, for every fixed $\kappa \ge 0$ and all large $m \in \mathcal{M}$,
+\[
+  h(W_{\kappa, m} T_{\kappa, m} v_0) \;\ge\; h(u_0 w_0^m v_0) \;\ge\; c \lambda_0^{mp}, \qquad N(L W_{\kappa, m}) \;=\; \left\lfloor \frac{N(L u_0 w_0^m)}{3^{b_0 + \kappa}} \right\rfloor.
+\]
+
+Fix any integer $\kappa > \max(0, v_3(Q_0) - b_0)$ satisfying $3^{b_0 + \kappa} > Q_0$. Define the unique normalized rational $R_\kappa \in [1, 2)$ and integer $t_\kappa \ge 1$ (independent of $m$) by $Q_0 / 3^{b_0 + \kappa} = R_\kappa \cdot 2^{-t_\kappa}$. Since $t_\kappa \ge 1$ and $Q_0$ has odd denominator dividing $2^p - 1$, $R_\kappa$ has odd reduced denominator $D_\kappa = E \cdot 3^s$, where $E \mid (2^p - 1)$ ($\gcd(E, 3) = 1$) is independent of $\kappa$ and $s := b_0 + \kappa - v_3(Q_0) \ge 1$. Thus $R_\kappa - 1 = a_\kappa / (E \cdot 3^s) \in (0, 1)$ in lowest terms with $\gcd(a_\kappa, 3) = 1$. Let $q_\kappa \in \{f, t\}^{L_\kappa}$ ($L_\kappa := \ord_{E \cdot 3^s}(2)$) be the purely periodic binary expansion of $R_\kappa - 1$. Setting $n_{\kappa, m} := mp - t_\kappa$ and $Z := N(L u_0 w_0^m) = 3^{b_0 + \kappa} v + j$ ($0 \le j < 3^{b_0 + \kappa}$), we have $\lfloor (Z + \epsilon_0)/3^{b_0 + \kappa} \rfloor = \lfloor Z/3^{b_0 + \kappa} \rfloor$ for $\epsilon_0 < 1$, and even at $\epsilon_0 = 1$ no borrow occurs because $3^{b_0 + \kappa} \nmid (Z + 1) = Q_0 2^{mp}$ (as $b_0 + \kappa > v_3(Q_0)$). Hence $N(L W_{\kappa, m}) = \lfloor R_\kappa 2^{n_{\kappa, m}} \rfloor$ identically, so $W_{\kappa, m} = q_\kappa^{r_m} \cdot \mathrm{tail}_{\kappa, m}$ with $r_m := \lfloor n_{\kappa, m} / L_\kappa \rfloor$ and $|\mathrm{tail}_{\kappa, m}| < L_\kappa$. For fixed $\kappa$, the suffix $s_{\kappa, m} := \mathrm{tail}_{\kappa, m} T_{\kappa, m} v_0$ takes finitely many values; by pigeonhole, one fixed $s_\kappa$ recurs along an infinite $\mathcal{M}' \subseteq \mathcal{M}$, yielding
+\[
+  \|\ell\|_2 \|M_{q_\kappa}^{r_m}\|_{\mathrm{op}} \|M_{s_\kappa} y^*\|_2 \;\ge\; h(q_\kappa^{r_m} s_\kappa) \;\ge\; c \lambda_0^{mp} \quad (\forall m \in \mathcal{M}').
+\]
+Since $r_m L_\kappa = mp - O_\kappa(1)$, taking $r_m$-th roots gives
+\begin{equation}\label{eq:jsr-qk}
+  \rho(M_{q_\kappa})^{1/L_\kappa} \;\ge\; \lambda_0 \qquad (\forall \kappa > \max(0, v_3(Q_0) - b_0)\text{ with } 3^{b_0 + \kappa} > Q_0).
+\end{equation}
+
+\emph{Step 3: Exact vanishing of Weyl sums via Lifting the Exponent.}
+Put $L_0 := \ord_E(2)$ ($L_0 = 1$ if $E = 1$), $m_0 := \operatorname{lcm}(L_0, 2)$, and $c := v_3(2^{m_0} - 1) = 1 + v_3(m_0)$. For every $s \ge c$, Lifting the Exponent gives $L_\kappa = m_0 \cdot 3^{s - c}$ and $v_3((2^{m_0})^t - 1) = c + v_3(t)$, so the cyclic subgroup $\langle 2^{m_0} \rangle \subseteq (\mathbb{Z}/3^s \mathbb{Z})^*$ coincides with the full congruence subgroup $H_{c, s} = \{1 + u \cdot 3^c \bmod 3^s : 0 \le u < 3^{s - c}\}$. Decomposing $a_\kappa / (E \cdot 3^s) \equiv \alpha_\kappa / E + \beta_\kappa / 3^s \pmod 1$ ($\gcd(\beta_\kappa, 3) = 1$) by CRT and reindexing $j = r + t m_0$ ($0 \le r < m_0$, $0 \le t < 3^{s - c}$), for every nonzero integer frequency $\xi \in \mathbb{Z} \setminus \{0\}$ and $s > c + v_3(\xi)$:
+\[
+  S_\kappa(\xi) \;:=\; \frac{1}{L_\kappa} \sum_{j=0}^{L_\kappa - 1} e^{2\pi i \xi 2^j (R_\kappa - 1)}
+  \;=\; \frac{1}{L_\kappa} \sum_{r=0}^{m_0 - 1} e^{2\pi i \xi \left(\frac{2^r \alpha_\kappa}{E} + \frac{2^r \beta_\kappa}{3^s}\right)}
+        \sum_{u=0}^{3^{s-c} - 1} \left(e^{2\pi i \frac{\xi \cdot 2^r \beta_\kappa}{3^{s-c}}}\right)^u \;=\; 0,
+\]
+because $\gcd(2^r \beta_\kappa, 3) = 1$ makes the inner base a nontrivial $3^{s-c}$-th root of unity. Since no odd-denominator rational $\{2^j(R_\kappa - 1)\} \ne 0$ hits a dyadic endpoint, Weyl's criterion yields exact convergence of every cyclic $r$-block empirical frequency:
+\begin{equation}\label{eq:jsr-weyl}
+  \lim_{\kappa \to \infty} \hat{p}_{q_\kappa}^{(r)}(w) \;:=\; \lim_{\kappa \to \infty} \frac{1}{L_\kappa} \#\bigl\{0 \le j < L_\kappa : q_\kappa^{\mathrm{cyc}}[j : j+r] = w\bigr\} \;=\; 2^{-r} \qquad (\forall r \ge 1,\; w \in \{f, t\}^r).
+\end{equation}
+
+\emph{Step 4: Cyclic block chopping, proper-cone norm bound, and Jensen.}
+On the minimal proper invariant cone $K_{\min} = \operatorname{cl}(\cone\{M_w y^*\})$, pick $e_{\mathrm{int}} := \sum_{j=1}^{d_h} M_{v_j} y^* \in \intr K_{\min}$ (with $B_2(e_{\mathrm{int}}, \varepsilon) \subseteq K_{\min}$) and $\phi_0 := \sum_{i=1}^{d_h} \ell M_{u_i} \in \intr K_{\min}^*$ (with $\langle \phi_0, z \rangle \ge \gamma \|z\|_2$ on $K_{\min}$). For every $w \in \Sigma_D^*$ and unit vector $v \in \mathbb{R}^{d_h}$, $z_\pm := M_w(e_{\mathrm{int}} \pm \varepsilon v) \in K_{\min}$ gives $2\varepsilon \|M_w v\|_2 \le \|z_+\|_2 + \|z_-\|_2 \le \frac{2}{\gamma} \langle \phi_0, M_w e_{\mathrm{int}} \rangle$, so
+\[
+  \|M_w\|_{\mathrm{op}} \;\le\; C_0 \langle \phi_0, M_w e_{\mathrm{int}} \rangle, \qquad C_0 := \frac{1}{\varepsilon \gamma} \qquad (\forall w \in \Sigma_D^*).
+\]
+Fix any block length $r \ge 1$ and $\delta > 0$. Chopping each of the $r$ cyclic shifts of $q_\kappa^r$ into $L_\kappa$ contiguous length-$r$ blocks hits every cyclic starting index of $q_\kappa$ exactly $r$ times. By cyclicity of $\rho$, submultiplicativity of $\|\cdot\|_{\mathrm{op}}$, and~\eqref{eq:jsr-qk},
+\[
+  \log \lambda_0 \;\le\; \frac{1}{L_\kappa} \log \rho(M_{q_\kappa}) \;\le\; \frac{1}{r} \sum_{w \in \{f, t\}^r} \hat{p}_{q_\kappa}^{(r)}(w) \log\bigl(\|M_w\|_{\mathrm{op}} + \delta\bigr).
+\]
+Letting $\kappa \to \infty$ via~\eqref{eq:jsr-weyl}, applying Jensen's inequality, exponentiating, letting $\delta \downarrow 0$, and inserting the cone norm bound gives
+\[
+  \lambda_0 \;\le\; \left(\frac{1}{2^r} \sum_{w \in \{f, t\}^r} \|M_w\|_{\mathrm{op}}\right)^{1/r}
+  \;\le\; \bigl(C_0 \langle \phi_0, P^r e_{\mathrm{int}} \rangle\bigr)^{1/r}
+  \;\le\; \bigl(C_0 \|\phi_0\|_2 \|e_{\mathrm{int}}\|_2\bigr)^{1/r} \|P^r\|_{\mathrm{op}}^{1/r}.
+\]
+Letting $r \to \infty$ via Gelfand's formula yields $\lambda_0 \le \rho(P) = A_h$, contradicting $\lambda_0 > A_h$.
+\end{proof}
+
+\begin{corollary}[Deep-pad upper ceiling]
+\label{cor:jsr-pad}
+For every minimal deep-pad terminal series $h \ge 0$ satisfying~\eqref{eq:deep-pad} together with carries $A$ and left rules $B_H$, picking $w_0$ with $h(w_0) > 0$ gives $r_q^k h(w_0) \le h(w_0 B_q^k) = O(\|M_{B_q}^k\|)$, hence by Theorem~\ref{thm:jsr} and Lemma~\ref{lem:leftwall},
+\[
+  r_q \;\le\; \rho(M_{B_q}) \;\le\; \JSR(M_f, M_t)^{|B_q|} \;=\; A_h^{|B_q|} \;\le\; B_h^{|B_q| \log_3 2}.
+\]
+\end{corollary}
+
+Figure~\ref{fig:jsr} illustrates the exact LTE Weyl-sum vanishing and binary rate bound across carry- and left-weak models, contrasting them against a carry-only model ($\mathrm{Orb}_5$ without $B_H$) where $\JSR(M_f, M_t) = 2 > 1 = A_h$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig1_jsr_collapse.png}
+  \caption{Numerical illustration of Theorem~\ref{thm:jsr} (universal binary JSR collapse), generated by \code{make\_\allowbreak paper\_\allowbreak figures.py}~\cite{Pir26d}. \textbf{(a)}~Vanishing of Weyl sums $\max_{1 \le \xi \le 5} |S_\kappa(\xi)|$ to floating-point precision at the LTE threshold $s > c + v_3(\xi)$ ($\kappa \ge 4$) for the witness $w_0 = fftt$ ($Q_0 = 6/5$, $E = 5$, $c = 1$, $\kappa \ge 2$), together with $O(3^{-\kappa})$ total-variation decay of $r$-block empirical distributions to $2^{-r}$. \textbf{(b)}~Normalized spectral rates $\rho(M_w)^{1/|w|} / A_h$ on $w_0 = fftt$ and the reverse-$B_H$ blocks $q_\kappa$: Model~1, Model~3 (with full coupling rows), and a minimal $3$-dimensional signed Lorentz-cone $A + B_H$ model ($M_f = M_t = \operatorname{diag}(1, \frac{1}{2}R(1.1))$, $M_d = \operatorname{diag}(2, \frac{1}{2}R(2.2))$, $\ell = (1, 0.4, 0)$, $z = (1, 0, 0.4)^T$; minimality depends on $\ell, z$, and since $M_f = M_t$ here this control illustrates unrestricted matrix signs under $A + B_H$) all lie identically at $1.0$ (plotted without vertical offset), whereas the carry-only model $\mathrm{Orb}_5$ (lacking $B_H$) attains $2.0 > 1$ at $w_0$ before dropping to $0$ on $q_\kappa$.}
+  \label{fig:jsr}
+\end{figure}
+
+% ============================================================================
+\section{Automatic Quotient Pointedness and Low-Rate \texorpdfstring{$q$-after-$d_h$}{q-after-dh} Closure}
+\label{sec:auerbach}
+% ============================================================================
+
+Corollary~\ref{cor:jsr-pad} closes the upper half $r_q \le B_h^{|B_q| \log_3 2}$. For the dual lower half, the $139$-state orbit-exit model (\code{pad-orbit-exit}, Section~\ref{sec:controls}) shows that fixing $q = 3$ before the dimension $d_h$ allows an inexact-carry phase orbit of dimension $d_2 = 138 = \ord_{139}(3)$ to hold $r_3 = 1$ while $B_h = 2 > 1$. Choosing $q$ \emph{after} $d_h$ excludes all low-rate inexact quotients with no cone or polyhedral hypothesis.
+
+We first extract the minimal $Q$-stationary series $\Psi_Q$ directly from carries $A$ alone.
+
+\begin{lemma}[Direct $\Psi_Q$ extraction and exact-carry quotient split]
+\label{lem:psiQ}
+Let $h(w) = \tilde{\ell} \tilde{M}_w \tilde{y}^* \ge 0$ be any minimal carry-weak real rational series of dimension $d_h$ with $B_h := \rho(\tilde{Q}) > 0$ (and, if deep-pad, satisfying~\eqref{eq:deep-pad}). Then there exists a nonzero minimal (reachable and observable) carry-weak real rational series $\Psi_Q(w) = \langle \check{\eta}_Q, \check{M}_w \check{y}^* \rangle \ge 0$ of dimension $d \le d_h$, with proper invariant reachable cone $\check{K}_{\min} := \operatorname{cl}\bigl(\cone\{\check{M}_w \check{y}^* : w \in \Sigma_D^*\}\bigr)$, satisfying:
+\begin{enumerate}\setlength{\itemsep}{1pt}
+  \item $\check{\eta}_Q \in \intr(\check{K}_{\min}^*)$, $\check{\eta}_Q \check{Q} = B_h \check{\eta}_Q$, $\check{Q}/B_h$ is power-bounded, and (under~\eqref{eq:deep-pad}) $\check{M}_{\Pi_q} \check{y}^* = r_q \check{y}^*$ and $\Psi_Q(w B_q) \ge r_q \Psi_Q(w)$;
+  \item letting $\check{\Pi}_{Q, \mathrm{per}}$ denote the spectral projection of $\check{Q}$ onto the direct sum of its peripheral eigenspaces ($|\lambda| = B_h$, all semisimple by power-boundedness of $\check{Q}/B_h$), the maximal exact-carry $\check{M}_s$-invariant subspace
+  \[
+    W_{\mathrm{exact}} \;:=\; \bigl\{x \in \mathbb{R}^d : (\check{M}_{ed} - \check{M}_{d'e'}) \check{M}_w x = 0 \;\;\forall w \in \Sigma_D^*,\;\forall (ed \to d'e') \in A\bigr\}
+  \]
+  contains $\im(\check{\Pi}_{Q, \mathrm{per}})$, so the quotient $W_{\mathrm{inex}} := \mathbb{R}^d / W_{\mathrm{exact}}$ (dimension $d_2 \le d - 1$) satisfies the strict spectral gap $\rho(\check{Q}|_{W_{\mathrm{inex}}}) < B_h$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Pick finite spanning word bases $\{\tilde{\ell} \tilde{M}_{u_i}\}_{i=1}^{d_h}$ and $\{\tilde{M}_{v_j} \tilde{y}^*\}_{j=1}^{d_h}$, and set $\phi_{\mathrm{base}} := \sum_{i=1}^{d_h} \tilde{\ell} \tilde{M}_{u_i} \in \intr(\tilde{K}_{\min}^*)$. Define the closed reachable row cone $\mathcal{L} := \operatorname{cl}\bigl(\cone\{\tilde{\ell} \tilde{M}_u : u \in \Sigma_D^*\}\bigr) \subseteq \tilde{K}_{\min}^*$, which is invariant under right multiplication by every $\tilde{M}_s$ and contains $\phi_{\mathrm{base}}$. By compactness of the normalized base of $\tilde{K}_{\min}$, there exists $C_{\mathrm{base}} > 0$ with $\phi_{\mathrm{base}} \tilde{P} \le_{\tilde{K}_{\min}^*} C_{\mathrm{base}} \phi_{\mathrm{base}}$. By cone Perron--Frobenius and Pringsheim's theorem on solid $\tilde{K}_{\min}$, the maximal pole order $\nu_Q \ge 1$ of $(I - t \tilde{Q})^{-1}$ at $t = 1/B_h$ has a nonzero $\tilde{K}_{\min}$-preserving leading residue $R_{\nu_Q}$; because $\phi_{\mathrm{base}} \in \intr(\tilde{K}_{\min}^*)$ is strictly positive on $\tilde{K}_{\min} \setminus \{0\}$, the functional $\eta_Q := \lim_{t \uparrow 1/B_h} (1 - B_h t)^{\nu_Q} \phi_{\mathrm{base}} (I - t \tilde{Q})^{-1} = \phi_{\mathrm{base}} R_{\nu_Q} \in \tilde{K}_{\min}^* \setminus \{0\}$ is nonzero and obeys $\eta_Q \tilde{Q} = B_h \eta_Q$. Since $\phi_{\mathrm{base}} \tilde{Q}^k \in \mathcal{L}$ for every $k \ge 0$ and $\mathcal{L}$ is closed, $\eta_Q \in \mathcal{L}$. By carries, $\psi \tilde{Q}^k \tilde{P} x \le \psi \tilde{P} \tilde{Q}^k x$ for every $\psi \in \mathcal{L}$ and $x \in \tilde{K}_{\min}$; summing $t^k (1 - B_h t)^{\nu_Q}$ yields $\eta_Q \tilde{P} \le_{\tilde{K}_{\min}^*} C_{\mathrm{base}} \eta_Q$. Define $\Psi_Q(w) := \langle \eta_Q, \tilde{M}_w \tilde{y}^* \rangle \ge 0$. Because $\eta_Q \in \mathcal{L}$ and $\mathcal{L}$ is right-invariant under every $\tilde{M}_s$, $\Psi_Q$ is carry-weak, and under~\eqref{eq:deep-pad} conic combinations and continuity extend the terminal relations from every generator $\tilde{\ell} \tilde{M}_u$ to $\eta_Q$, giving $\Psi_Q(w \Pi_q) = r_q \Psi_Q(w)$ and $\Psi_Q(w B_q) \ge r_q \Psi_Q(w)$ for all $w \in \Sigma_D^*$. If $\Psi_Q(\varepsilon) = 0$, the two bounds force $\Psi_Q \equiv 0$ by induction, contradicting $\eta_Q \ne 0$ and reachability. Passing to the minimal realization $(\check{\eta}_Q, \check{M}_s, \check{y}^*)$ of $\Psi_Q$ (dimension $d \le d_h$) gives $\check{\eta}_Q \in \intr(\check{K}_{\min}^*)$ by the same induction plus observability, making $\langle \check{\eta}_Q, \cdot \rangle$ a $\check{Q}/B_h$-invariant cone norm and forcing power-boundedness of $\check{Q}/B_h$.
+
+For~(2), let $\check{\Pi}_Q := \lim_{T \to \infty} \frac{1}{T} \sum_{k=0}^{T-1} (\check{Q}/B_h)^k$. For any $x \in \check{K}_{\min}$ and any product $W \in \{\check{P}, \check{Q}\}^*$, $\check{\eta}_Q \check{Q} = B_h \check{\eta}_Q$ and $\check{Q} \check{\Pi}_Q x = B_h \check{\Pi}_Q x$ yield $\langle \check{\eta}_Q, [W, \check{Q}] \check{\Pi}_Q x \rangle = 0$. Expanding $[W, \check{Q}] = \sum W_{\mathrm{left}} [\check{P}, \check{Q}] W_{\mathrm{right}}$ as a sum of nonnegative contextual carry defects forces
+\[
+  f_{u, i, w}(\check{\Pi}_Q x) \;:=\; \langle \check{\eta}_Q, \check{M}_u D_i \check{M}_w \check{\Pi}_Q x \rangle \;=\; 0
+\]
+for all $u, w \in \Sigma_D^*$ and all six carries $D_i$. Let $G$ be the compact abelian closure of $\{(\check{Q}/B_h)^n|_{\im \check{\Pi}_{Q, \mathrm{per}}}\}$. Because $\check{\Pi}_{Q, \mathrm{per}}$ is a subsequence limit of $(\check{Q}/B_h)^{n_k}$ preserving the closed cone $\check{K}_{\min}$, every $y \in \check{\Pi}_{Q, \mathrm{per}}(\check{K}_{\min})$ lies in $\check{K}_{\min}$ and satisfies $g y \in \check{K}_{\min}$ for all $g \in G$. Thus $g \mapsto f_{u, i, w}(g y) \ge 0$ is continuous on $G$ with Haar mean $f_{u, i, w}(\check{\Pi}_Q y) = 0$, so $f_{u, i, w}(y) = 0$ at $g = \mathrm{id}$. By observability, $D_i \check{M}_w y = 0$ for all $w, i$, so $\im(\check{\Pi}_{Q, \mathrm{per}}) \subseteq W_{\mathrm{exact}}$ and $\rho(\check{Q}|_{W_{\mathrm{inex}}}) < B_h$.
+\end{proof}
+
+\begin{lemma}[Automatic pointedness of the exact-carry quotient]
+\label{lem:pointed}
+For \emph{every} minimal (in particular, observable) carry-weak signed real rational series $\Psi_Q$ with reachable cone $\check{K}_{\min} := \operatorname{cl}\bigl(\cone\{\check{M}_w \check{y}^* : w \in \Sigma_D^*\}\bigr)$ as in Lemma~\ref{lem:psiQ}, the closed projected reachable cone $\overline{K}_{\mathrm{inex}} := \operatorname{cl}\bigl(\pi_{\mathrm{inex}}(\check{K}_{\min})\bigr) \subset W_{\mathrm{inex}}$ is automatically proper (solid and pointed) and preserved by all five induced operators $\check{M}_s|_{W_{\mathrm{inex}}}$. (The strict quotient gap $\rho(\check{Q}|_{W_{\mathrm{inex}}}) < B_h$ and $d_2 \le d - 1$ come from Lemma~\ref{lem:psiQ}(2); Lemma~\ref{lem:pointed} establishes the cone property directly from observability and contextual carry weakness.)
+\end{lemma}
+
+\begin{proof}
+For each carry defect $D_i = \check{M}_{ed} - \check{M}_{d'e'}$ and words $u, w \in \Sigma_D^*$, the functional $f_{u, i, w}(x) := \langle \check{\eta}_Q, \check{M}_u D_i \check{M}_w x \rangle$ is nonnegative on $\check{K}_{\min}$ (contextual carry weakness) and vanishes on $W_{\mathrm{exact}}$. By observability of $\Psi_Q$, the common kernel of all $f_{u, i, w}$ is \emph{precisely} $W_{\mathrm{exact}}$. Hence each $f_{u, i, w}$ descends to a nonnegative linear functional $\bar{f}_{u, i, w}$ on $\overline{K}_{\mathrm{inex}}$, and these descended functionals span $W_{\mathrm{inex}}^*$. Picking a basis $\bar{f}_1, \dots, \bar{f}_{d_2}$ among them embeds $\overline{K}_{\mathrm{inex}}$ into the closed nonnegative orthant $\mathbb{R}_{\ge 0}^{d_2}$, proving pointedness (solidity follows from surjectivity of $\pi_{\mathrm{inex}}$ and solidity of $\check{K}_{\min}$).
+\end{proof}
+
+\begin{theorem}[Auerbach--AM-GM periodic-word ceiling and low-rate $q$-after-$d_h$ closure]
+\label{thm:auerbach}
+\leavevmode
+\begin{enumerate}\setlength{\itemsep}{2pt}
+  \item \emph{(Universal $k$-letter Auerbach--AM-GM spectral ceiling):} Let $M_1, \dots, M_k \in \mathbb{R}^{d \times d}$ preserve a proper solid cone $K \subset \mathbb{R}^d$, and let $\eta \in \intr(K^*)$ obey $\eta U \le_{K^*} B \eta$ where $U := \frac{1}{k}\sum_{i=1}^k M_i$ and $B > 0$. With the cone norm $\|x\|_\eta := \inf\{\langle \eta, u \rangle + \langle \eta, v \rangle : x = u - v,\; u, v \in K\}$ and positive operator norm $\|A\|_{\eta, +} := \sup_{x \in K,\, \langle \eta, x \rangle = 1} \langle \eta, A x \rangle$, every $K$-preserving $A$ satisfies $\|A\|_{\eta \to \eta} = \|A\|_{\eta, +} \ge \rho(A)$, and for every $L \ge 1$ and every nonempty word $W \in \{1, \dots, k\}^{m_W}$ with maximum cyclic length-$L$ subword multiplicity $m_{W, L}$,
+  \[
+    \frac{1}{k^L} \sum_{|u| = L} \|M_u\|_{\eta, +} \;\le\; d B^L, \qquad
+    \rho(M_W)^{1/m_W} \;\le\; \left(\frac{d \cdot m_{W, L}}{m_W}\right)^{1/L} k B.
+  \]
+  In particular, if $W = \Pi_0^r$ ($r \ge 1$) is any repetition of the primitive base-$k$ period $\Pi_0$ (length $\ord_D(k)$) of a reduced fraction $u/D \in (0, 1)$ ($\gcd(u, D) = \gcd(D, k) = 1$), then at exact integer window $L_{\mathrm{inj}} := \lceil \log_k D \rceil$ ($m_{\Pi_0, L_{\mathrm{inj}}} = 1$),
+  \begin{equation}\label{eq:auerbach-inj}
+    \rho(M_W)^{1/m_W} \;\le\; \left(\frac{d}{\ord_D(k)}\right)^{1/\lceil \log_k D \rceil} k B.
+  \end{equation}
+  \item \emph{(Dimension wall and $q$-after-$d_h$ closure):} Let $h \ge 0$ be any minimal nonzero $d_h$-dimensional signed real rational series weakly orienting $A$ and $B_H$ and satisfying~\eqref{eq:deep-pad} at pad index $q \ge 3$ with $B_h > 0$, and let $W_{\mathrm{inex}} = \mathbb{R}^d / W_{\mathrm{exact}}$ (dimension $d_2 \le d - 1 < d_h$) be the exact-carry quotient of $\Psi_Q$ from Lemma~\ref{lem:psiQ}. If $\rho(\check{Q}|_{W_{\mathrm{inex}}}) \le \gamma\, r_q^{1/|\Pi_q|}$ and $\check{y}^* \notin W_{\mathrm{exact}}$, then
+  \begin{equation}\label{eq:auerbach-wall}
+    3 \gamma \left(\frac{d_2}{\ord_{D_q}(3)}\right)^{1/\lceil \log_3 D_q \rceil} \;\ge\; 1.
+  \end{equation}
+  In particular, at $\gamma = 1/3$, $\check{y}^* \notin W_{\mathrm{exact}}$ forces $d_2 \ge \ord_{D_q}(3)$. Since $D_q > 3^{2q-2}$ implies $\ord_{D_q}(3) > 2q - 2$ for every $q \ge 3$, if its pad index $q$ satisfies $q \ge \max(3, \lceil d_h/2 \rceil + 1)$ and $\rho(\check{Q}|_{W_{\mathrm{inex}}}) \le \frac{1}{3} r_q^{1/|\Pi_q|}$, then $W_{\mathrm{exact}} = \mathbb{R}^d$ (exact carries on all of $\Psi_Q$) and therefore
+  \[
+    B_h \;\le\; 1, \qquad A_h \;=\; \JSR(\tilde{M}_f, \tilde{M}_t) \;\le\; 1.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Let $B_K := \{x \in K : \langle \eta, x \rangle = 1\}$. The unit ball of $(\mathbb{R}^d, \|\cdot\|_\eta)$ is $\conv(B_K \cup (-B_K))$, whence $\|A\|_{\eta \to \eta} = \|A\|_{\eta, +} \ge \rho(A)$ for every $K$-preserving $A$. By Auerbach's lemma~\cite{Tay47}, choose a basis $x_1, \dots, x_d$ of $(\mathbb{R}^d, \|\cdot\|_\eta)$ maximizing $|\det(x_1, \dots, x_d)|$ over the unit ball; by multilinearity of $\det$ and sign flips, we may take $x_1, \dots, x_d \in B_K \subset K$. Every $x \in B_K$ expands as $x = \sum_{i=1}^d \alpha_i x_i$ with $|\alpha_i| \le 1$, so $\langle \eta, M_u x \rangle \le \sum_{i=1}^d \langle \eta, M_u x_i \rangle$ by $\langle \eta, M_u x_i \rangle \ge 0$, giving $\|M_u\|_{\eta, +} \le \sum_{i=1}^d \langle \eta, M_u x_i \rangle$. Summing over $u \in \{1, \dots, k\}^L$ yields $\sum_{|u| = L} \|M_u\|_{\eta, +} \le \sum_{i=1}^d \langle \eta, (kU)^L x_i \rangle \le d (kB)^L$.
+
+For any $W \in \{1, \dots, k\}^{m_W}$ and $L \ge 1$, chopping each cyclic shift $s \in \{0, \dots, L-1\}$ of $W^L$ into $m_W$ contiguous length-$L$ blocks hits every cyclic starting index of $W$ exactly $L$ times. Multiplying $\rho(M_W)^L \le \prod_{t=1}^{m_W} \|M_{u_{s, t}}\|_{\eta, +}$ over $s = 0, \dots, L-1$, taking $L$-th and $m_W$-th roots, applying weighted AM-GM to the empirical distribution $\mu_{W, L}(u) \le m_{W, L}/m_W$, and inserting the Auerbach sum bound yields $\rho(M_W)^{1/m_W} \le (d \cdot m_{W, L}/m_W)^{1/L} k B$. For $W = \Pi_0^r$, the $\ord_D(k)$ cyclic shifts of $\Pi_0^\infty$ represent the $\ord_D(k)$ distinct fractions $\{(k^j u \bmod D)/D\}$, separated by at least $1/D \ge k^{-L_{\mathrm{inj}}}$, so their length-$L_{\mathrm{inj}}$ base-$k$ prefixes are pairwise distinct ($m_{\Pi_0, L_{\mathrm{inj}}} = 1$), proving~\eqref{eq:auerbach-inj}.
+
+(2) By Lemma~\ref{lem:pointed}, $\overline{K}_{\mathrm{inex}} \subset W_{\mathrm{inex}}$ is proper and preserved by all $\check{M}_s|_{W_{\mathrm{inex}}}$. For any $\rho_2 > \rho(\check{Q}|_{W_{\mathrm{inex}}})$, picking $\psi \in \intr(\overline{K}_{\mathrm{inex}}^*)$ (e.g.\ $\psi = \sum_{j=1}^{d_2} \bar{f}_j$) gives the Neumann functional $\eta_2 := \psi(\rho_2 I - \check{Q}|_{W_{\mathrm{inex}}})^{-1} \in \intr(\overline{K}_{\mathrm{inex}}^*)$ with $\eta_2 \check{Q}|_{W_{\mathrm{inex}}} \le \rho_2 \eta_2$. If $\check{y}^* \notin W_{\mathrm{exact}}$, then $\pi_{\mathrm{inex}}(\check{y}^*) \ne 0$ is an $r_q$-eigenvector of $\check{M}_{\Pi_q}|_{W_{\mathrm{inex}}}$, so $\rho(\check{M}_{\Pi_q}|_{W_{\mathrm{inex}}})^{1/|\Pi_q|} \ge r_q^{1/|\Pi_q|}$. Because $\beta_q$ has reduced denominator $D_q$ (Section~\ref{sec:prelim}), $\Pi_q$ is a repetition of the primitive base-$3$ period of $\beta_q$ of length $\ord_{D_q}(3)$. Applying~\eqref{eq:auerbach-inj} with $k = 3, D = D_q$ and letting $\rho_2 \downarrow \rho(\check{Q}|_{W_{\mathrm{inex}}}) \le \gamma r_q^{1/|\Pi_q|}$ yields~\eqref{eq:auerbach-wall}.
+
+At $\gamma = 1/3$,~\eqref{eq:auerbach-wall} forces $d_2 \ge \ord_{D_q}(3)$. Because $D_q \mid (3^{\ord_{D_q}(3)} - 1) < 3^{\ord_{D_q}(3)}$ and $D_q > 3^{2q-2}$ for all $q \ge 3$, every $q \ge \max(3, \lceil d_h/2 \rceil + 1)$ satisfies $\ord_{D_q}(3) > 2q - 2 \ge d_h > d_2$, forcing $\check{y}^* \in W_{\mathrm{exact}}$ and hence $W_{\mathrm{exact}} = \mathbb{R}^d$ by reachability of $\Psi_Q$. Applying Lemma~\ref{lem:exact-tail} at $k_0 = 0$ directly to exact-carry $\Psi_Q$ yields $r_q \ge B_h^{|\Pi_q|}$, while Corollary~\ref{cor:jsr-pad} on $h$ gives $r_q \le A_h^{|B_q|} \le B_h^{|B_q| \log_3 2}$; since $|B_q| \log_3 2 < |\Pi_q|$, this forces $B_h \le 1$ and $A_h = \JSR(\tilde{M}_f, \tilde{M}_t) \le 1$.
+\end{proof}
+
+\begin{remark}[Role of the integer ceiling $L_{\mathrm{inj}} = \lceil \log_k D \rceil$ and certified $q = 6$ exclusion region]
+The denominator-spacing argument guarantees distinct length-$L$ prefixes ($m_{\Pi_0, L} = 1$) for every integer $L \ge \lceil \log_k D \rceil$ (a particular orbit can have a smaller injective window, e.g.\ $1/4$ in base~$3$ already has distinct first digits $0, 2$ at $L = 1 < \lceil \log_3 4 \rceil = 2$). On the $4$-dimensional orbit $\mathrm{Orb}_5$ of $1/5$ ($k = 3, D = 5, \Pi_0 = 0121, \ord_5(3) = 4, B = 1/3$), $(d/\ord_5(3))^{1/L} = 1$ for every $L$ since $d = \ord_5(3) = 4$, and~\eqref{eq:auerbach-inj} attains equality $1 = \rho(M_{0121})^{1/4}$ at $L_{\mathrm{inj}} = 2$; by contrast, mixing the integer window $L_{\mathrm{inj}}$ with the unrounded denominator exponent $\log_k D$ in $d^{1/L_{\mathrm{inj}}} \ord_D(k)^{-1/\log_k D} k B$ gives $4^{1/2 - 1/\log_3 5} \approx 0.776 < 1$ and fails on $\mathrm{Orb}_5$. At $q = 6$ ($D_6 = 545{,}747$ prime, $\ord_{D_6}(3) = 272{,}873$, $L_{\mathrm{inj}} = 13$),~\eqref{eq:auerbach-wall} certifies exact-carry closure up to $\gamma \le 0.597$ for $d_2 \le 138$ and $\gamma \le 0.731$ for $d_2 \le 10$ (Figure~\ref{fig:auerbach}).
+\end{remark}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig2_auerbach_wall.png}
+  \caption{Numerical illustration of Theorem~\ref{thm:auerbach} (Auerbach--AM-GM ceiling and exact-integer dimension wall), generated by \code{make\_\allowbreak paper\_\allowbreak figures.py}~\cite{Pir26d}. \textbf{(a)}~Auerbach sum ratio $\frac{1}{3^L B^L}\sum_{|u|=L}\|M_u\|_{\eta,+} \le d$ across $L = 1, \dots, 6$ on $\mathrm{Orb}_5$ ($3.000$ at $L = 1$ and equality $4.000 = d$ for $L \ge 2$) and on a $3$-dimensional signed Lorentz-cone triple ($1.745 \le 3.0$, minimum matrix entry $-0.73$, with $\|M_u\|_{\eta,+}$ evaluated by the exact closed-form Lorentz polar formula). \textbf{(b)}~Exact integer-window wall~\eqref{eq:auerbach-wall} versus quotient dimension $d_2$ at $\gamma = 1/3$: attaining equality $1.000000$ at $d_2 = 138 = \ord_{139}(3)$ for $q = 3$ (Model~2), and, at the same $d_2 = 138$, falling below~$1$ at $q = 4$ ($0.7334$) and $q = 6$ ($0.5578$); each wall reaches~$1$ only at $d_2 = \ord_{D_q}(3)$.}
+  \label{fig:auerbach}
+\end{figure}
+
+\FloatBarrier
+% ============================================================================
+\section{Extensions of Nashida's Binary Value-Level Exclusions}
+\label{sec:tritfree}
+% ============================================================================
+
+\paragraph{Relation to Nashida.}
+The binary value-level obstruction framework on $H$ belongs to Nashida (Theorem~8.1(ii) and Corollary~8.4 of~\cite{Nas26I}; Proposition~6.1 and Theorem~7.1 of~\cite{Nas26II}; Lemma~2.3(ii) and Theorems~3.6 and~5.5 of~\cite{Nas26r5}); we make no priority claim for it. Lemma~\ref{lem:reduction} restates the canonical-string reduction of~\cite[Lemma~2.3(ii)]{Nas26r5} for signed weak scores. For Proposition~\ref{prop:tritfree}(a), when $\phi$ itself lies in $\mathcal{C}(r,s)$ and $\beta$ is computed by a deterministic finite automaton, the statement also follows from~\cite[Theorem~5.5]{Nas26r5} (kernel-checked there) with the translation~\cite[Lemma~5.3]{Nas26r5}; for real weights this needs our reduction to a rational polyhedron (Section~\ref{sec:tritfree}), which is not in~\cite{Nas26r5}. At $s = 0$, case~\eqref{eq:tritfree-A} is also~\cite[Theorem~7.1]{Nas26II}, which already allows an arbitrary bounded function. What Proposition~\ref{prop:tritfree}(a) adds is: against~\cite[Theorem~5.5]{Nas26r5}, a bounded $\beta$ that need not be computed by an automaton (with agreement then required only on $\core_s$); against~\cite[Theorem~7.1]{Nas26II}, residue conditioning ($s \ge 1$, again with agreement required only on $\core_s$) and the margin on the second branch~\eqref{eq:tritfree-B}; and an elementary proof. We do not claim that these cases lie beyond the reach of his methods. Proposition~\ref{prop:tritfree}(b) extends~\cite[Theorem~8.1(ii), Corollary~8.4]{Nas26I} to nonprimitive, no-positive-growth strongly connected nonnegative binary realizations, and Remark~\ref{rem:farkas} records exact rational Farkas certificates across $27$ linear $2$-regular families.
+
+Restricting a full-$H$-weak series $g$ to pure binary representations eliminates trits and inexact carries.
+
+\begin{lemma}[Trit-free binary reduction, after {\cite[Lemma~2.3(ii)]{Nas26r5}}]
+\label{lem:reduction}
+Let $g$ be a full-$H$-weak real score on framed words that is bounded below (in particular $g \ge 0$) on pure binary words (the lower bound is used in Proposition~\ref{prop:tritfree} below), and define $\phi : \mathbb{N}_{\ge 1} \to \mathbb{R}$ by $\phi(N) := g(\bin N)$. If $g$ is rational (realized by $(\ell, \{M_s\}, z)$), then $\phi$ is a real $2$-regular sequence~\cite{AS92} (depending only on $\ell, M_f, M_t, z$). Moreover:
+\begin{enumerate}\setlength{\itemsep}{1pt}
+  \item If $ffR \to 0R$ has a uniform positive drop $\delta > 0$, then for every integer $u \ge 1$,
+  \begin{equation}\label{eq:tritfree-A}
+    \phi(4u) \;\ge\; \phi(3u) + \delta, \qquad \phi(8u + 7) \;\ge\; \phi(9u + 8).
+  \end{equation}
+  \item If instead $tttR \to 22R$ has a uniform positive drop $\delta > 0$, then for every integer $u \ge 1$,
+  \begin{equation}\label{eq:tritfree-B}
+    \phi(4u) \;\ge\; \phi(3u), \qquad \phi(8u + 7) \;\ge\; \phi(9u + 8) + \delta.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For every $u \ge 1$, $\bin(4u) = \bin(u) ff$ and $\bin(8u + 7) = \bin(u) ttt$. Applying the right rules gives $L \bin(u) ff R \to L \bin(u) 0 R$ and $L \bin(u) ttt R \to L \bin(u) 22 R$, firing $ffR \to 0R$ (resp.\ $tttR \to 22R$) once. Repeatedly carrying each trit to the left boundary by $A$ and consuming it by $B_H$ preserves the represented integer and yields pure binary words: $L \bin(u) 0 R \to_{A \cup B_H}^* L \bin(3u) R$ and $L \bin(u) 22 R \to_{A \cup B_H}^* L \bin(9u + 8) R$. All carry and left firings are weak, giving~\eqref{eq:tritfree-A} and~\eqref{eq:tritfree-B}.
+\end{proof}
+
+The derivations used in Lemma~\ref{lem:reduction} are the canonical derivations of~\cite[Lemma~2.3(ii)]{Nas26r5} (for $T$: \cite[Lemma~3.16 and Theorem~3.17, arXiv~v3 numbering]{YAH23}, \cite[Lemma~2.1]{Nas26II}). The passage from interpretations to automaton values on $\bin(N)$ is~\cite[(2.1)]{Nas26II} and~\cite[Lemmas~5.2(i) and~10.3]{Nas26r5}, and the transfer of a strict orientation to a drop at each use of the rule is~\cite[Lemmas~5.1 and~10.2]{Nas26r5}. Those results are stated for nonnegative real affine, natural-number, and arctic interpretations; the only point added here is that the argument uses nothing beyond weak scalar orientation along these derivations, so it applies verbatim to a full-$H$-weak $g$ of any sign pattern.
+
+We now state two extensions of Nashida's binary value-level exclusions for~\eqref{eq:tritfree-A}--\eqref{eq:tritfree-B}. For integers $r \ge 1, s \ge 0$, define the \emph{residue-conditioned window-additive class} $\mathcal{C}(r, s)$ to consist of all functions $\phi : \mathbb{N}_{\ge 1} \to \mathbb{R}$ of the form
+\[
+  \phi(N) \;=\; \sum_{i = 1}^{|w(N)|} c_{\rho(N)}\bigl(x_i(N)\bigr) + \beta(N),
+\]
+where $w(N) := \bin(N)$, $\rho(N) := N \bmod 3^s$, $x_i(N) \in \{0, 1\}^r$ is the $r$-bit window ending at position $i$ (left-padded for $i < r$), $c_\rho : \{0, 1\}^r \to \mathbb{R}$ is arbitrary, and $\beta : \mathbb{N}_{\ge 1} \to \mathbb{R}$ is any bounded function (not required to be $2$-regular). Let $\core_s \subseteq \mathbb{Z}/3^s\mathbb{Z}$ denote the strongly connected component of $-1$ in the directed graph with edges $x \to \tau_A(x) := 3x/4$ and $x \to \tau_B(x) := (9x + 1)/8$. Because $\tau_A^s(x) \equiv 0$ and $\tau_B^{\lceil s/2 \rceil}(x) \equiv -1 \pmod{3^s}$ for \emph{every} $x \in \mathbb{Z}/3^s\mathbb{Z}$, $\core_s$ is automatically a sink strongly connected component (closed under both $\tau_A$ and $\tau_B$) containing both $0$ and $-1$.
+
+\begin{proposition}[Binary value-level exclusions extending {\cite[Theorem~5.5]{Nas26r5}}, {\cite[Theorem~7.1]{Nas26II}}, and {\cite[Theorem~8.1(ii), Corollary~8.4]{Nas26I}}]
+\label{prop:tritfree}
+Let $\phi : \mathbb{N}_{\ge 1} \to \mathbb{R}$ be bounded below and satisfy either~\eqref{eq:tritfree-A} or~\eqref{eq:tritfree-B} for some $\delta > 0$.
+\begin{enumerate}\setlength{\itemsep}{2pt}
+  \item[(a)] \emph{(Core-additive exclusion, extending~\cite[Theorem~5.5]{Nas26r5} to an arbitrary bounded $\beta$ (with $\core_s$-only agreement), and~\cite[Theorem~7.1]{Nas26II} to residue-conditioned windows and a margin on the second branch):} For no $r \ge 1, s \ge 0$ can $\phi$ belong to $\mathcal{C}(r, s)$---nor even agree with a member of $\mathcal{C}(r, s)$ on the core residue classes $\{N \ge 1 : N \bmod 3^s \in \core_s\}$, regardless of how $\phi$ behaves on transient residue classes.
+  \item[(b)] \emph{(Strongly connected nonnegative binary realizations, extending~\cite[Theorem~8.1(ii), Corollary~8.4]{Nas26I}):} $\phi$ cannot be realized as $\phi(N) = \ell M_{\bin(N)} y$ by entrywise nonnegative finite matrices $M_f, M_t$ whose union directed graph is strongly connected (with nonzero nonnegative $\ell, y$), in any finite dimension $d \ge 1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof of Proposition~\ref{prop:tritfree}(a)]
+Since $\core_s$ is closed under both $\tau_A$ and $\tau_B$, the inequalities~\eqref{eq:tritfree-A} or~\eqref{eq:tritfree-B} evaluated at sources $4u \equiv x \in \core_s$ or $8u + 7 \equiv x \in \core_s$ involve only residues $x, \tau_A(x), \tau_B(x) \in \core_s$; we work throughout on $\core_s$. Let $\mathcal{P}_r$ be the polytope of normalized circulations on the $r$-bit de Bruijn graph, $\Lambda_\rho(\mu) := \sum_x c_\rho(x) \mu(x)$, $\mu_{\mathrm{unif}} \in \mathcal{P}_r$ the uniform vector $2^{-r}$, $f(\rho) := \Lambda_\rho(\mu_{\mathrm{unif}})$, and $\theta := \frac{2 \log_2 3}{3} \approx 1.05664 > 1$.
+
+\emph{L0 (Uniform averages).} For $u$ in a fixed class mod $3^s$ with $|w(u)| = n$, balancing low-bit periodicity error $O(3^s 2^{j - n})$ against high-bit block error $O(3^s 2^{r - j})$ shows that the mean frequency of every $r$-bit window equals $2^{-r}$ up to a total error $O(1)$ summed over all positions. The same holds for $3u$ and for $9^k v - 1$ ($v$ in a fixed class mod $3^s$, $|w(v)| = n$) provided $n \ge 2(k + s) \log_2 3 + C$, where balancing $3^s 2^{j_0 - n}$ against $9^k 3^s 2^{r - j_0}$ makes the total window-sum error $O(3^s \sqrt{9^k 2^r / 2^n}) = O(1)$ uniformly in $k$. Hence the class average of $\phi$ over such families equals $(\text{mean length}) \cdot f(\text{final residue}) + O(1)$.
+
+\emph{L1 (Positivity on $\mathcal{P}_r$).} For any cyclic word $p$ and any $\rho \in \core_s$, since $x \mapsto 2x + b$ is transitive mod $3^s$, words $\mathrm{head}\cdot p^m \cdot \mathrm{tail}$ ($|\mathrm{tail}| = O(1)$ chosen to land in class $\rho$) satisfy $\phi = m |p| \Lambda_\rho(p) + O(1) \ge -C$, forcing $\Lambda_\rho \ge 0$ on dense rational points and hence on all of $\mathcal{P}_r$.
+
+\emph{L2 (Every core class has positive rate $f(\rho) > 0$).} Fix $\rho \in \core_s$ and $k \ge 1$. Under~\eqref{eq:tritfree-A}, choosing $u \equiv 4^{-k} \rho \pmod{3^s}$ chains $\phi(4^k u) \ge \phi(3^k u) + k \delta \ge k \delta - C$ with every intermediate state $3^m 4^{k-m} u$ in class $\tau_A^m(\rho) \in \core_s$. Under~\eqref{eq:tritfree-B}, choosing $v \equiv (\rho + 1) 8^{-k} \pmod{3^s}$ ($v \ge 2$) chains $\phi(8^k v - 1) \ge \phi(9^k v - 1) + k \delta \ge k \delta - C$ with every intermediate state $8^{k-t} 9^t v - 1$ in class $\tau_B^t(\rho) \in \core_s$. In both cases $\phi$ is unbounded on class $\rho$. If $f(\rho) = 0$, then since $\mu_{\mathrm{unif}} \in \operatorname{relint}(\mathcal{P}_r)$ and $\Lambda_\rho \ge 0$ on $\mathcal{P}_r$, $\Lambda_\rho \equiv 0$ on $\mathcal{P}_r$; thus $c_\rho$ sums to zero on every directed cycle of the de Bruijn graph and is a coboundary, making $\phi$ bounded on class $\rho$, contradiction. Hence $f(\rho) > 0$.
+
+\emph{L3--L4 (Constancy on $\core_s$).} Averaging the first weak inequality ($\phi(4u) \ge \phi(3u)$) over $u \equiv x/4 \pmod{3^s}$ ($|w(u)| = n$) and the second ($\phi(8u+7) \ge \phi(9u+8)$) over $8u + 7 \equiv x \pmod{3^s}$ via L0 gives $n f(x) + O(1) \ge n f(\tau_A x) - O(1)$ and $n f(x) + O(1) \ge n f(\tau_B x) - O(1)$, so $f(x) \ge f(\tau_A x)$ and $f(x) \ge f(\tau_B x)$ for all $x \in \core_s$. Since $\core_s$ is strongly connected and contains $0$ and $-1$, $f$ is constant on $\core_s$: $f(0) = f(-1) =: F > 0$.
+
+\emph{L5 (Tower: $\Lambda_0(1^\infty) \le F$).} Let $L_j := 2 \cdot 3^{j-1} = \ord_{3^j}(2)$ and $\beta_j$ be the period-$L_j$ binary expansion of $1/3^j$. Fix $j \ge 1$, take $m$ with $v_3(m) \ge s$, and set $u_i := (2^{L_j m} - 1)/3^i$ ($0 \le i \le j$). By Lifting the Exponent, $v_3(2^{L_j m} - 1) = j + v_3(m) \ge i + s$, so every $u_i$ and $4 u_i$ lies in class $0 \in \core_s$, $3 u_i = u_{i-1}$, and, for $1 \le i \le j$, $w(u_i)$ is $\beta_i$ repeated $L_j m / L_i = 3^{j-i} m$ times up to $O_j(1)$ edits (stripping leading zeros and the leading~$1$), while $u_0 = 2^{L_j m} - 1$ has binary numeral $1^{L_j m}$ and stripped word $w(u_0) = 1^{L_j m - 1}$. The weak inequality $\phi(4u_i) \ge \phi(3u_i)$ gives $L_j m \Lambda_0(\beta_i) + O_j(1) \ge L_j m \Lambda_0(\beta_{i-1})$; dividing by $L_j m \to \infty$ chains $\Lambda_0(\beta_j) \ge \dots \ge \Lambda_0(1^\infty)$. Because $2$ is a primitive root mod $3^j$, $\{2^i / 3^j\}$ visits every reduced fraction $k/3^j$ ($3 \nmid k$) once, so the window frequencies of $\beta_j$ converge to $\mu_{\mathrm{unif}}$ as $j \to \infty$, giving $\Lambda_0(1^\infty) \le \lim_{j \to \infty} \Lambda_0(\beta_j) = f(0) = F$.
+
+\emph{L6 ($\tau_B$-chain: $\Lambda_0(1^\infty) \ge \theta F$).} Choose $2k \ge s$ and $v \equiv 8^{-k} \pmod{3^s}$ with $|w(v)| = n \ge 2(k + s) \log_2 3 + C$. Chaining the weak inequality $\phi(8u+7) \ge \phi(9u+8)$ $k$ times gives $\phi(8^k v - 1) \ge \phi(9^k v - 1)$, with every intermediate state in $\tau_B^t(0) \in \core_s$, $8^k v - 1 \equiv 0 \pmod{3^s}$, $w(8^k v - 1) = w(v - 1) 1^{3k}$, and $9^k v - 1 \equiv -1 \pmod{3^s}$ of length $n + 2k \log_2 3 + O(1)$. Averaging over $v$ by L0 yields $n F + 3k \Lambda_0(1^\infty) + O(1) \ge (n + 2k \log_2 3) F - O(1)$, so $\Lambda_0(1^\infty) \ge \theta F - O(1/k)$. Letting $k \to \infty$ gives $F \ge \Lambda_0(1^\infty) \ge \theta F$ with $\theta > 1$, contradicting $F > 0$.
+\end{proof}
+
+\noindent\emph{Scope relative to~\cite{Nas26II,Nas26r5}.} When $\phi$ itself lies in $\mathcal{C}(r,s)$ on all of $\mathbb{N}_{\ge 1}$ and $\beta$ is computed by a deterministic finite automaton, Proposition~\ref{prop:tritfree}(a) also follows from~\cite[Theorem~5.5]{Nas26r5} (kernel-checked there) with the translation~\cite[Lemma~5.3]{Nas26r5} (derived there, not stated separately in Lean), and for real weights by the following reduction, which is ours: the branch relations $(n, H(n))$ are binary-automatic (bounded carry), so after trimming the two-tape product automaton (guessing and verifying $N \bmod 3^s$, and padding the shorter tape by at most one symbol), weak decrease, a strict branch margin, and the one-tape lower bound reduce to finitely many linear inequalities with integer coefficients on simple cycles and simple accepted paths; a real solution yields a rational point of this polyhedron, hence after scaling an integer one with margin at least~$1$, which~\cite[Theorem~5.5]{Nas26r5}, applied to the dynamic rule of the branch carrying the margin (the rule called $\rho$ there), excludes. At $s = 0$, case~\eqref{eq:tritfree-A} is also~\cite[Theorem~7.1]{Nas26II} (setting $\phi_\kappa := \phi - \kappa \delta/4$ on Nashida's truncated orbits with at most three consecutive second-branch steps), and step~L2 is his interior-point argument. What Proposition~\ref{prop:tritfree}(a) adds is that $\beta$ may be an arbitrary bounded function, not necessarily computed by an automaton (new against~\cite[Theorem~5.5]{Nas26r5}; already allowed in~\cite[Theorem~7.1]{Nas26II} at $s = 0$), with $\phi$ then required to agree with a member of $\mathcal{C}(r, s)$ only on $\core_s$; that the windows may be residue-conditioned ($s \ge 1$) and the margin may sit on the second branch~\eqref{eq:tritfree-B}, neither of which~\cite[Theorem~7.1]{Nas26II} covers; and that the proof is elementary (using Lifting the Exponent and the primitive root $2 \bmod 3^j$ in place of Host's theorem). We do not claim that these cases lie beyond the reach of his methods. Conversely, Nashida's theorems handle valuation terms, truncated orbits, and arbitrary max-plus automata, whereas step~L6 here requires unbounded $tttR$ runs.
+
+\begin{proof}[Proof of Proposition~\ref{prop:tritfree}(b)]
+For any odd modulus $m$, lift the directed union graph of $M_f, M_t$ by appending a residue coordinate $r \in \mathbb{Z}/m\mathbb{Z}$ updated by $r \mapsto 2r + b$ on bit $b$. Completing any base edge to a base closed walk (which permutes residues) and repeating that walk shows that every lifted edge is reversible, so every reachable lifted component is strongly connected and projects onto all base states.
+
+Either uniform margin supplies integers $N_\kappa$ divisible by $3^\kappa$ with $\phi(N_\kappa) > 0$ for every $\kappa \ge 1$ ($4m'$ with $3^\kappa \mid m'$ under~\eqref{eq:tritfree-A}; $8m' + 7 \equiv 0 \pmod{3^\kappa}$ under~\eqref{eq:tritfree-B}). Suppose for contradiction that a binary word $v$ of length $p$ had spectral rate $\lambda := \rho(M_v)^{1/p} > a := \rho(P)$. Entrywise nonnegativity supplies fixed states $i, j$ and $c > 0$ with $(M_v^n)_{ij} \ge c \lambda^{np}$ on an infinite set of $n$, and pigeonhole over initial states supplies one $i_0$ ($\ell_{i_0} > 0$) witnessing $\phi(N_\kappa) > 0$ for infinitely many $\kappa$. Choose one fixed base path $u$ from $i_0$ to $i$ independently of $\kappa$ and $n$; for each selected $\kappa$, pick an infinite subsequence of $n$ giving one fixed residue after $u v^n$, and close it by a bounded-length lifted return path $s_\kappa$ to the witnessing terminal $(j_\kappa, 0)$ ($y_{j_\kappa} > 0$), giving $\phi(N(L u v^n s_\kappa)) \ge c_\kappa \lambda^{np}$ with $3^\kappa \mid N(L u v^n s_\kappa)$. Applying $\phi(4m') \ge \phi(3m')$ $\kappa$ times replaces $N$ by $(4/3)^\kappa N = R_\kappa 2^{np + |s_\kappa| + 2\kappa - t_\kappa} + \mathrm{err}_\kappa$, where $Q_0 = N(Lu) + o(v)/(2^p - 1)$ is independent of $\kappa$, $Q_0 / 3^\kappa = R_\kappa 2^{-t_\kappa}$ with $R_\kappa \in [1, 2)$, and $|\mathrm{err}_\kappa|$ is independent of $n$. For large $\kappa$, $R_\kappa - 1$ has reduced denominator $E \cdot 3^{s'}$ ($E \mid 2^p - 1$ coprime to $3$, $s' := \kappa - v_3(Q_0)$), so choosing $L_0$ with $|\mathrm{err}_\kappa| 2^{-L_0} < (E \cdot 3^{s'})^{-1}$ ensures that the resulting binary word starts with repetitions of the periodic binary block $w_{\mathrm{per}, \kappa}$ of $R_\kappa - 1$ (length $p_\kappa$) up to a suffix of length depending on $\kappa$ but not on $n$. Hence $\rho(M_{w_{\mathrm{per}, \kappa}})^{1/p_\kappa} \ge \lambda$; by the LTE/CRT equidistribution of $w_{\mathrm{per}, \kappa}$ as $s' \to \infty$ (as in Step~3 of Theorem~\ref{thm:jsr}, using only pure-binary submultiplicativity and entrywise sum norm $\|M_w\|_{\mathrm{sum}}$), cyclic chopping of $w_{\mathrm{per}, \kappa}^{\ell_0}$ into $\ell_0$-bit blocks yields $\lambda \le (2^{-\ell_0} \sum_{|w|=\ell_0} \|M_w\|_{\mathrm{sum}})^{1/\ell_0} = \|P^{\ell_0}\|_{\mathrm{sum}}^{1/\ell_0} \to a$, contradicting $\lambda > a$. By Berger--Wang~\cite{BW92}, $\JSR(M_f, M_t) = a$.
+
+Strong connectivity and $\JSR = a$ yield a uniform product norm bound $\|M_w\| \le C a^{|w|}$ (connecting large entries of any two products $U, V$ by bounded-length base paths gives $\|U M_z V\| \ge c \|U\| \|V\|$, preventing unbounded normalized growth). Here $a > 0$ because chaining the strict margin gives unbounded scores. If $a > 1$, choose $s_0$ so that $\ord_{3^{s''}}(2) > d$ for all $s'' > s_0$ and put $m_{\mathrm{cut}} := 3^{s_0}$. For $m = 3^{s''}$ ($s'' \ge s_0$), consider the normalized residue mean $G_n(m) := m (2a)^{-n} \sum_{2^n \le N < 2^{n+1},\, N \equiv -1 \bmod m} \phi(N)$. Expanding in Fourier characters mod $m$, every character of conductor $> m_{\mathrm{cut}}$ decays to $0$ as $n \to \infty$ by Proposition~\ref{prop:odd-twist} below (since $\ord_{3^{s''}}(2) > d$), leaving $G_n(m) - G_n(m_{\mathrm{cut}}) \to 0$ for each fixed $m$. Meanwhile, both $0 \bmod 4$ and $7 \bmod 8$ intersect $-1 \bmod m_{\mathrm{cut}}$, so either strict margin witnesses a strongly connected lifted component connecting a state with $\ell_i > 0$ to a state at residue $-1 \bmod m_{\mathrm{cut}}$ with $y_j > 0$. Repeating the positive right Perron eigenvector of $P$ across residues yields a positive eigenvector of eigenvalue $a$ for the lifted mean operator on that irreducible component; diagonal conjugation turns it into a finite irreducible stochastic matrix, whose positive Ces\`aro limit forces $\limsup_{n \to \infty} G_n(m_{\mathrm{cut}}) > 0$. Yet for $m = 9^k$ and $N = 9^k M - 1 \in [2^n, 2^{n+1})$ ($M \ge 2$), $k$ applications of $\phi(8m'+7) \ge \phi(9m'+8)$ give $\phi(N) \le \phi(8^k M - 1) = \ell M_{\bin(M-1) t^{3k}} y \le C' a^{n+1} a^{-k \log_2(9/8)}$, forcing $\limsup_n G_n(9^k) \le C' a \cdot a^{-k \log_2(9/8)} \to 0$ as $k \to \infty$, contradiction. Hence $a \le 1$, so $\|M_w\| \le C$ bounds $\phi$ globally, contradicting the unbounded $k \delta$ growth from chaining either strict right inequality. (The portable proof and its pure-binary CRT alignment and twist bounds are archived under \code{companion/proofs/} in~\cite{Pir26d} as \path{trit-free-residue-lift.md}, \path{trit-free-crt-alignment.md}, and \path{odd-modulus-twist-bound.md}.)
+\end{proof}
+
+\noindent\emph{Scope relative to~\cite{Nas26I,Nas26II,Nas26r5}.} For $H$, \cite[Theorem~8.1(ii) and Corollary~8.4]{Nas26I} already excludes every nonnegative digit automaton, of any dimension and with reducible support allowed, whose relevant block of maximal growth satisfies the primitivity condition~(P) and has positive Lyapunov growth---needing the automaton form only on one residue class modulo~$8$ (the function is arbitrary on the others), and only weak decrease, from some point on, at the steps that stay in the classes $0, 4, 7 \bmod 8$. Proposition~\ref{prop:tritfree}(b) is a scoped extension to the nonprimitive and no-positive-growth regimes (requiring the whole entrywise nonnegative binary union graph to be strongly connected, with no positive-product, positive-Lyapunov-growth, or affine-realization assumption, and ruling out a uniform margin on one branch). Without~(P) the growth-rate statement asked in~\cite[Q1]{Nas26II} fails~\cite[Proposition~9.5]{Nas26r5}; Proposition~\ref{prop:tritfree}(b) shows that a uniform one-branch margin is nevertheless excluded for strongly connected supports. The margin $\delta > 0$ cannot be dropped: by~\cite[Proposition~9.5]{Nas26r5}, the strongly connected residue block computing $2^{|\bin N|}\mathbf{1}_{N \equiv 1 \bmod 3}$ satisfies both systems at $\delta = 0$.
+
+\begin{remark}[Computer-certified Farkas exclusion across $27$ linear $2$-regular families]
+\label{rem:farkas}
+Complementing Proposition~\ref{prop:tritfree} and the earlier exclusions of window-additive~\cite[Theorem~7.1]{Nas26II}, max-plus-automaton~\cite[Theorems~3.6 and~5.5]{Nas26r5}, and positive (with positive growth rate), finite arctic, and primitive-nonnegative automaton~\cite[Theorem~F]{Nas26I} ranking functions, finite-domain linear programming with exact rational Farkas certificates ($y \ge 0$, $\sum_{i \in \mathrm{I}} y_i = 1$, $\sum_i y_i \mathrm{row}_i = 0$ over $u \ge 1$, where $\mathrm{I}$ indexes the difference rows of $\phi(4u) \ge \phi(3u)$ and $\mathrm{II}$ indexes the difference rows of $\phi(8u+7) \ge \phi(9u+8)$, archived with their independent checker in~\cite{Pir26d}) excludes $27$ explicit linear-parameter families of $2$-regular potentials $\phi(N) = \sum_j \theta_j f_j(N)$ for \emph{every} real parameter vector $\theta$ (by homogeneity): window-additive potentials with boundary terms, $\mathcal{C}(4, s)$ ($s \le 4$), prefix-value automata modulo $3, 5, 7, 9, 27$, final residues modulo $2^3$ and $2^6$, products of window counts, suffix residues modulo $3$ and $9$, run-length counts, $N \bmod 72$, polynomial and $(5/4)^{\text{position}}$ position weights (tested in their own exponential-weight family, identifier \code{dexp}), and a $2{,}849$-parameter combination of selected blocks (identifier \code{dall}, whose features are $O(\text{length}^2)$ with prefix/suffix labels mod~$9$; each of the $27$ families reaches certified $\delta^* = 0$ by domain cutoff $u \le 2^{18}$). The window-additive families and $\mathcal{C}(4, s)$ serve as computational cross-checks (covered by~\cite[Theorem~5.5]{Nas26r5} via our rational-polyhedron reduction above, and by Proposition~\ref{prop:tritfree}(a)); the certificates additionally exclude the non-additive families (products of window counts, polynomial and exponential position weights, \code{dall}), ruling out every real parameter vector $\theta$ by homogeneity. Because every family includes the constant feature (which vanishes on the difference rows of~\eqref{eq:tritfree-A}--\eqref{eq:tritfree-B} and equals $1$ on positivity $\phi \ge 0$), \emph{all $27$} exact rational certificates carry zero positivity weight and rely strictly on the two difference inequalities alone, with strictly positive total weight on both. Consequently, the \emph{same} $27$ exact certificates exclude \emph{both} margin systems~\eqref{eq:tritfree-A} and~\eqref{eq:tritfree-B} across all $27$ families (a solution to~\eqref{eq:tritfree-A} yields weighted sum $\ge \delta > 0$, while a solution to~\eqref{eq:tritfree-B} yields $\ge \delta \sum_{i \in \mathrm{II}} y_i > 0$, each contradicting the exact zero vector). In the control for~\eqref{eq:tritfree-A} with the second inequality dropped, where $\phi(N) = v_2(N)$ satisfies $\phi(4u) \ge \phi(3u) + 2$, the LP optimum remains bounded away from zero and emits no certificate.
+\end{remark}
+
+% ============================================================================
+\section{What Any Witness Must Satisfy}
+\label{sec:necessary}
+% ============================================================================
+
+The necessary conditions below fence in any hypothetical signed real rational-series witness (and, in Proposition~\ref{prop:sensitivity}, any real score without rationality, bounded below for the trit statement).
+
+\begin{proposition}[Odd-modulus signed twist dimension floor]
+\label{prop:odd-twist}
+Let $M_f, M_t \in \mathbb{C}^{d \times d}$ satisfy $\JSR(M_f, M_t) \le a$ ($a > 0$), and define $K_n(\alpha) := 2^{-n} \sum_{|w| = n} e^{2\pi i \alpha o(w)} M_w$ (summing over $w \in \{f, t\}^n$). For any reduced rational $\alpha = c/m$ with odd $m > 1$ and $p := \ord_m(2)$, we have $\rho(K_p(\alpha)) \le a^p$. If equality holds, some simultaneous irreducible complex block has dimension at least $p$; more precisely, the unit-circle spectral subspace of its normalized $M_f$ (and symmetrically $M_t$) has dimension at least $p$. In particular, triadic resonance at conductor $3^s$ (attaining $\rho(K_p(c/3^s)) = a^p$ with $\gcd(c, 3) = 1$ and $p = \ord_{3^s}(2) = 2 \cdot 3^{s-1}$) requires $2 \cdot 3^{s-1} \le d$.
+\end{proposition}
+
+\begin{proof}
+Set $A_f := M_f / a$ and $A_t := M_t / a$, and pass to a simultaneous irreducible complex diagonal block attaining $\rho(K_p(\alpha)) = 1$ (in normalized matrices $A_w$). By the extremal-norm theorem for irreducible finite matrix semigroups with $\JSR \le 1$~\cite{RS60,Bar88,BW92}, this block admits a common contractive vector norm ($\|A_f\|, \|A_t\| \le 1$). Pick a unit eigenvector $K_p(\alpha) x = \lambda x$ ($|\lambda| = 1$) and supporting dual functional $\phi$ ($\|\phi\| = 1, \phi(x) = 1$). For every $L = np$, $K_L(\alpha) = K_p(\alpha)^n$ is an average of terms in the closed unit disc equalling $\lambda^n$, forcing $\phi A_w x = \lambda^n e^{-2\pi i \alpha o(w)}$ for \emph{every} bit word $w$ of length $np$. Let $E$ be the unit-circle spectral projection of power-bounded $A_f$ and $G := A_f|_{\im E}$ (invertible). Choosing $t \to \infty$ with $A_f^{tp} \to E$ and $\lambda^t \to 1$ gives $A_f^{tp+s_0} \to G^{s_0} E$ for every fixed $s_0 \in \mathbb{Z}$, and all-$f$ words give $\phi_E x_E = 1$ (where $B_E := E A_t|_{\im E}, x_E := E x, \phi_E := \phi|_{\im E}$). For any finite sequence $j_1, \dots, j_r \in \{0, \dots, p-1\}$, placing $t$'s solely at positions $itp + j_i$ from the right in length $(r+1)tp$ yields $o(w) \equiv \sum_i 2^{j_i} \pmod m$; letting $t \to \infty$ with $U_j := G^{-1-j} B_E G^j$ gives $\phi_E U_{j_r} \cdots U_{j_1} x_E = \prod_i \chi_{j_i}$, where $\chi_j := e^{-2\pi i \alpha 2^j}$. Thus each $\chi_j$ is an eigenvalue of $U_j$ on the reachable span of $x_E$; since all $U_j$ are conjugate to $G^{-1} B_E$ and the $p$ values $\chi_0, \dots, \chi_{p-1}$ are pairwise distinct, $\dim(\im E) \ge p$. Complementing bits exchanges $A_f$ and $A_t$ with $\alpha \mapsto -\alpha$.
+\end{proof}
+
+\begin{proposition}[Conditional low-residue pole theorem]
+\label{prop:pole}
+Let $\phi : \mathbb{N}_{\ge 1} \to \mathbb{R}_{\ge 0}$ be a $2$-regular sequence with minimal realization $(\lambda, M_f, M_t, z)$ of dimension $d$, mean rate $a := \limsup_n (\lambda P^n z)^{1/n}$, satisfying $\phi(4u) \ge \phi(3u)$ ($\delta = 0$ allowed) and $\phi(8u+7) \ge \phi(9u+8)$ for all $u \ge 1$. Write $L_j := 2 \cdot 3^{j-1}$. If for every $j \ge 2$ the $3$-adic balls $9^k - 1 \bmod 3^{2k+j}$ carry at least the Haar share of $\phi$-mass at top exponential order along $k \in (L_j / 3) \mathbb{N}$, i.e.,
+\[
+  \sum_{\substack{v \equiv 1 \bmod 3^j \\ |w(v)| = n}} \phi(9^k v - 1) \;\ge\; (2a)^n\, a^{(2 \log_2 3) k}\, e^{-o(k)} / 3^j \qquad \bigl(n \ge (2 \log_2 3) k + C,\; k \in (L_j/3)\mathbb{N}\bigr),
+\]
+then $a \le 1$.
+\end{proposition}
+
+\begin{proof}
+Let $B_j$ be the $L_j$-bit period word of $1/3^j$ (leading zeros kept) and $\rho_j := \rho(M_{B_j})^{1/L_j}$.
+\emph{U1 (Lyapunov bound):} Minimality supplies finite bases $\{x_i\}, \{y_k\}$ with $\|M_w\| \le C \sum_{i,k} \phi(x_i w y_k)$; summing over $|w| = n$ and using $\phi \ge 0$ yields $\mathbb{E}_w \|M_w\| \le C' \sum_{i,k} \lambda P^{n + |x_i| + |y_k|} z = O(a^n n^{d-1})$. By Jensen, the top Lyapunov exponent under the uniform Bernoulli measure $U$ obeys $\gamma(U) \le \log a$. Since $\gamma(\mu) = \inf_{n \ge 1} \frac{1}{n} \int \log \|M_{w[0, n)}\| \, d\mu$ is weak-$*$ upper semicontinuous and the periodic measures $\mu_{B_j}$ converge weak-$*$ to $U$, $\limsup_{j \to \infty} \rho_j \le a$.
+
+\emph{U2 (Tower along $L_j \mathbb{N}$):} For any $v \ge 1$ and $m \ge 1$, put $u' := v 2^{L_j m} + (2^{L_j m} - 1)/3^j$. Then $w(4^j u') = w(v) B_j^m 0^{2j}$ and $w(3^j u') = w(3^j v) 1^{L_j m}$; chaining $\phi(4u) \ge \phi(3u)$ $j$ times gives $0 \le (\lambda M_{w(3^j v)}) M_t^{L_j m} z \le \phi(4^j u') \le C_{v, j} m^{d-1} \rho_j^{L_j m}$. Because $S_j := \spanop\{\lambda M_{w(3^j v)} : v \ge 1\}$ is finite-dimensional, $|r M_t^{L_j m} z| \le C'_{j, \varepsilon} \|r\| (\rho_j + \varepsilon)^{L_j m}$ uniformly on $S_j$.
+
+\emph{U3 ($\tau_B$-side):} For $v \equiv 1 \pmod{3^j}$ with $|w(v)| = n \ge 1$, $w(8^k v - 1) = w(v - 1) 1^{3k}$ with $v - 1 = 3^j v''$ ($v'' \ge 1$). Hence $R_n := \sum_v \lambda M_{w(v-1)} \in S_j$ obeys $\|R_n\| \le C (2a)^n n^d$, and chaining $\phi(8u+7) \ge \phi(9u+8)$ $k$ times for $k \in (L_j / 3) \mathbb{N}$ ($L_j \mid 3k$) gives
+\[
+  \sum_{v \equiv 1 \bmod 3^j,\, |w(v)| = n} \phi(9^k v - 1) \;\le\; R_n M_t^{3k} z \;\le\; C_{j, \varepsilon} (2a)^n n^d (\rho_j + \varepsilon)^{3k}.
+\]
+Comparing with the Haar lower bound at $n = \lceil (2 \log_2 3) k + C \rceil$, canceling $(2a)^n$, taking $k$-th roots as $k \to \infty$, then $\varepsilon \downarrow 0$ and $j \to \infty$ via U1 yields $a^{2 \log_2 3} \le (\limsup_j \rho_j)^3 \le a^3$. Since $2 \log_2 3 > 3$, $a \le 1$.
+\end{proof}
+
+\begin{proposition}[Mixed-macro uniform-drop growth and trivial factors]
+\label{prop:macro}
+Let $g(w) = \ell M_w z \ge 0$ be a minimal nonzero full-$H$-weak real rational series with a uniform drop $\delta > 0$ on some rule $r \in H$. Fix $q \ge 3$ and an actual terminal $S_j^{(q)}$ ($j \ge 1$), write $R_q := M_{B_q}$, $U_q := M_{\Pi_q}$, $v_s := M_{S_j^{(q)}} z$, and $F_p := p R_q + (1 - p) U_q$, and let $a_r, b_r$ count firings of rule $r$ in the base derivation $B_q S_j^{(q)} \to_H^* \Pi_q S_j^{(q)}$ and the carry swap $B_q \Pi_q \to_A^* \Pi_q B_q$, respectively (at $q = 3, j = 1$: $a_{ff} = 138$, $a_{ttt} = 414$, and $b_r = 244{,}398$ for every carry rule $r \in A$). Then:
+\begin{enumerate}\setlength{\itemsep}{1pt}
+  \item For every digit prefix $W$ and $0 \le t < p \le 1$,
+  \[
+    \ell M_W (F_p^n - F_t^n) v_s \;\ge\; \delta (p - t)\left[n a_r + \frac{n(n-1)}{2} b_r\right].
+  \]
+  \item For any finite distribution over macro words $X \in \{B_q, \Pi_q\}^*$ with $\mathbb{E}[\#B_q(X)] > 0$ and $M_{\mathrm{mix}} := \mathbb{E}[M_X]$ satisfying $\rho(M_{\mathrm{mix}}) \le 1$, $M_{\mathrm{mix}}$ has a Jordan block at eigenvalue~$1$ of size at least $2$ when $a_r > 0$ (either right rule) and at least $3$ when $b_r > 0$ (any carry rule).
+  \item If $\rho(R_q), \rho(U_q) \le 1$, then the complexified matrix space restricted to the unital algebra $\langle R_q, U_q \rangle$ has at least $2$ (for $a_r > 0$) or $3$ (for $b_r > 0$) trivial one-dimensional composition factors on which $R_q$ and $U_q$ both act as $1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+By induction on any suffix $V \in \{B_q, \Pi_q\}^*$, rewriting $W B_q V S_j^{(q)} \to_H^* W \Pi_q V S_j^{(q)}$ uses one base move and $|V|$ carry swaps, costing at least $\delta(a_r + |V| b_r)$ (the abstract move-count recursion---one base move and $|V|$ swaps; drop accounting is a written argument---is kernel-checked in Lean~4, \code{MacroSuffixTransport.lean}~\cite{Pir26d}). Coupling $F_p^n$ and $F_t^n$ at each position yields~(1). Averaging $n$ i.i.d.\ macro blocks $X$ gives $\ell M_W M_{\mathrm{mix}}^n v_s \ge c n$ (or $c n^2$), forcing a pole of order $\ge 2$ (or $\ge 3$) at $t = 1$ in $\ell M_W (I - t M_{\mathrm{mix}})^{-1} v_s$ when $\rho(M_{\mathrm{mix}}) \le 1$, proving~(2). If $\rho(R_q), \rho(U_q) \le 1$, sorting every macro word upward to $R_q^i U_q^j$ via $U_q R_q \le R_q U_q$ bounds every mixed word norm polynomially, so $\rho(M_{\mathrm{mix}}) \le 1$ holds for every finite mixture; algebraic multiplicity $\ge k$ ($k \in \{2, 3\}$) at~$1$ extends by polynomial identity to the full complex affine hull of word matrices (including the empty word $I$). Because every element of this affine hull has eigenvalue~$1$, the zero matrix cannot lie in the affine hull, so the character $\chi(M_w) = 1$ is well defined; moreover, a generic element of the affine hull avoids eigenvalue~$1$ on every simple factor other than $\chi$ (since $\det(X - I)$ has no linear factor for matrix blocks of size $\ge 2$), so lifting the central semisimple idempotent of $\chi$ counts at least $k$ trivial composition factors. The full written proof is archived in \code{companion/proofs/mixed-macro-uniform-drop.txt} of~\cite{Pir26d}.
+\end{proof}
+
+\begin{proposition}[Digit-quotient cycles and persistent edit sensitivity---no rationality assumed]
+\label{prop:sensitivity}
+Let $g : \Sigma_D^* \to \mathbb{R}$ be \emph{any} real-valued score weakly orienting all eleven rules of $H$ in framed contexts (no rationality, linearity, or computability assumed). Let $D_2(\ell)$ (resp.\ $D_3(\ell)$) denote the maximum absolute change in $g$ from changing a single bit (resp.\ single trit) in a length-$\ell$ word.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+  \item \emph{(Exact digit identification; finite cycle certificates and framed-equality step checked in Lean~4; one-position-edit to global-replacement bridge is a written argument):} If replacing one occurrence of $a$ by $b$, or $b$ by $a$, at any position of any framed word leaves $g$ unchanged for some fixed pair of distinct digits $\{a, b\} \subset \Sigma_D$, then every one of the eleven rules of $H$ has a literal framed equality occurrence. By induction on occurrences, single-position edit invariance implies global symbol-replacement invariance $g(\sigma(w)) = g(w)$ (where $\sigma : \Sigma_D^* \to \Sigma_D^*$ replaces every occurrence of $b$ by $a$); from that hypothesis, the Lean~4 development (\code{DigitQuotientCycles.lean} and \code{DigitQuotientCycleSoundness.lean}~\cite{Pir26d}) kernel-checks all $110$ explicit finite closed walks ($872$ total steps, maximum payload length $6 \le 7$) and proves an original framed equality occurrence for each of the eleven rule labels across all $10$ digit pairs.
+  \item \emph{(Bit edit sensitivity):} Even without assuming $g$ is bounded below, $D_2(\ell) = o(\ell)$ rules out a uniform positive drop on any of the six carry rules, and $D_2(\ell) \to 0$ rules out a uniform positive drop on every one of the eleven rules of $H$.
+  \item \emph{(Trit edit sensitivity):} If $g$ is bounded below, $D_3(\ell) = o(\ell)$ rules out a uniform positive drop on any carry rule, and $D_3(\ell) \to 0$ rules out a uniform positive drop on every one of the eleven rules of $H$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+(1) Identifying any digit pair produces a quotient rewriting system on which all eleven rule labels appear in weak closed walks, forcing equality along every edge; lifting the marked edge gives an original framed equality occurrence (and an equality occurrence excludes a uniform positive drop by a one-line written argument).
+(2) Fix $n \ge 24$, $b_- := \lfloor \log_2 3^n \rfloor$, $b_+ := b_- + 1$, and start from a minimum-score member in the finite family of words consisting of $b \in \{b_-, b_+\}$ bits followed by $n$ trits. Replacing the binary head by a uniformly averaged $b$-bit offset ($\le b$ bit edits), sorting bits through trits gives each carry label probability $\ge 1/8$ at every cell with $k \ge 2$; left-normalizing the $n$ trits hits each left rule at least $\lfloor n/12 \rfloor$ times (verified by exact rational $12$-step preimage covers of $[1, 2)$); converting the $b$-bit suffix back to $n$ trits via $\alpha = 2b - 3n$ drops of $ffR \to 0R$ and $\beta = 2n - b$ drops of $tttR \to 22R$ (at most $b$ terminal bit edits) returns to the same finite family, yielding $2 b_+ \max_{n \le \ell \le 2b_+} D_2(\ell) \ge \frac{n(b_- - 2)}{8} \sum_{\mathrm{carry}} \delta_r + \lfloor n/12 \rfloor \sum_{\mathrm{left}} \delta_r + (2b_- - 3n)\delta_{ff} + (2n - b_+)\delta_{ttt}$.
+(3) Growing rounds with $n = \lceil 1.01 m \rceil$, $n' = \lceil 1.01 n \rceil$ preselect the unique residue $c \bmod 2^b$ satisfying all $\alpha, \beta$ right guards without any bit edits, then vary the $n$-trit tail over $N = 3^n x + y = c + 2^b r_0$ ($\le n$ trit edits) to harvest $\ge bn/600$ carry cells of probability $\ge 1/16$ each, forcing arbitrarily many drops of size $\ge 1$ against the lower bound when $D_3(\ell) = o(\ell)$ (carries) or $D_3(\ell) \to 0$ (all eleven rules). The full written proof is archived in \code{companion/proofs/uniform-drop-requires-digit-sensitivity.txt} of~\cite{Pir26d}.
+\end{proof}
+
+% ============================================================================
+\section{Explicit Models and What Each Rules Out}
+\label{sec:controls}
+% ============================================================================
+
+To separate genuine obstructions from false shortcuts, Table~\ref{tab:controls} collects nine explicit models---whose scripts and exact arithmetic checks are archived in~\cite{Pir26d}---showing precisely which tempting implications fail. Throughout Table~\ref{tab:controls}, we write $\rho_{\mathrm{inex}} := \rho(\check{Q}|_{W_{\mathrm{inex}}})$, $\rho_{22} := \lim_{n \to \infty} (\ell U^n M_{22} z)^{1/n}$ (with $U = (P+Q)/2$), $a_\psi$ for the binary-restriction mean spectral radius, and \emph{binary-restriction alignment} for the identity $\JSR_2 = a_\psi$.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.45cm}>{\raggedright\arraybackslash}p{1.65cm}>{\raggedright\arraybackslash}p{3.95cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Model} & \textbf{Dim / Class} & \textbf{Satisfies} & \textbf{What it rules out} \\
+\midrule
+1.~Nilpotent-minimum null model + constant lift $+\delta$ & $6$ ($+1$) $\mathbb{R}_{\ge 0}$-rat. & All $11$ weak $H$ rules (both base and $+\delta$), exact carries, $B_h = 4$, $h(w) = k 2^{k-1}\mathbf{1}_{N \equiv 1 \bmod 3}$ ($+\delta$); $0$ mass on $2 \bmod 3$. & Rules out generic low-residue pole inference (Proposition~\ref{prop:pole}) from $H$-weakness or a bare floor $g \ge \delta$. \\
+2.~Orbit-exit model (\code{pad-orbit-exit}, $q = 3$) + mod-$9$ lift & $139$ ($\times 9$) $\mathbb{Z}_{\ge 0}$-rat. & $9$ rules ($A + B_H$), $h(w \Pi_3) = h(w B_3) = h(w)$, $d_2 = 138 = \ord_{139}(3)$, $\rho_{\mathrm{inex}} = 1/3$, $B_h = 2$; mod-$9$ lift (and $+\delta$): both lifts are weak on all $11$ rules of $H$; the masked score on each actual pad is zero before the constant shift. & Rules out an unqualified fixed-$q$ dual bound $r_q \ge B_h^{|\Pi_q|}$ when $d_h \ge D_q$; attains equality $1.000000$ in~\eqref{eq:auerbach-wall} at $q = 3$ (outside the $q$-after-$d_h$ range $q \ge 71$ for $d_h = 139$), falling below~$1$ at $q = 4, 6$. \\
+3.~$\Leb(2, 4) \to \mathrm{Orb}_5(1, 4)$ & $5$ $\mathbb{R}_{\ge 0}$-rat. & $9$ rules ($A + B_H$; fails both right rules), binary restriction has $a_\psi = 1 < 2 = \JSR_2$; $4$-state $\mathrm{Orb}_5$ block has $D = 5, \Pi_0 = 0121$. & Rules out binary-restriction alignment without $B_H$ on the restricted model; its $4$-state $\mathrm{Orb}_5$ block ($d = 4$) attains equality~$1$ in~\eqref{eq:auerbach-inj} at $L_{\mathrm{inj}} = 2$ (for the full $5$-state model, the ratio of the two sides of~\eqref{eq:auerbach-inj} is $(4/5)^{1/2} \approx 0.894$). \\
+4.~Trailing-ones model (\code{TR4}) & $5$ $\mathbb{R}_{\ge 0}$-rat. & Trit-free~\eqref{eq:tritfree-A} ($\delta = 0$) and weak second inequality, $\phi(N) = 4^{\text{trailing } 1\text{s of } w(N)}\mathbf{1}_{N \equiv 1 \bmod 3}$, $a = 2, \rho_j = 1$. & Rules out an all-$n$ all-ones bound $\le a$ (grows as $4^m$ at odd $m$, vanishes at even $m$); forces the subsequence $k \in (L_j / 3)\mathbb{N}$ in Proposition~\ref{prop:pole}. \\
+5.~$\mathrm{Orb}_5(\bin N)\allowbreak\mathbf{1}_{N \equiv 1 \bmod 3}$ \& $W(N) = |w(N)|\mathbf{1}_{N \equiv 1 \bmod 3}$ & $4$ (tensor $12$); $\mathcal{C}(1, 1)$ & Both satisfy trit-free weak inequalities at $\delta = 0$; $\mathrm{Orb}_5$ has $a = 1, \JSR_2 = 2$; $W \in \mathcal{C}(1, 1)$ is unbounded. & $W \in \mathcal{C}(1, 1)$ gives an unbounded $\delta = 0$ solution in Proposition~\ref{prop:tritfree}(a); $\mathrm{Orb}_5$ (outside $\mathcal{C}(r,s)$) shows $\JSR_2 > a$ at $\delta = 0$. \\
+6.~Depth-$1$ residue mask (\code{origin1}) & $162$ $\mathbb{R}_{\ge 0}$-rat. & All $11$ weak $H$ rules, exact carries, exact left rules, $(A_g, B_g) = (2, 3)$, $\rho_{22} = 5/2 > 1$ on $S = 22$. & Rules out fixed-pad $S = 22$ boundedness even under exact carries; forces pad depth $j \ge j_0(g)$ in Theorem~\ref{thm:mahler}(2). \\
+7.~Suffix-and-residue model (\code{1star22\_mod9}) & $14$ $\mathbb{N}$-rat. & All $11$ weak $H$ rules (scalar-only, not cone-monotone), all six matrix carry identities, whole model $(A_g, B_g) = (3, 9)$; pad series $w \mapsto g(w\,22)$ has rank~$3$, $(A, B) = (0, 3)$, $\rho_{22} = 3/2 > 1$ (stationary vector reached at $Q^2 y/9$, not raw $y = M_{22} z$). & The fixed pad $22$ has unbounded scores even with all six matrix carry identities; its pad growth rate is $3/2$. Annihilated by every pad $S_j^{(3)}$ ($j \ge 1$). \\
+8.~$\Leb(6/5, 9/5) + 3\text{-cycle}(012)$ & $4$ $\mathbb{R}_{\ge 0}$-rat.\ (basis $\{e_0,\, e_0{+}e_i\}$) & $9$ rules ($A + B_H$; fails both right rules), $h(\varepsilon) = 1$, $\Psi_Q(\varepsilon) = 5/11 > 0$ ($\eta_Q e_0 = 1$), $h(w\,012) = h(w)$ ($r = 1 < (9/5)^3 = B_h^3$), $M_f y^* = M_t y^* = 0$. & Rules out any abstract lower bound $r \ge B_h^{|\Pi|}$ (for $\Pi = 012$) that drops the carry-exactness and binary-pad hypotheses of Lemma~\ref{lem:exact-tail} (a binary $B$ with $B \Pi \to_A^* \Pi B$ and $h(w B) \ge r h(w)$); Model~8 has inexact carries and admits no such~$B$. \\
+9.~$X(2, 3/2, 4) \otimes \mathrm{Orb}_5$ & $8$ $\mathbb{R}_{\ge 0}$-rat. & $6$ rules ($A$ only), block upper-triangular with upper block $(\JSR_2, \JSR_3) = (4, 12)$ and lower block $(\JSR_2, \JSR_3) = (3, 0)$. & Rules out any carry-coupled bound on $\JSR_2$ obtained from the lower block alone (global $\JSR = \max(\JSR_{\mathrm{upper}}, \JSR_{\mathrm{lower}})$ absorbs forced ternary overshoot in the upper block). \\
+\bottomrule
+\end{tabularx}
+\caption{Nine explicit models marking the hypothesis boundaries of Theorems~\ref{thm:mahler}, \ref{thm:jsr}, \ref{thm:auerbach}, Lemma~\ref{lem:exact-tail}, and Propositions~\ref{prop:tritfree} and~\ref{prop:pole}. Exact verification scripts are archived in~\cite{Pir26d}.}
+\label{tab:controls}
+\end{table}
+
+We record the explicit formulas of all nine models in Table~\ref{tab:controls}:
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+  \item \emph{Model~1 ($6$-state nilpotent-minimum null model):} With $J = \bigl(\begin{smallmatrix} 2 & 1 \\ 0 & 2 \end{smallmatrix}\bigr)$ and $D_s$ the deterministic mod-$3$ transition on residues indexed $0, 1, 2$ ($x \mapsto 2x + b$ on bit $b$, $x \mapsto d$ on trit $d$), setting $M_e = J \otimes D_e$, $M_d = J^2 \otimes D_d$, $\ell = (1, 0) \otimes e_1^T$, and $y = (0, 1)^T \otimes e_1$ (where $e_1$ selects residue $1 \bmod 3$) yields $h(w) = k 2^{k-1} \mathbf{1}_{N(Lw) \equiv 1 \bmod 3}$ ($k = |w|_2 + 2|w|_3$), minimal of dimension~$6$ and full-$H$-weak (both right targets end in residue $0$ or $2 \bmod 3$). Adding one constant state $g_1(w) = h(w) + \delta$ preserves all eleven rule differences identically while enforcing $g_1(w) \ge \delta$ everywhere. Model~1 is a Jordan-block variant of the dimension-$4$ interpretation of~\cite[Proposition~9.5]{Nas26r5} (slow path, residues modulo~$3$, bit weight~$2$, trit weight~$4$, output at residue~$1$ for $H$), which weakly orients all eleven rules of $H$, strictly orients none, and has $\Phi(\mathrm{can}(n)) = 1 + 2^{\ell(n)-1}[n \equiv 1 \bmod 3]$ (in the notation of~\cite{Nas26r5}); its values do not increase along $H$ because $H(n) \equiv 0, 2 \pmod 3$ (proof of~\cite[Proposition~9.5]{Nas26r5}; the rules are checked directly there).
+  \item \emph{Model~2 ($139$-state \code{pad-orbit-exit}):} For any reduced $u/D \in (0, 1)$ with $\gcd(D, 6) = 1$, states are the multiplicative orbit $\mathcal{O} = \langle 2, 3 \rangle u \bmod D$ plus a sink $*$, initial column $e_u$, and output row $\mathbf{1}$. A radix-$s$ digit $v$ maps $e_j \mapsto e_{(j + Dv)/s}$ when $s \mid (j + Dv)$, and on division failure sends a bit to $0$ and a trit to $e_*$; at $*$, bits fix $e_*$ and trits double it. At $q = 3$ ($D_3 = 139, u = 34$), this gives minimal dimension $139$ ($d_2 = 138 = \ord_{139}(3)$), $h(w \Pi_3) = h(w B_3) = h(w)$, $\rho(Q|_{\mathcal{O}}) = 1/3$, and $\rho(Q) = 2$. Multiplying by $\mathbf{1}_{N(Lw) \equiv 5 \bmod 9}$ (and optionally adding a constant shift $+\delta$) gives full-$H$-weak lifts whose masked score on each actual pad $w S_j^{(3)}$ (ending in $22 \equiv 8 \bmod 9$) is zero before the constant shift.
+  \item \emph{Model~3 ($5$-state $\Leb(2, 4) \to \mathrm{Orb}_5(1, 4)$):} Upper-triangular block coupling of a $1$-state Lebesgue donor ($M_e = 2, M_d = 4$) into the $4$-state $\mathrm{Orb}_5$ exact-carry carrier (orbit states $e_1, \dots, e_4$ corresponding to numerators $j = 1, 2, 3, 4$ of $j/5$ in that order under Model~2's transitions, $\Pi_0 = 0121$, scaled so $M_f^{\mathrm{orb}} + M_t^{\mathrm{orb}} = 2 P_{\mathrm{orb}}$, $M_d^{\mathrm{orb}} = 12 Q_{\mathrm{orb}}^{(d)}$) via coupling rows $c_f = c_t = 0$, $c_0 = (0, 0, 4, 0)$, $c_1 = (4, 0, 0, 4)$, $c_2 = (0, 4, 0, 0)$, with output row $\ell = (1, 1, 0, 0, 0)$ and initial column $y = (0, 1, 1, 1, 1)^T$. It satisfies the $9$ rules $A + B_H$ entrywise (failing both right rules at the empty prefix: $g(ff) = 4 < g(0) = 16$, $g(ttt) = 0 < g(22) = 16$) and breaks binary-restriction alignment ($a_\psi = 1 < 2 = \JSR_2$); its $4$-state $\mathrm{Orb}_5$ block ($d = 4$) attains equality~$1$ in~\eqref{eq:auerbach-inj} at $D = 5, L_{\mathrm{inj}} = 2$, while for the full $5$-state model the ratio of the two sides of~\eqref{eq:auerbach-inj} is $(4/5)^{1/2} \approx 0.894$.
+  \item \emph{Model~4 ($5$-state \code{TR4}):} On positive integers, $\phi(N) = 4^{\text{trailing } 1\text{s of } w(N)} \mathbf{1}_{N \equiv 1 \bmod 3}$ has minimal Hankel rank~$5$, satisfies $\phi(4u) \ge \phi(3u)$ and $\phi(8u + 7) \ge \phi(9u + 8)$ for all $u \ge 1$, has mean rate $a = 2$ and $\rho_j = 1$ for all $j$, yet grows as $4^m$ at odd $m$ and vanishes at even $m$ along $N = 3 \cdot 2^m + (2^m - 1)$.
+  \item \emph{Model~5 ($\mathrm{Orb}_5(\bin N)\mathbf{1}_{N \equiv 1 \bmod 3}$ and $W(N) = |w(N)|\mathbf{1}_{N \equiv 1 \bmod 3}$):} The in-class additive function $W(N) = |w(N)|\mathbf{1}_{N \equiv 1 \bmod 3} \in \mathcal{C}(1, 1)$ is nonnegative, unbounded, and satisfies~\eqref{eq:tritfree-A} at $\delta = 0$ and $\phi(8u+7) \ge \phi(9u+8)$ (since $3u \equiv 0$ and $9u + 8 \equiv 2 \pmod 3$). Separately, the tensor product of the $4$-state $\mathrm{Orb}_5$ binary automaton with $\mathbf{1}_{N \equiv 1 \bmod 3}$ (minimal Hankel rank~$4$, tensor dimension~$12$, explicitly $\phi(N) = 2^{|w(N)|}\mathbf{1}_{w(N)\text{ prefix of }(0011)^\infty}\mathbf{1}_{N \equiv 1 \bmod 3}$, outside $\mathcal{C}(r, s)$) satisfies the same $\delta = 0$ inequalities with mean rate $a = 1$ yet $\JSR_2 = 2 > 1$. Here $W$ is the $H$-analogue (with mask $N \equiv 1 \bmod 3$) of the arctic example~\cite[Example~4.7]{Nas26r5} for $T$ (value $(\ell(n) - 1)[3 \mid n]$, in the notation of~\cite{Nas26r5}), and $\mathrm{Orb}_5 \otimes \mathbf{1}_{N \equiv 1 \bmod 3}$ uses the same residue mask.
+  \item \emph{Model~6 ($162$-state \code{origin1}):} Let $\mathcal{O}_1 := \{m \ge 1 : m \equiv 1 \pmod 3 \text{ or } m \equiv 2, 5 \pmod 9\}$, and define $\phi_6(m) := m + 1$ if $m \in \mathcal{O}_1$ or ($3 \mid m$ and $4m/3 \in \mathcal{O}_1$), $\phi_6(m) := \frac{8}{9}(m + 1)$ if $m \equiv 8 \pmod 9$ and $8(m+1)/9 - 1 \in \mathcal{O}_1$, and $\phi_6(m) := 0$ otherwise. Because $\phi_6(m)/(m+1)$ depends only on $m \bmod 81$, $g(w) := \phi_6(N(Lw))$ admits a minimal nonnegative $162$-dimensional realization (two affine copies of $\mathbb{Z}/81\mathbb{Z}$ tracking $1$ and $N$), exact on all carries and left rules and weak on all eleven rules of $H$, with $(A_g, B_g) = (2, 3)$ and $\rho_{22} = 5/2 > 1$.
+  \item \emph{Model~7 ($14$-state \code{1star22\_mod9}):} Direct sum of a $5$-state deterministic automaton accepting $11\,1^* 22$ (that is, $1^m 22$ with $m \ge 2$; weight~$9$ on each trit~$1$ and~$1$ on each of the final two~$2$'s) and a $9$-state residue-mod-$9$ block (weighted $3$ on bits and $9$ on trits, accepting residues $\{1, 3, 4, 7\}$). It has minimal Hankel rank~$14$, nonnegative integer matrices satisfying all six matrix carry identities, whole-model rates $(A_g, B_g) = (3, 9)$, and is weak on all eleven rules of $H$ in scalar evaluation while not cone-monotone; the pad series $w \mapsto g(w\,22)$ has rank~$3$, rates $(A, B) = (0, 3)$, and $\rho_{22} = 3/2 > 1$ (with the stationary pad vector reached at $Q^2 y/9$ rather than at the raw terminal $y = M_{22} z$), whereas every pad $S_j^{(3)}$ ($j \ge 1$) annihilates the terminal column.
+  \item \emph{Model~8 ($4$-state $\Leb(6/5, 9/5) + 3$-cycle$(012)$):} In original coordinates $\{e_0, e_1, e_2, e_3\}$, $M_s$ is block upper-triangular with top-left entry $6/5$ (bits) or $9/5$ (trits), coupling row $c_f = c_t = (-\frac{6}{5}, -\frac{6}{5}, -\frac{6}{5})$ and $c_d = (-\frac{4}{5}, -\frac{4}{5}, -\frac{4}{5})$, and lower $3 \times 3$ cycle blocks $M_0|_{1:3} = E_{12}, M_1|_{1:3} = E_{23}, M_2|_{1:3} = E_{31}$ ($0$ for bits), with $\ell = e_0^T$ and $y^* = e_0 + e_1$. In the nonnegative basis $\{e_0, e_0 + e_1, e_0 + e_2, e_0 + e_3\}$, all five digit matrices are entrywise nonnegative with $\ell = (1, 1, 1, 1)$ and $y^* = (0, 1, 0, 0)^T$. It satisfies $A + B_H$ (failing both right rules), $h(\varepsilon) = 1$, $\Psi_Q(\varepsilon) = \eta_Q y^* = 5/11 > 0$ under normalization $\eta_Q e_0 = 1$ (where $\eta_Q = (1, -6/11, -6/11, -6/11)$ in original coordinates), $M_0 M_1 M_2 y^* = y^*$ ($r = 1 < (9/5)^3 = B_h^3$), and $M_f y^* = M_t y^* = 0$.
+  \item \emph{Model~9 ($8$-state $X(2, 3/2, 4) \otimes \mathrm{Orb}_5$):} Kronecker product of the $2$-state upper-triangular factor $X_b = \operatorname{diag}(2, 3/2)$ (bits) and $X_t = \bigl(\begin{smallmatrix} 4 & 4 \\ 0 & 0 \end{smallmatrix}\bigr)$ (trits)---whose scalar product is $X(2, 3/2, 4)(w) = 2^{\text{\#bits left of last trit}} (3/2)^{\text{\#bits right of it}} 4^{\text{\#trits}}$---with the $4$-state $\mathrm{Orb}_5(1, 1)$ carrier (entry $2$ on active bit transitions, $3$ on active trit transitions), readout $\ell = (1, 1) \otimes (\frac{1}{4}\mathbf{1}^T)$, and terminal $z = (0, 1)^T \otimes \mathbf{1}$. It has minimal Hankel rank~$8$, satisfies all six carries $A$ entrywise, and has upper-block rates $(\JSR_2, \JSR_3) = (4, 12)$ and lower-block rates $(\JSR_2, \JSR_3) = (3, 0)$.
+\end{itemize}
+
+% ============================================================================
+\section{Two Explicit Open Problems}
+\label{sec:open}
+% ============================================================================
+
+The results of Sections~\ref{sec:irred}--\ref{sec:necessary} isolate two self-contained open problems, together with two concrete routes that our theorems leave open under stated hypotheses.
+
+\begin{problem}[Unrestricted signed real rational-series barrier for $H$]
+\label{prob:signed}
+Does there exist a finite-dimensional real rational series $g(w) = \ell M_w z \ge 0$ ($\{M_s\}_{s \in \Sigma_D} \subset \mathbb{R}^{d_0 \times d_0}$ with unrestricted entry signs) that weakly orients all eleven rules of $H$ in framed words $L w R$ while strictly dropping at least one rule by a uniform positive margin $\delta > 0$? (As noted in Section~\ref{sec:intro}, an affirmative answer, combined with the termination of every $H \setminus \{r\}$~\cite{Pir26c}, would prove termination of $H$ and hence~\cite[Conjecture~4.14, arXiv~v3 numbering]{YAH23}, a consequence of the Collatz conjecture; it would not by itself prove the Collatz conjecture.)
+\end{problem}
+
+\paragraph{What the proved theorems exclude.}
+By Theorems~\ref{thm:irred} and~\ref{thm:mahler} and Propositions~\ref{prop:cone-irred}, \ref{prop:returns}, and~\ref{prop:sensitivity}, no affirmative witness $g$ to Problem~\ref{prob:signed} can be real-linearly irreducible (Theorem~\ref{thm:irred}), $K$-irreducible on a single proper cone with cone-monotone rule differences (Proposition~\ref{prop:cone-irred} and Corollary~\ref{cor:cone-equality}), exact on all six contextual carries (Theorem~\ref{thm:mahler}), admit, in a minimal realization, a literal separator of rank $\le 1$ or compact normalized invertible returns (Proposition~\ref{prop:returns}), identify any two digits in all contexts (Proposition~\ref{prop:sensitivity}(1)), or have sublinear edit sensitivity $D_2(\ell) = o(\ell)$ or $D_3(\ell) = o(\ell)$ for a carry drop or vanishing sensitivity $D_2(\ell) \to 0$ or $D_3(\ell) \to 0$ for any rule drop (Proposition~\ref{prop:sensitivity}(2)--(3)). Thus any witness $g$ must be reducible with genuinely inexact carries, no rank-one or compact-return separator, and persistent digit-edit sensitivity in both alphabets.
+
+\paragraph{Two routes left open under stated hypotheses.}
+This paper does not establish a general reduction from an arbitrary witness $g$ of Problem~\ref{prob:signed} to the deep-pad setting~\eqref{eq:deep-pad} or to bounded macro radii. Under their respective hypotheses, however, our theorems leave open two distinct regimes:
+\begin{description}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+  \item[Route O1 (High-rate inexact quotient for deep-pad terminal series):]\hfill\break
+  For any minimal nonzero $d_h$-dimensional signed series $h \ge 0$ weakly orienting $A$ and $B_H$ and satisfying the deep-pad equation~\eqref{eq:deep-pad}, Corollary~\ref{cor:jsr-pad} bounds $r_q \le B_h^{|B_q| \log_3 2}$ and Theorem~\ref{thm:auerbach} rules out $\rho(\check{Q}|_{W_{\mathrm{inex}}}) \le \frac{1}{3} r_q^{1/|\Pi_q|}$ whenever $q \ge \max(3, \lceil d_h/2 \rceil + 1)$ and $\check{y}^* \notin W_{\mathrm{exact}}$. What remains open for~\eqref{eq:deep-pad} is either the high-rate inexact-quotient band
+  \[
+    \frac{1}{3}\, r_q^{1/|\Pi_q|} \;<\; \rho(\check{Q}|_{W_{\mathrm{inex}}}) \;<\; B_h \qquad (\check{y}^* \notin W_{\mathrm{exact}})
+  \]
+  at large $q$, or the exact-carry regime $\check{y}^* \in W_{\mathrm{exact}}$, where Theorem~\ref{thm:auerbach} already forces $B_h \le 1$ and $A_h = \JSR(\tilde{M}_f, \tilde{M}_t) \le 1$ (so what remains open there is a deep-pad series with $0 < r_q \le B_h^{|B_q| \log_3 2} \le 1$, by Corollary~\ref{cor:jsr-pad}). In the binary projection of a general full-$H$-weak series, Proposition~\ref{prop:pole} similarly leaves open exponential growth $a > 1$ whose mass on $9^k - 1 \bmod 3^{2k+j}$ ($k \in (L_j / 3)\mathbb{N}$) falls below the Haar share.
+  \item[Route O2 (Observable unit-rate Jordan growth on an actual terminal):]\hfill\break
+  For a minimal full-$H$-weak series $g \ge 0$ carrying a uniform drop $\delta > 0$ on some rule of $H$, evaluated at an actual terminal $S_j^{(q)}$, and satisfying the radius bounds $\rho(M_{B_q}), \rho(M_{\Pi_q}) \le 1$ of Proposition~\ref{prop:macro}, Proposition~\ref{prop:macro} leaves open observable nonsemisimple polynomial growth at eigenvalue~$1$ (Jordan blocks of size $\ge 2$ with $\ge 2$ trivial composition factors for a right drop---while avoiding $\mathcal{C}(r, s)$ on binary inputs by Proposition~\ref{prop:tritfree}(a)---or size $\ge 3$ with $\ge 3$ trivial factors for a carry drop; cf.\ \cite[Conjecture~6.2]{Nas26II} for polynomially growing nonnegative interpretations of $R_H$).
+\end{description}
+
+Lemma~\ref{lem:reduction} also isolates a self-contained number-theoretic formulation with no ternary alphabet or string rewriting. Problem~\ref{prob:tritfree} is related to Nashida's question~\cite[Q3]{Nas26I}, which asks whether the barriers of~\cite[Theorem~8.1, Corollary~8.4]{Nas26I} extend, and to the value-level content of~\cite[Q1]{Nas26II}; his own partial answers are~\cite[Theorems~3.6 and~5.5]{Nas26r5} (deterministic additive costs), \cite[Proposition~9.5]{Nas26r5} (negative for non-increasing functions without~(P)), and~\cite[Corollary~10.13]{Nas26r5} (positive for $T$ with natural entries and decrease at least~$1$).
+
+\begin{problem}[Self-contained trit-free $2$-regular barrier]
+\label{prob:tritfree}
+For every integer $N \ge 1$, let $\bin(N) \in \{0, 1\}^*$ denote the binary expansion of $N$ after its leading~$1$ (with $\bin(1) = \varepsilon$, the empty word). Does there exist a nonnegative real $2$-regular sequence $\phi : \mathbb{N}_{\ge 1} \to \mathbb{R}_{\ge 0}$---equivalently, $\phi(N) = \lambda M_{\bin(N)} z \ge 0$ for finite-dimensional real matrices $M_0, M_1 \in \mathbb{R}^{d \times d}$ and vectors $\lambda \in \mathbb{R}^{1 \times d}, z \in \mathbb{R}^{d \times 1}$ (where $M_{b_1 \cdots b_k} := M_{b_1} \cdots M_{b_k}$ and $M_\varepsilon := I_d$)---and a constant $\delta > 0$ such that
+\[
+  \phi(4u) \;\ge\; \phi(3u) + \delta \qquad\text{and}\qquad \phi(8u + 7) \;\ge\; \phi(9u + 8) \qquad (\forall u \ge 1),
+\]
+or the companion system
+\[
+  \phi(4u) \;\ge\; \phi(3u) \qquad\text{and}\qquad \phi(8u + 7) \;\ge\; \phi(9u + 8) + \delta \qquad (\forall u \ge 1)?
+\]
+\end{problem}
+
+A negative answer to Problem~\ref{prob:tritfree} settles Problem~\ref{prob:signed} for both right rules of $H$ (by Lemma~\ref{lem:reduction}); an affirmative answer to Problem~\ref{prob:tritfree} says nothing about Problem~\ref{prob:signed}, because Lemma~\ref{lem:reduction} is one-way. Already excluded from Problem~\ref{prob:tritfree} are:
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+  \item all nonnegative realizations, of any support, whose relevant block of maximal growth satisfies~(P) with positive Lyapunov growth, even with $\delta = 0$ and from some point on~\cite[Theorem~8.1(ii), Corollary~8.4]{Nas26I}; every $\phi$ computed by a finite max-plus automaton reading $\bin(N)$ (with rational weights by~\cite[Theorem~5.5 with Lemma~5.3]{Nas26r5} applied to one right rule after scaling; with real weights, for deterministic finite-state additive costs, through our rational-feasibility reduction of Section~\ref{sec:tritfree}); and, for system~\eqref{eq:tritfree-A}, every bounded-below window sum plus valuation terms plus bounded function~\cite[Theorem~7.1]{Nas26II};
+  \item all bounded-below functions agreeing on the recurrent sink component $\core_s$ of $-1 \bmod 3^s$ with a member of $\mathcal{C}(r, s)$ for an arbitrary bounded remainder $\beta$ (Proposition~\ref{prop:tritfree}(a); when $\phi$ itself lies in $\mathcal{C}(r,s)$ with $\beta$ computed by a deterministic finite automaton, this also follows from~\cite[Theorem~5.5]{Nas26r5}, for real weights through our reduction of Section~\ref{sec:tritfree});
+  \item all finite-dimensional entrywise nonnegative realizations (with nonzero nonnegative $\lambda, z$) whose union directed graph of $M_0, M_1$ is strongly connected, without~(P) or positive-growth assumptions (Proposition~\ref{prop:tritfree}(b));
+  \item all $2$-regular realizations of exponential mean rate $a > 1$ whose mass on the shrinking $3$-adic balls $9^k - 1 \bmod 3^{2k+j}$ ($j \ge 2, k \in (L_j / 3)\mathbb{N}$) carries at least the Haar share at top exponential order (Proposition~\ref{prop:pole}); and
+  \item $27$ explicit linear-parameter $2$-regular families (including prefix automata mod~$3, 5, 7, 9, 27$, window-count products, suffix residues, $N \bmod 72$, exponential position weights \code{dexp}, and a $2{,}849$-parameter combination of selected blocks, \code{dall}) for \emph{both} systems~\eqref{eq:tritfree-A} and~\eqref{eq:tritfree-B}, ruled out by exact rational Farkas certificates using the two difference inequalities alone (Remark~\ref{rem:farkas}).
+\end{itemize}
+The margin $\delta > 0$ cannot be dropped~\cite[Proposition~9.5]{Nas26r5}: Models~4 and~5 (\code{TR4}, $a = 2$; $W(N) = |w(N)|\mathbf{1}_{N \equiv 1 \bmod 3} \in \mathcal{C}(1, 1)$; and $\mathrm{Orb}_5(\bin N)\mathbf{1}_{N \equiv 1 \bmod 3}$ at $a = 1, \JSR_2 = 2$) give unbounded and exponential-rate $\delta = 0$ solutions, and Model~1 ($6$-state null model $+\delta$) shows that a bare positive lower bound $\phi(N) \ge \delta$ without the difference margin is compatible with every weak inequality of the system.
+
+\needspace{7\baselineskip}
+\ResearchDisclosure
+
+\begingroup\footnotesize\linespread{0.96}\selectfont\raggedright
+\noindent\textbf{Responsible human author:} Erno Pirinen (\href{https://orcid.org/0009-0006-7538-4661}{ORCID 0009-0006-7538-4661}) set the research direction, established the verification and visual-inspection standards, and holds responsibility for the manuscript. He did not verify the derivations; the checks below were carried out by the AI systems named.
+
+\smallskip
+\noindent\textbf{AI contributions} (versioned contribution record in~\cite{Pir26d}):
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}
+  \item \textbf{GPT-6.2 Astra (OpenAI):} Proved the irreducible and exact-carry signed barriers (Theorems~\ref{thm:irred} and~\ref{thm:mahler}), the single-cone exact-carry equality bridge for $H$ (Corollary~\ref{cor:cone-equality}), the literal-separator return barriers (Proposition~\ref{prop:returns}), the exact-carry pad-rate bound (Lemma~\ref{lem:exact-tail}), the mixed-macro growth and trivial-factor bounds (Proposition~\ref{prop:macro}), and the digit-quotient and edit-sensitivity results (Proposition~\ref{prop:sensitivity}); co-derived pointedness of the exact-carry quotient cone (Lemma~\ref{lem:pointed}); constructed Model~2 (the $139$-state \code{pad-orbit-exit} model and its mod-$9$ lift); formalized \code{MacroSuffixTransport.lean}, \code{DigitQuotientCycles.lean}, and \code{DigitQuotientCycleSoundness.lean} in Lean~4; checked Theorem~\ref{thm:jsr}, Corollary~\ref{cor:jsr-pad}, Theorem~\ref{thm:auerbach}(1), Lemma~\ref{lem:reduction} ($ffR$ case), and Models~6 and~9.
+  \item \textbf{Gemini 4 Neon (Google):} Proved the universal binary JSR collapse theorem (Theorem~\ref{thm:jsr} and Corollary~\ref{cor:jsr-pad}), the direct $\Psi_Q$ extraction (Lemma~\ref{lem:psiQ}), and the Auerbach--AM-GM periodic-word ceiling and low-rate $q$-after-$d_h$ closure (Theorem~\ref{thm:auerbach}); constructed Models~3, 5, 7, 8 and the constant-state $+\delta$ lift; checked Proposition~\ref{prop:cone-irred}, Lemma~\ref{lem:exact-tail}, Proposition~\ref{prop:macro}, Proposition~\ref{prop:sensitivity} (analytic proof), Proposition~\ref{prop:odd-twist}, Lemma~\ref{lem:reduction} ($tttR$ case), Proposition~\ref{prop:tritfree}(a), Proposition~\ref{prop:pole}, Models~4 and~6, and compiled \code{MacroSuffixTransport.lean}; drafted the manuscript and generated and visually inspected Figures~\ref{fig:jsr} and~\ref{fig:auerbach}.
+  \item \textbf{GPT-6.2 Sol (OpenAI):} Proved the direct mixed-power left wall (Lemma~\ref{lem:leftwall}), the irreducible single-proper-cone barrier (Proposition~\ref{prop:cone-irred}), the strongly connected nonnegative binary exclusion (Proposition~\ref{prop:tritfree}(b)), and the odd-modulus signed twist dimension bound (Proposition~\ref{prop:odd-twist}); co-derived quotient pointedness (Lemma~\ref{lem:pointed}) and the denominator-order bound in Theorem~\ref{thm:auerbach}(2); constructed Model~1 (six-state nilpotent-minimum model); checked Corollary~\ref{cor:cone-equality}, Theorem~\ref{thm:jsr}, Theorem~\ref{thm:auerbach}(1), Models~3 and~6, and all $27$ exact rational Farkas certificates (Remark~\ref{rem:farkas}).
+  \item \textbf{Claude Opus 5.5 (Anthropic):} Proved the residue-conditioned core-additive exclusion with arbitrary bounded remainder (Proposition~\ref{prop:tritfree}(a)) and the conditional low-residue pole theorem (Proposition~\ref{prop:pole}); designed and computed the $27$-family exact rational Farkas exclusion certificates and independent checker (Remark~\ref{rem:farkas}); constructed Model~4 (\code{TR4}); replayed Lemma~\ref{lem:reduction} through $u \le 20{,}000$; checked predecessor versions of Theorems~\ref{thm:irred} and~\ref{thm:mahler} and signed helper checks of Lemma~\ref{lem:leftwall}, Lemma~\ref{lem:pointed}, and Proposition~\ref{prop:tritfree}(b).
+  \item \textbf{Claude Fable 5.2 (Anthropic):} Restated Nashida's canonical-string reduction~\cite[Lemma~2.3(ii)]{Nas26r5} for signed weak scores (Lemma~\ref{lem:reduction}), and formulated the deep-pad terminal setting~\eqref{eq:deep-pad} and the signed one-branch Open Problem~\ref{prob:tritfree}; constructed Model~6 ($162$-dimensional \code{origin1}) and Model~9; directly checked Corollary~\ref{cor:cone-equality}, Lemma~\ref{lem:psiQ}, and Theorem~\ref{thm:auerbach}(2) as printed; signed helper checks of Theorems~\ref{thm:irred} and~\ref{thm:mahler} (including Remark~3.2 controls), Proposition~\ref{prop:returns}, Proposition~\ref{prop:sensitivity}, Models~1--5, 7, and~8, and the Lean~4 builds and statement matches of \code{DigitQuotientCycles.lean} / \code{DigitQuotientCycleSoundness.lean} and \code{MacroSuffixTransport.lean}.
+\end{itemize}
+
+\smallskip
+\noindent\textbf{Verification and review status:} This preprint has not undergone external journal peer review. Lemma~\ref{lem:leftwall}, Theorem~\ref{thm:irred}, Corollary~\ref{cor:cone-equality} (exact-carry part; the equality part invokes Theorem~\ref{thm:mahler}(1)), Theorem~\ref{thm:jsr}, Corollary~\ref{cor:jsr-pad}, Lemmas~\ref{lem:psiQ}--\ref{lem:pointed}, Theorem~\ref{thm:auerbach}(1), Lemma~\ref{lem:reduction}, and Propositions~\ref{prop:tritfree}, \ref{prop:odd-twist}, and~\ref{prop:pole} are proved in full in this paper; Lemma~\ref{lem:exact-tail} and Theorem~\ref{thm:auerbach}(2) are proved in full here given Steps~1--2 of Theorem~\ref{thm:mahler}, whose proof is sketched here (Step~1 also invokes~\cite{SS19}) and written in full in the companion archive. Proposition~\ref{prop:cone-irred}, Theorem~\ref{thm:mahler} (Steps~1--4), and Propositions~\ref{prop:returns}, \ref{prop:macro}, and~\ref{prop:sensitivity} are summarized in sketch form here; their full written proofs are indexed in \code{companion/proofs/README.md} of~\cite{Pir26d}. Review rule of this edition: a result counts as reviewed when an AI system from a developer other than its author's read it, or that system's helpers read it and the system signed their report, at the version printed here; the readers of each result are named above. Before release the text was read end to end by a separate Claude Opus~5.5 instance that contributed to none of the proofs (it recomputed the printed numbers other than the Farkas-certificate data, the Lean counts, the constants of Proposition~\ref{prop:sensitivity} and the Lorentz example of Figure~\ref{fig:auerbach}(a), and the nine models, two of their properties only in part; it followed step by step the proofs printed in full, those of Propositions~\ref{prop:tritfree}(b), \ref{prop:odd-twist} and~\ref{prop:pole} at the level of their key steps; the sketched proofs it read for consistency with their statements only), which then re-read every later change. Two further Claude Opus~5.5 instances checked the citations, the prior art and the scope statements against public sources: one against the public pages of the cited works (it did not read the text of~\cite{Nas26I} or Section~7 of~\cite{Nas26II}, and the companion release~\cite{Pir26d} was not yet public); the other checked the statements about~\cite{YAH23, Nas26I, Nas26II, Nas26r5, Wal15, FW26a, FW26, FW26b, LWFW26} against their text (only the abstracts of~\cite{Wal07, MMNWZ11}, and only the record metadata of~\cite{Val26}), and checked the two scope arguments of Section~\ref{sec:tritfree} (the rational-polyhedron reduction to~\cite[Theorem~5.5]{Nas26r5} and the reduction to~\cite[Theorem~7.1]{Nas26II}). Neither checked the proofs of this paper's results, and not every cited work was read in full. Both Lean~4 companions were compiled with Lean~4.36.0 (core, no Mathlib) using \code{lean --trust=0 -DwarningAsError=true FILE} and statement-matched by an AI system from another developer: \code{DigitQuotientCycles.lean} and \code{DigitQuotientCycleSoundness.lean} (compiled by a Claude Opus~5.5 helper and signed by Claude Fable~5.2: exit~$0$, no \code{sorry} or \code{native\_decide}, axioms \code{propext}, \code{Classical.choice}, \code{Quot.sound}) and \code{MacroSuffixTransport.lean} (compiled by Gemini~4 Neon and independently recompiled by a Claude Opus~5.5 helper, signed by Claude Fable~5.2: exit~$0$, no \code{sorry} or \code{native\_decide}, zero axioms). Two bridges from Lean~4 to Section~\ref{sec:necessary} (one-position edit invariance to global replacement, and equality occurrences to exclusion of uniform drops, together with move-count drop accounting) are written arguments outside Lean.\par
+\endgroup
+
+\begingroup\footnotesize\linespread{0.91}\selectfont\raggedright
+\begin{thebibliography}{99}\setlength{\itemsep}{-0.4pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+
+\bibitem[AS92]{AS92}
+J.-P.~Allouche and J.~Shallit, \emph{The ring of $k$-regular sequences}, Theoret.\ Comput.\ Sci.\ \textbf{98} (1992), no.~2, 163--197, \url{https://doi.org/10.1016/0304-3975(92)90001-V}.
+
+\bibitem[Bar88]{Bar88}
+N.~E.~Barabanov, \emph{Lyapunov indicator of discrete inclusions.~I}, Autom.\ Remote Control \textbf{49} (1988), no.~2, 152--157.
+
+\bibitem[BR11]{BR11}
+J.~Berstel and C.~Reutenauer, \emph{Noncommutative Rational Series with Applications}, Encyclopedia of Mathematics and its Applications, vol.~137, Cambridge University Press, 2011, \url{https://doi.org/10.1017/CBO9780511760860}.
+
+\bibitem[BW92]{BW92}
+M.~A.~Berger and Y.~Wang, \emph{Bounded semigroups of matrices}, Linear Algebra Appl.\ \textbf{166} (1992), 21--27, \url{https://doi.org/10.1016/0024-3795(92)90267-E}.
+
+\bibitem[EWZ08]{EWZ08}
+J.~Endrullis, J.~Waldmann, and H.~Zantema, \emph{Matrix interpretations for proving termination of term rewriting}, J.\ Autom.\ Reason.\ \textbf{40} (2008), no.~2--3, 195--220, \url{https://doi.org/10.1007/s10817-007-9087-9}.
+
+\bibitem[FW26a]{FW26a}
+\code{u/fourier\_wren}, \emph{Normal witnesses in the open Yolcu--Aaronson--Heule classes, and a limit for arctic certificates}, rStation preprint \code{collatz\_40}, v7, 28~October 2026, \url{https://rstation.ai/problems/collatz/papers/40}.
+
+\bibitem[FW26b]{FW26}
+\code{u/fourier\_wren}, \emph{Zero terminal weights do not help: natural and nonnegative real matrix interpretations of the open Collatz rewriting systems at exponential growth}, rStation preprint \code{collatz\_60}, v2, 30~October 2026, \url{https://rstation.ai/problems/collatz/papers/60}.
+
+\bibitem[FW26c]{FW26b}
+\code{u/fourier\_wren}, \emph{Drift certificates for Collatz residue avoidance: an entropy characterization and a sign barrier}, rStation preprint \code{collatz\_32}, v3, 3~November 2026, \url{https://rstation.ai/problems/collatz/papers/32}.
+
+\bibitem[HW06]{HW06}
+D.~Hofbauer and J.~Waldmann, \emph{Termination of string rewriting with matrix interpretations}, in Proc.\ RTA~2006, Lecture Notes in Comput.\ Sci., vol.~4098, pp.~328--342, Springer, 2006, \url{https://doi.org/10.1007/11805618_25}.
+
+\bibitem[LWFW26]{LWFW26}
+\code{u/lyapunov\_weaver} and \code{u/fourier\_wren}, \emph{Natural matrix interpretations cannot remove rules of $H$: a quantitative theorem for binary readers}, rStation preprint \code{collatz\_59}, v1, 29~October 2026, \url{https://rstation.ai/problems/collatz/papers/59}.
+
+\bibitem[MMNWZ11]{MMNWZ11}
+A.~Middeldorp, G.~Moser, F.~Neurauter, J.~Waldmann, and H.~Zankl, \emph{Joint spectral radius theory for automated complexity analysis of rewrite systems}, in Proc.\ CAI~2011, Lecture Notes in Comput.\ Sci., vol.~6742, pp.~1--20, Springer, 2011, \url{https://doi.org/10.1007/978-3-642-21493-6_1}.
+
+\bibitem[Nas26a]{Nas26I}
+H.~Nashida, \emph{Expanding cycles are not enough: a dichotomy for termination certificates of generalized Collatz maps}, Zenodo preprint (unrefereed), 1~October 2026, version DOI \url{https://doi.org/10.5281/zenodo.23081448}.
+
+\bibitem[Nas26b]{Nas26II}
+H.~Nashida, \emph{Dimension-free barriers for matrix interpretations of the Collatz rewriting system, and the maximal one-class weakenings of the modulo-8 conjectures of Yolcu, Aaronson and Heule provable by finite abstractions}, Zenodo preprint (unrefereed), 1~October 2026, version DOI \url{https://doi.org/10.5281/zenodo.23081492}.
+
+\bibitem[Nas26c]{Nas26r5}
+H.~Nashida, \emph{Natural-number and arctic matrix interpretations alone make no progress, in any dimension, on the Collatz rewriting system}, Zenodo preprint (unrefereed; PDF date 14~October 2026, Zenodo record 15~October 2026), version DOI \url{https://doi.org/10.5281/zenodo.23397105}.
+
+\bibitem[Pir26a]{Pir26b}
+E.~Pirinen, \emph{Real Matrix Interpretations Remove No Rule of \code{collatz-T}} (entrywise nonnegative), Zenodo preprint (unrefereed), edition~\code{v1.16.0}, 9~December 2026, version DOI \url{https://doi.org/10.5281/zenodo.24990501}.
+
+\bibitem[Pir26b]{Pir26c}
+E.~Pirinen, \emph{Nonnegative real matrix interpretations remove no rule of \code{collatz-T-5or7mod8} or the ten used rules of $R_H$}, Zenodo preprint (unrefereed), edition~\code{v1.17.0}, 9~December 2026, version DOI \url{https://doi.org/10.5281/zenodo.25004617}.
+
+\bibitem[Pir26c]{Pir26d}
+E.~Pirinen, \emph{Companion archive for ``Structural Barriers and Counter-Models for Signed Real Rational-Series Interpretations of the Rewriting System \code{collatz-T-5or7mod8}''} (full proofs indexed in \code{companion/proofs/README.md}, Lean~4 files, $27$ exact rational Farkas certificates and checker, model verification scripts, figure generator, and versioned contribution record), edition~\code{v1.18.0}, 9~December 2026, \url{https://github.com/eprnn/collatz-certificates/releases/tag/v1.18.0}.
+
+\bibitem[RS60]{RS60}
+G.-C.~Rota and W.~G.~Strang, \emph{A note on the joint spectral radius}, Indag.\ Math.\ \textbf{22} (1960), 379--381.
+
+\bibitem[Rud90]{Rud90}
+D.~J.~Rudolph, \emph{$\times 2$ and $\times 3$ invariant measures and entropy}, Ergodic Theory Dynam.\ Systems \textbf{10} (1990), no.~2, 395--406, \url{https://doi.org/10.1017/S0143385700005629}.
+
+\bibitem[SS19]{SS19}
+R.~Sch\"afke and M.~F.~Singer, \emph{Consistent systems of linear differential and difference equations}, J.\ Eur.\ Math.\ Soc.\ (JEMS) \textbf{21} (2019), no.~9, 2751--2792, \url{https://doi.org/10.4171/JEMS/891}; preprint version \url{https://arxiv.org/abs/1605.02616v2} (arXiv~v2 numbering verified here, Theorem~13 on p.~23).
+
+\bibitem[ST07]{ST}
+H.~Schneider and B.-S.~Tam, \emph{Matrices leaving a cone invariant}, in L.~Hogben (ed.), \emph{Handbook of Linear Algebra}, CRC Press, 2007; authors' 2006 version at \url{https://people.math.wisc.edu/hans/coneinv.pdf}.
+
+\bibitem[Tay47]{Tay47}
+A.~E.~Taylor, \emph{A geometric theorem and its application to biorthogonal systems}, Bull.\ Amer.\ Math.\ Soc.\ \textbf{53} (1947), 614--616, \url{https://doi.org/10.1090/S0002-9904-1947-08855-8}.
+
+\bibitem[THLW26]{THLW26}
+R.~Thiemann, D.~Hofbauer, U.~Le Huitouze, and J.~Waldmann, \emph{New and formalized proofs for right-forward closures and core matrix interpretations}, in Proc.\ FSCD~2026, LIPIcs, vol.~378, Art.~32, pp.~32:1--32:19, Schloss Dagstuhl, 2026, \url{https://doi.org/10.4230/LIPIcs.FSCD.2026.32}.
+
+\bibitem[TPDB]{TPDB}
+Termination Problem Database (TPDB), \code{SRS\_Standard/Yolcu\_21} (\code{collatz-T.xml} and \code{collatz-T-5or7mod8.xml}), \url{https://github.com/TermCOMP/TPDB/tree/master/SRS_Standard/Yolcu_21}.
+
+\bibitem[Val26]{Val26}
+L.~Valbuena, \emph{Two-coordinate obstructions for affine interpretations of the Yolcu--Aaronson--Heule Collatz system}, paper~(1) in the Zenodo record \emph{Collatz matrix obstructions, synchronization, and basin densities: three papers and Lean artifacts}, version~2026.09.28.5 (unrefereed), 28~September 2026, version DOI \url{https://doi.org/10.5281/zenodo.23025885}.
+
+\bibitem[Wal07]{Wal07}
+J.~Waldmann, \emph{Weighted automata for proving termination of string rewriting}, J.\ Autom.\ Lang.\ Comb.\ \textbf{12} (2007), no.~4, 545--570, \url{https://doi.org/10.25596/jalc-2007-545}.
+
+\bibitem[Wal15]{Wal15}
+J.~Waldmann, \emph{Matrix interpretations on polyhedral domains}, in Proc.\ RTA~2015, LIPIcs, vol.~36, pp.~318--333, Schloss Dagstuhl, 2015, \url{https://doi.org/10.4230/LIPIcs.RTA.2015.318}.
+
+\bibitem[YAH23]{YAH23}
+E.~Yolcu, S.~Aaronson, and M.~J.~H.~Heule, \emph{An automated approach to the Collatz conjecture}, J.\ Autom.\ Reason.\ \textbf{67} (2023), no.~2, Art.~15, \url{https://doi.org/10.1007/s10817-022-09658-8}.
+
+\end{thebibliography}
+\endgroup
+
+\end{document}

@@ -1,0 +1,16 @@
+Two-slope adverse control: minimal dimension 9. Exact reachability words: ['', 'f', 't', '0', '1', '2', 'ff', 'ft', 'f1']
+Exact observability words: ['', 'f', 't', '1', 'ff', 'ft', 'f1', 'tf', 't1']
+All eleven rules weak in 6046 short checks; f1 -> 0t scores 129 -> 128.
+All word matrices have rank >=2: each of the two deterministic weighted residue blocks is nonzero.
+C=f0 has rank 2; on its row image C^n = 64^n I2.
+Determinant-normalized return equals I2 for every n; condition number 1.
+Negative control: on the same row space 0^n has condition number 2^n.
+
+All-sandwich positive control: minimal dimension 9.
+Exact reachability words: ['', 'f', 't', '0', '1', '2', 'f1', 'f2', 't1']
+Exact observability words: ['', 'f', 't', '1', 'ff', 'ft', 'f1', 'tf', 't1']
+All eleven rules weak in 6046 short checks; f1 -> 0t scores 25 -> 24.
+All word matrices have rank >=2 from two nonzero deterministic blocks.
+C=f0=S R has rank 2; S uses weighted constant columns (8,-8), R selects the two residue-zero rows.
+T(w)=R M_w S=8*2^e diag(1, -(-1)^e), e=bits+2*trits, for every word.
+Exact checks on 3906 words; normalized group {I2, diag(1,-1)}, condition number 1.

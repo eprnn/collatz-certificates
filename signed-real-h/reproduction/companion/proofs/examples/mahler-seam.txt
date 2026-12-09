@@ -1,0 +1,16 @@
+binary mask generic rank=4/5 (column support upper bound, exact rank at z=2 lower bound)
+ternary mask generic rank=3/5 (column support upper bound, exact rank at z=2 lower bound)
+M_f=[[0, 0, 0, 0, 0], [0, 1, 0, 0, 0], [0, 0, 0, 1, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 1]]
+M_t=[[0, 1, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 1, 0, 0], [0, 0, 0, 0, 0]]
+M_0=[[0, 0, 0, 0, 0], [0, 1, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 1]]
+M_1=[[1, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 1], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]]
+M_2=[[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 1], [0, 0, 0, 0, 0]]
+Offset 1/2; bits=0, trits=3, M=27; nonzero offsets=[].
+Offset 1/2; bits=3, trits=0, M=8; nonzero offsets=[4].
+Offset 1/2; bits=2, trits=2, M=36; nonzero offsets=[18].
+Offset 1/2; bits=4, trits=3, M=432; nonzero offsets=[216].
+Offset 1/3; bits=0, trits=3, M=27; nonzero offsets=[9].
+Offset 1/3; bits=3, trits=0, M=8; nonzero offsets=[].
+Offset 1/3; bits=2, trits=2, M=36; nonzero offsets=[12].
+Offset 1/3; bits=4, trits=3, M=432; nonzero offsets=[144].
+All six matrix carry identities hold. H weak orientation is not imposed.
