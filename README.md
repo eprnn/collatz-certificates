@@ -6,23 +6,23 @@ These preprints update the layout, AI contributions and verification statements.
 
 **Interpretation Barriers for Unary and Mixed-Base Collatz String Rewriting Systems** · v1.13.3
 
-[PDF](editions/collatz-interpretation-barriers-v1.13.3/collatz-interpretation-barriers-v1.13.3.pdf) · [Source](editions/collatz-interpretation-barriers-v1.13.3/collatz-interpretation-barriers-v1.13.3-paper-source.zip) · [Changes](editions/collatz-interpretation-barriers-v1.13.3/collatz-interpretation-barriers-v1.13.3-edition-notes.md) · [GitHub release](https://github.com/eprnn/collatz-certificates/releases/tag/collatz-interpretation-barriers-v1.13.3) · [Paper page](https://ernopirinen.com/research/collatz-interpretation-barriers/)
+[PDF](editions/collatz-interpretation-barriers-v1.13.3/collatz-interpretation-barriers-v1.13.3.pdf) · [Source](editions/collatz-interpretation-barriers-v1.13.3/collatz-interpretation-barriers-v1.13.3-paper-source.zip) · [Changes](editions/collatz-interpretation-barriers-v1.13.3/collatz-interpretation-barriers-v1.13.3-edition-notes.md) · [GitHub release](https://github.com/eprnn/collatz-certificates/releases/tag/collatz-interpretation-barriers-v1.13.3) · [Paper page](https://ernopirinen.com/research/collatz-interpretation-barriers/) · [Zenodo](https://doi.org/10.5281/zenodo.25127597)
 
 **A Complexity Dichotomy for Collatz Left-Boundary Mark Languages** · v1.14.2
 
-[PDF](editions/collatz-mark-language-v1.14.2/collatz-mark-language-v1.14.2.pdf) · [Source](editions/collatz-mark-language-v1.14.2/collatz-mark-language-v1.14.2-paper-source.zip) · [Changes](editions/collatz-mark-language-v1.14.2/collatz-mark-language-v1.14.2-edition-notes.md) · [GitHub release](https://github.com/eprnn/collatz-certificates/releases/tag/collatz-mark-language-v1.14.2) · [Paper page](https://ernopirinen.com/research/collatz-mark-language/)
+[PDF](editions/collatz-mark-language-v1.14.2/collatz-mark-language-v1.14.2.pdf) · [Source](editions/collatz-mark-language-v1.14.2/collatz-mark-language-v1.14.2-paper-source.zip) · [Changes](editions/collatz-mark-language-v1.14.2/collatz-mark-language-v1.14.2-edition-notes.md) · [GitHub release](https://github.com/eprnn/collatz-certificates/releases/tag/collatz-mark-language-v1.14.2) · [Paper page](https://ernopirinen.com/research/collatz-mark-language/) · [Zenodo](https://doi.org/10.5281/zenodo.25127654)
 
 **Real Matrix Interpretations Remove No Rule of collatz-T** · v1.16.1
 
-[PDF](editions/collatz-real-matrix-barrier-v1.16.1/collatz-real-matrix-barrier-v1.16.1.pdf) · [Source](editions/collatz-real-matrix-barrier-v1.16.1/collatz-real-matrix-barrier-v1.16.1-paper-source.zip) · [Changes](editions/collatz-real-matrix-barrier-v1.16.1/collatz-real-matrix-barrier-v1.16.1-edition-notes.md) · [GitHub release](https://github.com/eprnn/collatz-certificates/releases/tag/collatz-real-matrix-barrier-v1.16.1) · [Paper page](https://ernopirinen.com/research/collatz-real-matrix-barrier/)
+[PDF](editions/collatz-real-matrix-barrier-v1.16.1/collatz-real-matrix-barrier-v1.16.1.pdf) · [Source](editions/collatz-real-matrix-barrier-v1.16.1/collatz-real-matrix-barrier-v1.16.1-paper-source.zip) · [Changes](editions/collatz-real-matrix-barrier-v1.16.1/collatz-real-matrix-barrier-v1.16.1-edition-notes.md) · [GitHub release](https://github.com/eprnn/collatz-certificates/releases/tag/collatz-real-matrix-barrier-v1.16.1) · [Paper page](https://ernopirinen.com/research/collatz-real-matrix-barrier/) · [Zenodo](https://doi.org/10.5281/zenodo.25127656)
 
 **Nonnegative Real Matrix Interpretations Remove No Rule of collatz-T-5or7mod8 or the Ten Used Rules of R_H** · v1.17.1
 
-[PDF](editions/collatz-real-matrix-h-v1.17.1/collatz-real-matrix-h-v1.17.1.pdf) · [Source](editions/collatz-real-matrix-h-v1.17.1/collatz-real-matrix-h-v1.17.1-paper-source.zip) · [Changes](editions/collatz-real-matrix-h-v1.17.1/collatz-real-matrix-h-v1.17.1-edition-notes.md) · [GitHub release](https://github.com/eprnn/collatz-certificates/releases/tag/collatz-real-matrix-h-v1.17.1) · [Paper page](https://ernopirinen.com/research/collatz-real-matrix-h/)
+[PDF](editions/collatz-real-matrix-h-v1.17.1/collatz-real-matrix-h-v1.17.1.pdf) · [Source](editions/collatz-real-matrix-h-v1.17.1/collatz-real-matrix-h-v1.17.1-paper-source.zip) · [Changes](editions/collatz-real-matrix-h-v1.17.1/collatz-real-matrix-h-v1.17.1-edition-notes.md) · [GitHub release](https://github.com/eprnn/collatz-certificates/releases/tag/collatz-real-matrix-h-v1.17.1) · [Paper page](https://ernopirinen.com/research/collatz-real-matrix-h/) · [Zenodo](https://doi.org/10.5281/zenodo.25127658)
 
 **Power-Saving Sparsity, Cofinite Components, and Finite-Window Limits in the Collatz Size-Gap Graph** · v1.15.1
 
-[PDF](editions/collatz-size-gap-graph-v1.15.1/collatz-size-gap-graph-v1.15.1.pdf) · [Source](editions/collatz-size-gap-graph-v1.15.1/collatz-size-gap-graph-v1.15.1-paper-source.zip) · [Changes](editions/collatz-size-gap-graph-v1.15.1/collatz-size-gap-graph-v1.15.1-edition-notes.md) · [GitHub release](https://github.com/eprnn/collatz-certificates/releases/tag/collatz-size-gap-graph-v1.15.1) · [Paper page](https://ernopirinen.com/research/collatz-size-gap-graph/)
+[PDF](editions/collatz-size-gap-graph-v1.15.1/collatz-size-gap-graph-v1.15.1.pdf) · [Source](editions/collatz-size-gap-graph-v1.15.1/collatz-size-gap-graph-v1.15.1-paper-source.zip) · [Changes](editions/collatz-size-gap-graph-v1.15.1/collatz-size-gap-graph-v1.15.1-edition-notes.md) · [GitHub release](https://github.com/eprnn/collatz-certificates/releases/tag/collatz-size-gap-graph-v1.15.1) · [Paper page](https://ernopirinen.com/research/collatz-size-gap-graph/) · [Zenodo](https://doi.org/10.5281/zenodo.25127670)
 
 ## Research and earlier materials
 
