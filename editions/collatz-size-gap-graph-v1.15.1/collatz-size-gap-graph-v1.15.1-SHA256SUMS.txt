@@ -1,0 +1,3 @@
+1f854044771963d54a877e980358fff98c6faa4ea71473951f9305bb2c5fdcf3  collatz-size-gap-graph-v1.15.1.pdf
+280bda67d79bcd37ce129d503400dad5ec3d6bf5adeeac5f3d14d42106854275  collatz-size-gap-graph-v1.15.1-paper-source.zip
+2700b6fc539ce98dbd09fd1e9d6b4caa0223778933a531a8542d8dfcc4635505  collatz-size-gap-graph-v1.15.1-edition-notes.md

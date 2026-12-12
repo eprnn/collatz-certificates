@@ -1,5 +1,31 @@
 # Lean certificates for Collatz rewriting and wave primes
 
+## Revised preprints · 12 December 2026
+
+These preprints update the layout, AI contributions and verification statements. The papers have not been peer reviewed.
+
+**Interpretation Barriers for Unary and Mixed-Base Collatz String Rewriting Systems** · v1.13.3
+
+[PDF](editions/collatz-interpretation-barriers-v1.13.3/collatz-interpretation-barriers-v1.13.3.pdf) · [Source](editions/collatz-interpretation-barriers-v1.13.3/collatz-interpretation-barriers-v1.13.3-paper-source.zip) · [Changes](editions/collatz-interpretation-barriers-v1.13.3/collatz-interpretation-barriers-v1.13.3-edition-notes.md) · [GitHub release](https://github.com/eprnn/collatz-certificates/releases/tag/collatz-interpretation-barriers-v1.13.3) · [Paper page](https://ernopirinen.com/research/collatz-interpretation-barriers/)
+
+**A Complexity Dichotomy for Collatz Left-Boundary Mark Languages** · v1.14.2
+
+[PDF](editions/collatz-mark-language-v1.14.2/collatz-mark-language-v1.14.2.pdf) · [Source](editions/collatz-mark-language-v1.14.2/collatz-mark-language-v1.14.2-paper-source.zip) · [Changes](editions/collatz-mark-language-v1.14.2/collatz-mark-language-v1.14.2-edition-notes.md) · [GitHub release](https://github.com/eprnn/collatz-certificates/releases/tag/collatz-mark-language-v1.14.2) · [Paper page](https://ernopirinen.com/research/collatz-mark-language/)
+
+**Real Matrix Interpretations Remove No Rule of collatz-T** · v1.16.1
+
+[PDF](editions/collatz-real-matrix-barrier-v1.16.1/collatz-real-matrix-barrier-v1.16.1.pdf) · [Source](editions/collatz-real-matrix-barrier-v1.16.1/collatz-real-matrix-barrier-v1.16.1-paper-source.zip) · [Changes](editions/collatz-real-matrix-barrier-v1.16.1/collatz-real-matrix-barrier-v1.16.1-edition-notes.md) · [GitHub release](https://github.com/eprnn/collatz-certificates/releases/tag/collatz-real-matrix-barrier-v1.16.1) · [Paper page](https://ernopirinen.com/research/collatz-real-matrix-barrier/)
+
+**Nonnegative Real Matrix Interpretations Remove No Rule of collatz-T-5or7mod8 or the Ten Used Rules of R_H** · v1.17.1
+
+[PDF](editions/collatz-real-matrix-h-v1.17.1/collatz-real-matrix-h-v1.17.1.pdf) · [Source](editions/collatz-real-matrix-h-v1.17.1/collatz-real-matrix-h-v1.17.1-paper-source.zip) · [Changes](editions/collatz-real-matrix-h-v1.17.1/collatz-real-matrix-h-v1.17.1-edition-notes.md) · [GitHub release](https://github.com/eprnn/collatz-certificates/releases/tag/collatz-real-matrix-h-v1.17.1) · [Paper page](https://ernopirinen.com/research/collatz-real-matrix-h/)
+
+**Power-Saving Sparsity, Cofinite Components, and Finite-Window Limits in the Collatz Size-Gap Graph** · v1.15.1
+
+[PDF](editions/collatz-size-gap-graph-v1.15.1/collatz-size-gap-graph-v1.15.1.pdf) · [Source](editions/collatz-size-gap-graph-v1.15.1/collatz-size-gap-graph-v1.15.1-paper-source.zip) · [Changes](editions/collatz-size-gap-graph-v1.15.1/collatz-size-gap-graph-v1.15.1-edition-notes.md) · [GitHub release](https://github.com/eprnn/collatz-certificates/releases/tag/collatz-size-gap-graph-v1.15.1) · [Paper page](https://ernopirinen.com/research/collatz-size-gap-graph/)
+
+## Research and earlier materials
+
 ## Structural Barriers and Counter-Models for Signed Real Rational-Series Interpretations of the Rewriting System collatz-T-5or7mod8
 
 [Paper PDF](signed-real-h/paper.pdf) · [Source and build instructions](signed-real-h/README.md) · [Reproduction](signed-real-h/reproduction/README.md) · [Edition v1.18.0](https://github.com/eprnn/collatz-certificates/releases/tag/v1.18.0) · [Zenodo](https://doi.org/10.5281/zenodo.25023483)

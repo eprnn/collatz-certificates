@@ -1,0 +1,3 @@
+ff0d808126fdead4129bae6bec3be7fedf5a94999b7e37dce17faa330fc4e5be  collatz-real-matrix-h-v1.17.1.pdf
+a412db4d6a91581f77114c5d43f2c1989921b074a1b4e7d03a27daf18b152d8b  collatz-real-matrix-h-v1.17.1-paper-source.zip
+a1a6b2042bf9e2b0cb431138d3cd96bf9901381dc88896d64b9c06cd169ab5b9  collatz-real-matrix-h-v1.17.1-edition-notes.md

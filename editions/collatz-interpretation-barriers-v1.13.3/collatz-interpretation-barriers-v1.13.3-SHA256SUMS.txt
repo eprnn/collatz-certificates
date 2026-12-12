@@ -1,0 +1,3 @@
+b6e2c15b22ea72279ea6d7140967eee931d884f6a482b17eafa2f7b468d6d7b3  collatz-interpretation-barriers-v1.13.3.pdf
+b18323ecd467825827e35e1a9905251e50fe92e9bab799e77520152bf8186833  collatz-interpretation-barriers-v1.13.3-paper-source.zip
+6571bc578f0d4d3c3f51f2d7fbbfc9e19d7b2a57b66243c62d12ecde6938bef0  collatz-interpretation-barriers-v1.13.3-edition-notes.md

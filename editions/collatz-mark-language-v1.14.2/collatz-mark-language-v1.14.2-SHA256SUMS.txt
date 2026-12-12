@@ -1,0 +1,3 @@
+a1f03673f692652b1d78768ff7eb754cb73238a2895102dbe324690c9a96b80b  collatz-mark-language-v1.14.2.pdf
+1092785af2e7e78fcba7e5b21859babf3ced5a8e1382892c745a8b2e87047f22  collatz-mark-language-v1.14.2-paper-source.zip
+24bd6cf3d079f99033d803bc8140501f2173b6a7c1f3282aee896df70db0476d  collatz-mark-language-v1.14.2-edition-notes.md
